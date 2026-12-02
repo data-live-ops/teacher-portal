@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import TabBar from './TabBar';
 import { createPortal } from 'react-dom';
 import Navbar from './Navbar';
 import PICSelector from './PICSelector';
@@ -25,11 +26,11 @@ const AUDIO_URLS = {
 
 // Status tabs configuration
 const TABS = [
-    { key: 'need_replacement', label: 'Need Replacement', color: '#7C3AED', bgColor: '#EDE9FE', icon: '🚨' },
-    { key: 'not_started', label: 'Class Not Started', color: '#DC2626', bgColor: '#FEE2E2' },
-    { key: 'left', label: 'Left', color: '#EA580C', bgColor: '#FFEDD5' },
-    { key: 'ongoing', label: 'Ongoing Classes', color: '#16A34A', bgColor: '#DCFCE7' },
-    { key: 'past', label: 'Past', color: '#6B7280', bgColor: '#F3F4F6' },
+    { key: 'need_replacement', label: 'Need Replacement', color: '#7F1BFF', bgColor: '#F7F0FF', icon: '🚨' },
+    { key: 'not_started', label: 'Class Not Started', color: '#E02954', bgColor: '#FFC4D5' },
+    { key: 'left', label: 'Left', color: '#E8641F', bgColor: '#FFFBE9' },
+    { key: 'ongoing', label: 'Ongoing Classes', color: '#00B282', bgColor: '#C4FDD8' },
+    { key: 'past', label: 'Past', color: '#72839E', bgColor: '#F3FAFF' },
 ];
 
 // Helper function to parse class time string (e.g., "16:00-17:00") to start/end Date objects
@@ -1684,21 +1685,18 @@ const TeacherMonitoring = ({ user, onLogout }) => {
 
                 {/* Tabs */}
                 <div className="tm-tabs">
-                    {TABS.map(tab => (
-                        <button
-                            key={tab.key}
-                            className={`tm-tab ${activeTab === tab.key ? 'active' : ''} ${tab.key === 'need_replacement' ? 'emergency' : ''}`}
-                            onClick={() => setActiveTab(tab.key)}
-                            style={{
-                                '--tab-color': tab.color,
-                                '--tab-bg': tab.bgColor,
-                            }}
-                        >
-                            {tab.icon && <span className="tm-tab-icon">{tab.icon}</span>}
-                            {tab.label}
-                            <span className="tm-tab-badge">{statusCounts[tab.key]}</span>
-                        </button>
-                    ))}
+                    <TabBar
+                        fullWidth
+                        aria-label="Status kelas"
+                        items={TABS.map(tab => ({
+                            value: tab.key,
+                            label: `${tab.icon ? tab.icon + ' ' : ''}${tab.label}`,
+                            badge: statusCounts[tab.key],
+                            badgeTone: tab.key === 'need_replacement' && statusCounts[tab.key] > 0 ? 'alert' : 'neutral',
+                        }))}
+                        value={activeTab}
+                        onChange={setActiveTab}
+                    />
                 </div>
 
                 {/* Table */}

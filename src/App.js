@@ -86,7 +86,6 @@ function App() {
   }, []);
 
   const handleNavigationClick = (category) => {
-    console.log("Navigating to:", category);
     setCategory(category);
     setActivePage("links");
   };
@@ -97,7 +96,6 @@ function App() {
   };
 
   const handleLoginSuccess = (user) => {
-    console.log("Logged in user:", user);
     setUserEmail(user);
     setIsLoggedIn(true);
   };

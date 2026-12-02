@@ -12,6 +12,7 @@ import { fetchGoogleSheetData, parseSheetDataToAssignments, validateAssignments 
 import { formatAssignmentsForExport, exportToGoogleSheet } from '../utils/googleSheetsExporter';
 import { usePermissions } from '../contexts/PermissionContext';
 import { sanitizeAssignmentData } from '../utils/sanitizeAssignmentData';
+import Select from './Select';
 
 const TeacherAssignment = ({ user, onLogout }) => {
     const { canEdit } = usePermissions();
@@ -1647,22 +1648,14 @@ const TeacherAssignment = ({ user, onLogout }) => {
                         {selectedSemester && (
                             <div style={{ marginTop: '12px', display: 'flex', gap: '12px', alignItems: 'center' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <Calendar size={18} color="#3b82f6" />
-                                    <select
+                                    <Calendar size={18} color="#1E5AF6" aria-hidden="true" />
+                                    <Select
                                         value={selectedSemester?.id || ''}
+                                        aria-label="Pilih semester"
+                                        className="cl-select--semester"
                                         onChange={(e) => {
                                             const semester = semesters.find(s => s.id === e.target.value);
                                             setSelectedSemester(semester);
-                                        }}
-                                        style={{
-                                            padding: '8px 12px',
-                                            borderRadius: '6px',
-                                            border: '2px solid #3b82f6',
-                                            fontSize: '14px',
-                                            fontWeight: '500',
-                                            cursor: 'pointer',
-                                            minWidth: '200px',
-                                            background: 'white'
                                         }}
                                     >
                                         {semesters.map(sem => (
@@ -1670,7 +1663,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                                 {sem.name} {sem.is_active ? '(Active)' : ''}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <button
                                     onClick={() => setShowSemesterManager(true)}
@@ -1679,7 +1672,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                         alignItems: 'center',
                                         gap: '6px',
                                         padding: '8px 12px',
-                                        background: '#3b82f6',
+                                        background: '#1E5AF6',
                                         color: 'white',
                                         border: 'none',
                                         borderRadius: '6px',
@@ -1688,8 +1681,8 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                         cursor: 'pointer',
                                         transition: 'all 0.2s'
                                     }}
-                                    onMouseEnter={(e) => e.target.style.background = '#2563eb'}
-                                    onMouseLeave={(e) => e.target.style.background = '#3b82f6'}
+                                    onMouseEnter={(e) => e.target.style.background = '#1E5AF6'}
+                                    onMouseLeave={(e) => e.target.style.background = '#1E5AF6'}
                                 >
                                     <Settings size={16} />
                                     Manage Semesters
@@ -1833,16 +1826,16 @@ const TeacherAssignment = ({ user, onLogout }) => {
 
                             <div className="filter-dropdown">
                                 <Filter size={18} />
-                                <select
+                                <Select
                                     value={filters.status}
+                                    aria-label="Filter status"
                                     onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                                    className="filter-select"
-                                >
+                                  >
                                     <option value="">All Status</option>
                                     <option value="Open">Open</option>
                                     <option value="Pending">Pending</option>
                                     <option value="Upcoming">Upcoming</option>
-                                </select>
+                                </Select>
                             </div>
                         </div>
                 </div>
@@ -1957,16 +1950,16 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                     <div className="fullscreen-actions">
                                         <div className="filter-dropdown">
                                             <Filter size={18} />
-                                            <select
+                                            <Select
                                                 value={filters.status}
+                                                aria-label="Filter status"
                                                 onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                                                className="filter-select"
-                                            >
+                                              >
                                                 <option value="">All Status</option>
                                                 <option value="Open">Open</option>
                                                 <option value="Pending">Pending</option>
                                                 <option value="Upcoming">Upcoming</option>
-                                            </select>
+                                            </Select>
                                         </div>
 
                                         {hasActiveFilters && (
@@ -2263,7 +2256,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                         {normalizedSlots.length > 0 ? (
                                             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px' }}>
                                                 <thead>
-                                                    <tr style={{ backgroundColor: '#f3f4f6', borderBottom: '2px solid #e5e7eb' }}>
+                                                    <tr style={{ backgroundColor: '#F3FAFF', borderBottom: '2px solid #D5DFEE' }}>
                                                         <th style={{ padding: '12px', textAlign: 'left', fontWeight: '600' }}>Grade</th>
                                                         <th style={{ padding: '12px', textAlign: 'left', fontWeight: '600' }}>Original Slot (Ajar)</th>
                                                         <th style={{ padding: '12px', textAlign: 'left', fontWeight: '600' }}>Normalized Slot (Assignment)</th>
@@ -2274,27 +2267,27 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                                 </thead>
                                                 <tbody>
                                                     {normalizedSlots.map((slot, index) => (
-                                                        <tr key={slot.id || index} style={{ borderBottom: '1px solid #e5e7eb' }}>
+                                                        <tr key={slot.id || index} style={{ borderBottom: '1px solid #D5DFEE' }}>
                                                             <td style={{ padding: '12px' }}>
                                                                 <span style={{ fontWeight: '500' }}>Grade {slot.grade}</span>
                                                             </td>
                                                             <td style={{ padding: '12px' }}>
-                                                                <span style={{ color: '#059669', fontWeight: '500' }}>{slot.original_slot_name}</span>
+                                                                <span style={{ color: '#009274', fontWeight: '500' }}>{slot.original_slot_name}</span>
                                                             </td>
                                                             <td style={{ padding: '12px' }}>
-                                                                <span style={{ color: '#3b82f6', fontWeight: '500' }}>{slot.normalized_slot_name}</span>
+                                                                <span style={{ color: '#1E5AF6', fontWeight: '500' }}>{slot.normalized_slot_name}</span>
                                                             </td>
-                                                            <td style={{ padding: '12px', fontSize: '13px', color: '#6b7280' }}>
+                                                            <td style={{ padding: '12px', fontSize: '13px', color: '#72839E' }}>
                                                                 {slot.created_by || 'N/A'}
                                                             </td>
-                                                            <td style={{ padding: '12px', fontSize: '13px', color: '#6b7280' }}>
+                                                            <td style={{ padding: '12px', fontSize: '13px', color: '#72839E' }}>
                                                                 {slot.created_at ? new Date(slot.created_at).toLocaleDateString('en-US', {
                                                                     year: 'numeric',
                                                                     month: 'short',
                                                                     day: 'numeric'
                                                                 }) : 'N/A'}
                                                             </td>
-                                                            <td style={{ padding: '12px', fontSize: '13px', color: '#6b7280', maxWidth: '200px' }}>
+                                                            <td style={{ padding: '12px', fontSize: '13px', color: '#72839E', maxWidth: '200px' }}>
                                                                 {slot.notes || '-'}
                                                             </td>
                                                         </tr>
@@ -2305,8 +2298,8 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                             <div style={{
                                                 padding: '24px',
                                                 textAlign: 'center',
-                                                color: '#6b7280',
-                                                backgroundColor: '#f9fafb',
+                                                color: '#72839E',
+                                                backgroundColor: '#FFFFFF',
                                                 borderRadius: '6px'
                                             }}>
                                                 <p>No normalized slots found. Start by creating normalization rules below.</p>
@@ -2347,7 +2340,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                         <div className="form-row">
                                             <div className="form-group">
                                                 <label>Normalized Slot Name (from Teacher Assignments)</label>
-                                                <select
+                                                <Select
                                                     value={slotNormalizationData.normalizedSlotName}
                                                     onChange={(e) => setSlotNormalizationData({
                                                         ...slotNormalizationData,
@@ -2369,7 +2362,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                                             </option>
                                                         ))
                                                     }
-                                                </select>
+                                                </Select>
                                             </div>
                                         </div>
                                         <div className="form-row">

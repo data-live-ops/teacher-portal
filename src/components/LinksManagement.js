@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import Select from './Select';
 import { Plus, Edit2, Trash2, Search, ExternalLink, FolderOpen, X, Link2, AlertCircle, Layers } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient.mjs';
 import { usePermissions } from '../contexts/PermissionContext';
@@ -284,7 +285,7 @@ const LinksManagement = () => {
 
                 <div className="category-filter">
                     <FolderOpen size={18} />
-                    <select
+                    <Select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
                     >
@@ -292,7 +293,7 @@ const LinksManagement = () => {
                         {categories.map(cat => (
                             <option key={cat} value={cat}>{cat}</option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
 
                 <div className="links-stats">

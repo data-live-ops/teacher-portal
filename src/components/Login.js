@@ -29,14 +29,14 @@ const Login = ({ onLoginSuccess }) => {
     return (
         <div className='login-page'>
             <div className='login-left-side'>
-                <img src='https://media-sessions.dev.colearn.id/assets/other/images/2025-06-23T23:41:51.302Z-Teacher Portal 1.png' />
+                <img src='https://media-sessions.dev.colearn.id/assets/other/images/2025-06-23T23:41:51.302Z-Teacher Portal 1.png' alt='Teacher Portal' />
             </div>
             <div className='login-right-side'>
                 <h1>Welcome Teachers!</h1>
-                <a className='login-button' onClick={handleGoogleLogin}>
-                    <img src='https://media.sessions.colearn.id/assets/other/images/2025-06-30T03:45:37.165Z-google-logo.png' />
-                    <u>Login to your Google Account</u>
-                </a>
+                <button type='button' className='login-button' onClick={handleGoogleLogin}>
+                    <img src='https://media.sessions.colearn.id/assets/other/images/2025-06-30T03:45:37.165Z-google-logo.png' alt='' />
+                    <span>Login to your Google Account</span>
+                </button>
             </div>
 
         </div>

@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import TabBar from './TabBar';
 import { supabase } from '../lib/supabaseClient.mjs';
 import { usePermissions } from '../contexts/PermissionContext';
+import Select from './Select';
 import Navbar from './Navbar';
 import AttendanceMetricGrid from './AttendanceMetricGrid';
 import MultiSelectFilter from './MultiSelectFilter';
@@ -321,20 +323,15 @@ const AttendancePortal = ({ user, onLogout }) => {
                     <p className="subtitle">Data mingguan attendance dan stickiness per grade &amp; slot kelas</p>
                 </div>
 
-                <div className="tab-navigation" style={{ maxWidth: 'fit-content' }}>
-                    <button
-                        className={`tab-button ${mode === 'attendance' ? 'active' : ''}`}
-                        onClick={() => setMode('attendance')}
-                    >
-                        Attendance
-                    </button>
-                    <button
-                        className={`tab-button ${mode === 'stickiness' ? 'active' : ''}`}
-                        onClick={() => setMode('stickiness')}
-                    >
-                        Stickiness
-                    </button>
-                </div>
+                <TabBar
+                    aria-label="Mode"
+                    items={[
+                        { value: 'attendance', label: 'Attendance' },
+                        { value: 'stickiness', label: 'Stickiness' },
+                    ]}
+                    value={mode}
+                    onChange={setMode}
+                />
             </div>
 
             {mode === 'stickiness' ? (
@@ -342,15 +339,15 @@ const AttendancePortal = ({ user, onLogout }) => {
             ) : (
                 <>
                     <div className="action-bar">
-                        <select
-                            className="filter-select"
+                        <Select
+                            aria-label="Pilih semester"
                             value={selectedSemesterId || ''}
                             onChange={(e) => setSelectedSemesterId(e.target.value)}
                         >
                             {semesters.map((s) => (
                                 <option key={s.id} value={s.id}>{s.name}</option>
                             ))}
-                        </select>
+                        </Select>
 
                         <MultiSelectFilter
                             label="Grade"
@@ -435,16 +432,14 @@ const AttendancePortal = ({ user, onLogout }) => {
 
                     <FilterReflection labels={filterReflections} />
 
-                    <div className="tab-navigation">
-                        {SHEET_CONFIG.map((sheet) => (
-                            <button
-                                key={sheet.key}
-                                className={`tab-button ${sheet.key === activeSheetKey ? 'active' : ''}`}
-                                onClick={() => setActiveSheetKey(sheet.key)}
-                            >
-                                {sheet.label}
-                            </button>
-                        ))}
+                    <div className="cl-tabbar-row">
+                        <TabBar
+                            fullWidth
+                            aria-label="Dataset"
+                            items={SHEET_CONFIG.map((sheet) => ({ value: sheet.key, label: sheet.label }))}
+                            value={activeSheetKey}
+                            onChange={setActiveSheetKey}
+                        />
                     </div>
 
                     <div className="spreadsheet-container">

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import Select from './Select';
 import MultiSelectFilter from './MultiSelectFilter';
 import FilterReflection from './FilterReflection';
 import { getStatusColor, buildCurrentWeekCsvRows, classifyMeetingFrequency, MEETING_FREQUENCY_OPTIONS } from '../utils/stickinessUtils';
@@ -122,8 +123,8 @@ function StickinessCurrentWeek({ stickinessRows, rosterRows, weekPeriods, sticki
   return (
     <div>
       <div className="action-bar">
-        <select
-          className="filter-select"
+        <Select
+         
           value={activeWeek || ''}
           onChange={(e) => setSelectedWeek(e.target.value)}
         >
@@ -132,7 +133,7 @@ function StickinessCurrentWeek({ stickinessRows, rosterRows, weekPeriods, sticki
               {w.label} — {w.dateLabel}
             </option>
           ))}
-        </select>
+        </Select>
 
         <MultiSelectFilter label="Grade" options={gradeOptions} selectedValues={selectedGrades} onChange={setSelectedGrades} />
         <MultiSelectFilter label="Days" options={dayOptions} selectedValues={selectedDays} onChange={setSelectedDays} />

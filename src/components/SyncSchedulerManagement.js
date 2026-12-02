@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Select from './Select';
 import {
   RefreshCw,
   Clock,
@@ -443,7 +444,7 @@ const SyncSchedulerManagement = () => {
               <Calendar size={14} />
               Sync Interval
             </label>
-            <select
+            <Select
               value={config.cron_schedule}
               onChange={(e) => setConfig(prev => ({ ...prev, cron_schedule: e.target.value }))}
               disabled={isSaving}
@@ -453,7 +454,7 @@ const SyncSchedulerManagement = () => {
                   {option.label}
                 </option>
               ))}
-            </select>
+            </Select>
             <small className="help-text">{getScheduleDescription(config.cron_schedule)}</small>
           </div>
 
@@ -628,7 +629,7 @@ const SyncSchedulerManagement = () => {
                 <Calendar size={14} />
                 Sync Interval
               </label>
-              <select
+              <Select
                 value={icaConfig.cron_schedule}
                 onChange={(e) => setIcaConfig(prev => ({ ...prev, cron_schedule: e.target.value }))}
                 disabled={isSaving}
@@ -638,7 +639,7 @@ const SyncSchedulerManagement = () => {
                     {option.label}
                   </option>
                 ))}
-              </select>
+              </Select>
               <small className="help-text">{getScheduleDescription(icaConfig.cron_schedule)}</small>
             </div>
 
@@ -651,7 +652,7 @@ const SyncSchedulerManagement = () => {
                 type="text"
                 value="4288, 4289"
                 disabled
-                style={{ backgroundColor: '#f1f5f9' }}
+                style={{ backgroundColor: '#F3FAFF' }}
               />
               <small className="help-text">Q4288: Answer Keys, Q4289: Student Data</small>
             </div>
@@ -847,11 +848,11 @@ $$;`}</pre>
           gap: 10px;
           margin: 0;
           font-size: 1.5rem;
-          color: #2d3748;
+          color: #2E3646;
         }
 
         .section-description {
-          color: #718096;
+          color: #72839E;
           margin-bottom: 20px;
         }
 
@@ -872,20 +873,20 @@ $$;`}</pre>
         }
 
         .sync-message.success {
-          background: #dcfce7;
-          border: 1px solid #86efac;
-          color: #166534;
+          background: #C4FDD8;
+          border: 1px solid #93F9BF;
+          color: #006E5E;
         }
 
         .sync-message.error {
-          background: #fee2e2;
-          border: 1px solid #fca5a5;
-          color: #991b1b;
+          background: #FFC4D5;
+          border: 1px solid #FFB2C3;
+          color: #701027;
         }
 
         /* Status Card */
         .sync-status-card {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          background: linear-gradient(135deg, #1E5AF6 0%, #213288 100%);
           border-radius: 12px;
           padding: 20px;
           margin-bottom: 24px;
@@ -908,11 +909,11 @@ $$;`}</pre>
         }
 
         .status-indicator.active {
-          color: #86efac;
+          color: #93F9BF;
         }
 
         .status-indicator.inactive {
-          color: #fcd34d;
+          color: #FFED76;
         }
 
         .toggle-button {
@@ -932,7 +933,7 @@ $$;`}</pre>
 
         .toggle-button.active {
           background: rgba(239, 68, 68, 0.3);
-          border-color: #ef4444;
+          border-color: #E02954;
         }
 
         .last-sync-info {
@@ -953,18 +954,18 @@ $$;`}</pre>
 
         .sync-status-badge.success {
           background: rgba(134, 239, 172, 0.3);
-          color: #86efac;
+          color: #93F9BF;
         }
 
         .sync-status-badge.failed {
           background: rgba(252, 165, 165, 0.3);
-          color: #fca5a5;
+          color: #FFB2C3;
         }
 
         /* Config Form */
         .sync-config-form {
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: #FFFFFF;
+          border: 1px solid #D5DFEE;
           border-radius: 12px;
           padding: 24px;
           margin-bottom: 24px;
@@ -975,7 +976,7 @@ $$;`}</pre>
           align-items: center;
           gap: 8px;
           margin: 0 0 20px 0;
-          color: #2d3748;
+          color: #2E3646;
           font-size: 1.1rem;
         }
 
@@ -993,7 +994,7 @@ $$;`}</pre>
         }
 
         .help-text {
-          color: #718096;
+          color: #72839E;
           font-size: 0.8rem;
           margin-top: 4px;
         }
@@ -1003,19 +1004,19 @@ $$;`}</pre>
           align-items: center;
           gap: 10px;
           padding: 12px 16px;
-          background: #e2e8f0;
+          background: #D5DFEE;
           border-radius: 6px;
           margin-bottom: 20px;
         }
 
         .cron-display label {
           font-weight: 500;
-          color: #4a5568;
+          color: #465167;
         }
 
         .cron-display code {
-          background: #2d3748;
-          color: #86efac;
+          background: #2E3646;
+          color: #93F9BF;
           padding: 4px 10px;
           border-radius: 4px;
           font-family: monospace;
@@ -1030,7 +1031,7 @@ $$;`}</pre>
         /* History Section */
         .sync-history-section {
           background: white;
-          border: 1px solid #e2e8f0;
+          border: 1px solid #D5DFEE;
           border-radius: 12px;
           padding: 24px;
           margin-bottom: 24px;
@@ -1041,7 +1042,7 @@ $$;`}</pre>
           align-items: center;
           gap: 8px;
           margin: 0 0 20px 0;
-          color: #2d3748;
+          color: #2E3646;
         }
 
         .message-cell {
@@ -1053,8 +1054,8 @@ $$;`}</pre>
 
         /* ICA Sync Section */
         .ica-sync-section {
-          background: #f0fdf4;
-          border: 1px solid #86efac;
+          background: #E4FFEE;
+          border: 1px solid #93F9BF;
           border-radius: 12px;
           padding: 24px;
           margin-bottom: 24px;
@@ -1065,17 +1066,17 @@ $$;`}</pre>
           align-items: center;
           gap: 8px;
           margin: 0 0 8px 0;
-          color: #166534;
+          color: #006E5E;
           font-size: 1.1rem;
         }
 
         .ica-sync-section .section-description {
-          color: #15803d;
+          color: #009274;
           margin-bottom: 16px;
         }
 
         .sync-status-card.ica {
-          background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+          background: linear-gradient(135deg, #00CB88 0%, #00B282 100%);
         }
 
         .sync-stats {
@@ -1087,15 +1088,15 @@ $$;`}</pre>
         }
 
         .sync-message.info {
-          background: #dbeafe;
-          border: 1px solid #93c5fd;
-          color: #1e40af;
+          background: #DBEEFF;
+          border: 1px solid #A0CBFD;
+          color: #2238A8;
         }
 
         /* Setup Instructions */
         .setup-instructions {
-          background: #fffbeb;
-          border: 1px solid #fcd34d;
+          background: #FFFBE9;
+          border: 1px solid #FFED76;
           border-radius: 12px;
           padding: 24px;
         }
@@ -1105,11 +1106,11 @@ $$;`}</pre>
           align-items: center;
           gap: 8px;
           margin: 0 0 16px 0;
-          color: #92400e;
+          color: #E8641F;
         }
 
         .instructions-content {
-          color: #78350f;
+          color: #5D0E1D;
         }
 
         .instructions-content ol {
@@ -1136,13 +1137,13 @@ $$;`}</pre>
         .sql-details summary {
           cursor: pointer;
           font-weight: 600;
-          color: #92400e;
+          color: #E8641F;
           padding: 8px 0;
         }
 
         .sql-code {
-          background: #1e293b;
-          color: #e2e8f0;
+          background: #2E3646;
+          color: #D5DFEE;
           padding: 16px;
           border-radius: 8px;
           overflow-x: auto;

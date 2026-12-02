@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import Select from './Select';
 import { Plus, X, Check, Edit3, Trash2, Users, User, Info, Loader, Calendar, Clock, BookOpen, CheckSquare, ChevronDown, RefreshCw } from 'lucide-react';
 import DateInput from './DateInput';
 import SortableFilterableHeader from './SortableFilterableHeader';
@@ -30,10 +31,10 @@ const DaysSelector = ({ selectedDays, onChange, disabled = false }) => {
 const EditableCell = ({ value, onChange, type = 'text', options = [], placeholder = '', required = false }) => {
   if (type === 'select') {
     return (
-      <select
+      <Select
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
-        className={`editable-select ${required && !value ? 'required' : ''}`}
+        triggerClassName={`editable-select ${required && !value ? 'required' : ''}`}
       >
         <option value="">Select...</option>
         {options.map(option => (
@@ -42,7 +43,7 @@ const EditableCell = ({ value, onChange, type = 'text', options = [], placeholde
             {typeof option === 'string' ? option : option.label}
           </option>
         ))}
-      </select>
+      </Select>
     );
   }
 
@@ -334,16 +335,16 @@ const AssignmentModal = ({
           <div className="form-grid">
             <div className="form-group">
               <label>Grade *</label>
-              <select
+              <Select
                 value={formData.grade}
                 onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                className={`editable-select ${!formData.grade ? 'required' : ''}`}
+                triggerClassName={`editable-select ${!formData.grade ? 'required' : ''}`}
               >
                 <option value="">Select Grade...</option>
                 {GRADE_OPTIONS.map(grade => (
                   <option key={grade} value={grade}>Grade {grade}</option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             <div className="form-group">
@@ -789,33 +790,33 @@ const TeacherAssignmentTable = ({
         }
 
         .raw-sessions-info.empty {
-          background: #f8fafc;
-          border: 1px dashed #cbd5e1;
-          color: #64748b;
+          background: #FFFFFF;
+          border: 1px dashed #BECBDF;
+          color: #72839E;
         }
 
         .raw-sessions-info.loading {
-          background: #eff6ff;
-          border: 1px solid #bfdbfe;
-          color: #1e40af;
+          background: #ECF6FF;
+          border: 1px solid #BECBDF;
+          color: #2238A8;
         }
 
         .raw-sessions-info.error {
-          background: #fef2f2;
-          border: 1px solid #fecaca;
-          color: #dc2626;
+          background: #FFE7EC;
+          border: 1px solid #FFC4D5;
+          color: #E02954;
         }
 
         .raw-sessions-info.no-data {
-          background: #fefce8;
-          border: 1px solid #fde047;
-          color: #a16207;
+          background: #FFFBE9;
+          border: 1px solid #FEE643;
+          color: #F49B26;
         }
 
         .raw-sessions-info.has-data {
-          background: #f0fdf4;
-          border: 1px solid #86efac;
-          color: #166534;
+          background: #E4FFEE;
+          border: 1px solid #93F9BF;
+          color: #006E5E;
           flex-direction: column;
           gap: 12px;
         }
@@ -832,7 +833,7 @@ const TeacherAssignmentTable = ({
         }
 
         .raw-sessions-info .session-count {
-          background: #166534;
+          background: #006E5E;
           color: white;
           padding: 2px 8px;
           border-radius: 12px;
@@ -858,14 +859,14 @@ const TeacherAssignmentTable = ({
           align-items: center;
           gap: 4px;
           font-size: 11px;
-          color: #166534;
+          color: #006E5E;
           font-weight: 600;
           text-transform: uppercase;
         }
 
         .raw-sessions-info .info-item span {
           font-size: 13px;
-          color: #374151;
+          color: #2E3646;
         }
 
         .raw-sessions-info .spinning {
@@ -880,7 +881,7 @@ const TeacherAssignmentTable = ({
         .table-scroll-container {
           overflow-x: auto;
           overflow-y: auto;
-          border: 1px solid #e5e7eb;
+          border: 1px solid #D5DFEE;
           border-radius: 8px;
         }
 
@@ -890,18 +891,18 @@ const TeacherAssignmentTable = ({
         }
 
         .table-scroll-container::-webkit-scrollbar-track {
-          background: #f1f5f9;
+          background: #F3FAFF;
           border-radius: 8px;
         }
 
         .table-scroll-container::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
+          background: #BECBDF;
           border-radius: 8px;
-          border: 2px solid #f1f5f9;
+          border: 2px solid #F3FAFF;
         }
 
         .table-scroll-container::-webkit-scrollbar-thumb:hover {
-          background: #94a3b8;
+          background: #8C9CB6;
         }
 
         .assignment-table {
@@ -914,7 +915,7 @@ const TeacherAssignmentTable = ({
           position: sticky;
           top: 0;
           z-index: 10;
-          background: #f8fafc;
+          background: #FFFFFF;
         }
 
         .assignment-table thead th {
@@ -923,9 +924,9 @@ const TeacherAssignmentTable = ({
           padding: 12px 8px;
           text-align: left;
           font-weight: 600;
-          color: #374151;
-          background: #f8fafc;
-          border-bottom: 2px solid #e2e8f0;
+          color: #2E3646;
+          background: #FFFFFF;
+          border-bottom: 2px solid #D5DFEE;
           user-select: none;
         }
 
@@ -941,12 +942,12 @@ const TeacherAssignmentTable = ({
 
         .assignment-table tbody td {
           padding: 12px 8px;
-          border-bottom: 1px solid #e5e7eb;
+          border-bottom: 1px solid #D5DFEE;
           vertical-align: top;
         }
 
         .assignment-row:hover {
-          background: #f9fafb;
+          background: #FFFFFF;
         }
 
         .actions-cell {
@@ -974,21 +975,21 @@ const TeacherAssignmentTable = ({
         }
 
         .edit-button {
-          background: #dbeafe;
-          color: #1e40af;
+          background: #DBEEFF;
+          color: #2238A8;
         }
 
         .edit-button:hover {
-          background: #bfdbfe;
+          background: #BECBDF;
         }
 
         .delete-button {
-          background: #fee2e2;
-          color: #dc2626;
+          background: #FFC4D5;
+          color: #E02954;
         }
 
         .delete-button:hover {
-          background: #fecaca;
+          background: #FFC4D5;
         }
 
         .cell-data {
@@ -1002,8 +1003,8 @@ const TeacherAssignmentTable = ({
         }
 
         .day-chip {
-          background: #e0e7ff;
-          color: #3730a3;
+          background: #DBEEFF;
+          color: #213288;
           padding: 2px 6px;
           border-radius: 12px;
           font-size: 11px;
@@ -1018,18 +1019,18 @@ const TeacherAssignmentTable = ({
         }
 
         .status-open {
-          background: #dcfce7;
-          color: #166534;
+          background: #C4FDD8;
+          color: #006E5E;
         }
 
         .status-pending {
-          background: #fef3c7;
-          color: #92400e;
+          background: #FFF7C9;
+          color: #E8641F;
         }
 
         .status-upcoming {
-          background: #e0e7ff;
-          color: #3730a3;
+          background: #DBEEFF;
+          color: #213288;
         }
 
         .teacher-assignment {
@@ -1040,7 +1041,7 @@ const TeacherAssignmentTable = ({
 
         .assigned-teacher {
           font-weight: 500;
-          color: #374151;
+          color: #2E3646;
         }
 
         .days-selector {
@@ -1051,24 +1052,24 @@ const TeacherAssignmentTable = ({
 
         .day-button {
           padding: 4px 8px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 4px;
           background: white;
-          color: #6b7280;
+          color: #72839E;
           font-size: 11px;
           cursor: pointer;
           transition: all 0.2s;
         }
 
         .day-button:hover:not(.disabled) {
-          border-color: #9ca3af;
-          background: #f9fafb;
+          border-color: #8C9CB6;
+          background: #FFFFFF;
         }
 
         .day-button.selected {
-          background: #3b82f6;
+          background: #1E5AF6;
           color: white;
-          border-color: #3b82f6;
+          border-color: #1E5AF6;
         }
 
         .day-button.disabled {
@@ -1079,19 +1080,19 @@ const TeacherAssignmentTable = ({
         .editable-input, .editable-select {
           width: 100%;
           padding: 4px 8px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 4px;
           font-size: 14px;
         }
 
         .editable-input:focus, .editable-select:focus {
           outline: none;
-          border-color: #3b82f6;
+          border-color: #1E5AF6;
           box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
 
         .required {
-          border-color: #ef4444;
+          border-color: #E02954;
         }
 
         .resize-handle {
@@ -1113,18 +1114,18 @@ const TeacherAssignmentTable = ({
           top: 0;
           bottom: 0;
           width: 2px;
-          background: #cbd5e1;
+          background: #BECBDF;
           transition: background-color 0.2s;
         }
 
         .resize-handle:hover::before {
-          background: #3b82f6;
+          background: #1E5AF6;
           width: 3px;
           right: 2.5px;
         }
 
         .resize-handle:active::before {
-          background: #2563eb;
+          background: #1E5AF6;
           width: 4px;
           right: 2px;
         }
@@ -1144,14 +1145,14 @@ const TeacherAssignmentTable = ({
           justify-content: between;
           align-items: center;
           padding: 20px 24px;
-          border-bottom: 1px solid #e5e7eb;
+          border-bottom: 1px solid #D5DFEE;
         }
 
         .modal-header h3 {
           margin: 0;
           font-size: 18px;
           font-weight: 600;
-          color: #111827;
+          color: #181B25;
           flex: 1;
         }
 
@@ -1160,14 +1161,14 @@ const TeacherAssignmentTable = ({
           border: none;
           padding: 4px;
           cursor: pointer;
-          color: #6b7280;
+          color: #72839E;
           border-radius: 4px;
           transition: all 0.2s;
         }
 
         .modal-close-button:hover {
-          background: #f3f4f6;
-          color: #374151;
+          background: #F3FAFF;
+          color: #2E3646;
         }
 
         .modal-form {
@@ -1193,7 +1194,7 @@ const TeacherAssignmentTable = ({
 
         .form-group label {
           font-weight: 500;
-          color: #374151;
+          color: #2E3646;
           font-size: 14px;
         }
 
@@ -1202,14 +1203,14 @@ const TeacherAssignmentTable = ({
           gap: 12px;
           justify-content: flex-end;
           padding-top: 20px;
-          border-top: 1px solid #e5e7eb;
+          border-top: 1px solid #D5DFEE;
         }
 
         .cancel-button {
           padding: 8px 16px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           background: white;
-          color: #374151;
+          color: #2E3646;
           border-radius: 6px;
           cursor: pointer;
           font-weight: 500;
@@ -1217,14 +1218,14 @@ const TeacherAssignmentTable = ({
         }
 
         .cancel-button:hover {
-          background: #f9fafb;
-          border-color: #9ca3af;
+          background: #FFFFFF;
+          border-color: #8C9CB6;
         }
 
         .save-button {
           padding: 8px 16px;
           border: none;
-          background: #3b82f6;
+          background: #1E5AF6;
           color: white;
           border-radius: 6px;
           cursor: pointer;
@@ -1233,37 +1234,37 @@ const TeacherAssignmentTable = ({
         }
 
         .save-button:hover {
-          background: #2563eb;
+          background: #1E5AF6;
         }
 
         .form-group.replacement-field {
-          border: 1px solid #e5e7eb;
+          border: 1px solid #D5DFEE;
           border-radius: 8px;
           padding: 12px;
-          background: #f8fafc;
+          background: #FFFFFF;
         }
 
         .form-group.replacement-field label {
-          color: #1f2937;
+          color: #2E3646;
           font-weight: 600;
           margin-bottom: 8px;
         }
 
         .form-group.replacement-field .editable-select {
           background: white;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
         }
 
         .replacement-section {
           grid-column: 1 / -1;
-          border-top: 1px solid #e5e7eb;
+          border-top: 1px solid #D5DFEE;
           padding-top: 20px;
           margin-top: 16px;
         }
 
         .replacement-section h4 {
           margin: 0 0 16px 0;
-          color: #374151;
+          color: #2E3646;
           font-size: 16px;
           font-weight: 600;
         }
@@ -1278,13 +1279,13 @@ const TeacherAssignmentTable = ({
           justify-content: space-between;
           padding: 10px 12px;
           background: white;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 6px;
         }
 
         .assigned-teacher-name {
           font-weight: 500;
-          color: #374151;
+          color: #2E3646;
         }
 
         .remove-teacher-button {
@@ -1292,8 +1293,8 @@ const TeacherAssignmentTable = ({
           align-items: center;
           justify-content: center;
           padding: 4px;
-          background: #fee2e2;
-          color: #dc2626;
+          background: #FFC4D5;
+          color: #E02954;
           border: none;
           border-radius: 4px;
           cursor: pointer;
@@ -1301,7 +1302,7 @@ const TeacherAssignmentTable = ({
         }
 
         .remove-teacher-button:hover {
-          background: #fecaca;
+          background: #FFC4D5;
         }
 
         .recommendation-button {
@@ -1311,7 +1312,7 @@ const TeacherAssignmentTable = ({
           gap: 8px;
           width: 100%;
           padding: 10px 16px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 6px;
           font-size: 14px;
           font-weight: 500;
@@ -1320,25 +1321,25 @@ const TeacherAssignmentTable = ({
         }
 
         .recommendation-button.guru-button {
-          background: #dbeafe;
-          color: #1e40af;
-          border-color: #93c5fd;
+          background: #DBEEFF;
+          color: #2238A8;
+          border-color: #A0CBFD;
         }
 
         .recommendation-button.guru-button:hover {
-          background: #bfdbfe;
-          border-color: #60a5fa;
+          background: #BECBDF;
+          border-color: #75ABFB;
         }
 
         .recommendation-button.mentor-button {
-          background: #fef3c7;
-          color: #92400e;
-          border-color: #fcd34d;
+          background: #FFF7C9;
+          color: #E8641F;
+          border-color: #FFED76;
         }
 
         .recommendation-button.mentor-button:hover {
-          background: #fde68a;
-          border-color: #fbbf24;
+          background: #FFF3A8;
+          border-color: #FFD12E;
         }
 
         /* Checkbox styles */
@@ -1352,14 +1353,14 @@ const TeacherAssignmentTable = ({
           width: 18px;
           height: 18px;
           cursor: pointer;
-          accent-color: #3b82f6;
+          accent-color: #1E5AF6;
         }
 
         .select-all-checkbox {
           width: 18px;
           height: 18px;
           cursor: pointer;
-          accent-color: #3b82f6;
+          accent-color: #1E5AF6;
         }
 
         /* Bulk action bar */
@@ -1368,7 +1369,7 @@ const TeacherAssignmentTable = ({
           align-items: center;
           justify-content: space-between;
           padding: 12px 16px;
-          background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+          background: linear-gradient(135deg, #1E5AF6 0%, #1A48D0 100%);
           border-radius: 8px;
           margin-bottom: 12px;
           color: white;
@@ -1419,12 +1420,12 @@ const TeacherAssignmentTable = ({
         }
 
         .bulk-action-bar .bulk-delete-btn {
-          background: #dc2626;
+          background: #E02954;
           color: white;
         }
 
         .bulk-action-bar .bulk-delete-btn:hover:not(:disabled) {
-          background: #b91c1c;
+          background: #B21F42;
         }
 
         .bulk-action-bar .bulk-delete-btn:disabled {
@@ -1452,12 +1453,12 @@ const TeacherAssignmentTable = ({
         }
 
         .bulk-status-btn {
-          background: #10b981;
+          background: #00B282;
           color: white;
         }
 
         .bulk-status-btn:hover:not(:disabled) {
-          background: #059669;
+          background: #009274;
         }
 
         .bulk-status-btn:disabled {
@@ -1491,7 +1492,7 @@ const TeacherAssignmentTable = ({
           padding: 10px 16px;
           border: none;
           background: none;
-          color: #374151;
+          color: #2E3646;
           font-size: 14px;
           cursor: pointer;
           transition: background 0.15s;
@@ -1499,28 +1500,28 @@ const TeacherAssignmentTable = ({
         }
 
         .status-dropdown-menu button:hover {
-          background: #f3f4f6;
+          background: #F3FAFF;
         }
 
         .status-dropdown-menu .status-open {
-          color: #059669;
+          color: #009274;
         }
 
         .status-dropdown-menu .status-pending {
-          color: #d97706;
+          color: #F49B26;
         }
 
         .status-dropdown-menu .status-upcoming {
-          color: #6366f1;
+          color: #1E5AF6;
         }
 
         /* Selected row highlight */
         .assignment-row.selected {
-          background: #eff6ff !important;
+          background: #ECF6FF !important;
         }
 
         .assignment-row.selected:hover {
-          background: #dbeafe !important;
+          background: #DBEEFF !important;
         }
       `}</style>
 

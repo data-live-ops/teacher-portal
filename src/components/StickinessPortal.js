@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import Select from './Select';
+import TabBar from './TabBar';
 import { stickinessSupabase } from '../lib/stickinessSupabaseClient';
 import { supabase } from '../lib/supabaseClient.mjs';
 import StickinessWeeklyGrid from './StickinessWeeklyGrid';
@@ -212,30 +214,25 @@ function StickinessPortal() {
   return (
     <div className="stickiness-portal">
       <div className="stickiness-type-tabs">
-        <div className="tab-navigation" style={{ maxWidth: 'fit-content' }}>
-          <button
-            className={`tab-button ${stickinessType === 'historical' ? 'active' : ''}`}
-            onClick={() => setStickinessType('historical')}
-          >
-            Historical
-          </button>
-          <button
-            className={`tab-button ${stickinessType === 'active' ? 'active' : ''}`}
-            onClick={() => setStickinessType('active')}
-          >
-            Active Student
-          </button>
-        </div>
+        <TabBar
+          aria-label="Stickiness type"
+          items={[
+            { value: 'historical', label: 'Historical' },
+            { value: 'active', label: 'Active Student' },
+          ]}
+          value={stickinessType}
+          onChange={setStickinessType}
+        />
 
-        <select
-          className="filter-select"
+        <Select
+         
           value={selectedSemesterId || ''}
           onChange={(e) => setSelectedSemesterId(Number(e.target.value))}
         >
           {semesters.map((s) => (
             <option key={s.id} value={s.id}>{s.name}</option>
           ))}
-        </select>
+        </Select>
 
         {lastSyncedAt && (
           <span className="attendance-last-synced" style={{ marginLeft: 'auto' }}>
@@ -246,29 +243,22 @@ function StickinessPortal() {
 
       <div className="stickiness-approach-row">
         <span className="stickiness-approach-label">Approach:</span>
-        <div className="tab-navigation" style={{ maxWidth: 'fit-content' }}>
-          {APPROACHES.map((a) => (
-            <button
-              key={a.key}
-              className={`tab-button ${approach === a.key ? 'active' : ''}`}
-              onClick={() => setApproach(a.key)}
-            >
-              {a.label}
-            </button>
-          ))}
-        </div>
+        <TabBar
+          aria-label="Approach"
+          items={APPROACHES.map((a) => ({ value: a.key, label: a.label }))}
+          value={approach}
+          onChange={setApproach}
+        />
       </div>
 
-      <div className="tab-navigation">
-        {VIEWS.map((v) => (
-          <button
-            key={v.key}
-            className={`tab-button ${activeView === v.key ? 'active' : ''}`}
-            onClick={() => setActiveView(v.key)}
-          >
-            {v.label}
-          </button>
-        ))}
+      <div className="cl-tabbar-row">
+        <TabBar
+          fullWidth
+          aria-label="Stickiness view"
+          items={VIEWS.map((v) => ({ value: v.key, label: v.label }))}
+          value={activeView}
+          onChange={setActiveView}
+        />
       </div>
 
       {error && <div className="stickiness-error">{error}</div>}

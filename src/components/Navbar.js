@@ -15,6 +15,25 @@ const Navbar = ({ userEmail, onLoginClick, isLoggedIn, onLogoutClick }) => {
     const navigate = useNavigate();
     const { canView } = usePermissions();
 
+    const go = (path) => { navigate(path); setShowMenu(false); };
+    const menuKey = (action) => (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); }
+    };
+    const displayName = userAvatar
+        ? (userAvatar.last_name || userAvatar.first_name || userEmail?.email)
+        : (userEmail?.displayName || userEmail?.email);
+    const menuItems = [
+        { path: '/', label: 'Home', feature: null },
+        { path: '/individual-schedule', label: 'Individual Schedule', feature: 'individual_schedule' },
+        { path: '/piket-schedule', label: 'Piket Schedule', feature: 'piket_schedule' },
+        { path: '/teacher-assignment', label: 'Teacher Assignment', feature: 'teacher_assignment' },
+        { path: '/teacher-utilization', label: 'Teacher Utilization', feature: 'teacher_utilization' },
+        { path: '/in-class-assessment', label: 'In Class Assessment', feature: 'in_class_assessment' },
+        { path: '/teacher-monitoring', label: 'Teacher Monitoring', feature: 'teacher_monitoring' },
+        { path: '/attendance-portal', label: 'Attendance & Stickiness', feature: 'attendance_portal' },
+        { path: '/data-management', label: 'Data Management', feature: 'data_management' },
+    ].filter(item => !item.feature || canView(item.feature));
+
     useEffect(() => {
         function handleClickOutside(event) {
             if (menuRef.current && !menuRef.current.contains(event.target)) {
@@ -41,59 +60,71 @@ const Navbar = ({ userEmail, onLoginClick, isLoggedIn, onLogoutClick }) => {
     }, [userEmail]);
 
     return (
-        <nav className="navbar">
-            <div className="navbar-left" onClick={() => { navigate('/'); setShowMenu(false); }}>
+        <nav className="navbar" aria-label="Main navigation">
+            <div
+                className="navbar-left"
+                role="link"
+                tabIndex={0}
+                onClick={() => go('/')}
+                onKeyDown={menuKey(() => go('/'))}
+            >
                 <img
                     src="https://media.sessions.colearn.id/assets/other/images/2025-06-30T03:14:43.279Z-unnamed-4.png"
-                    alt="Logo"
+                    alt="Colearn logo"
                     className="navbar-logo"
                 />
                 <span className="navbar-title">Teacher Portal</span>
             </div>
             <div className="navbar-right">
                 <NotificationBell userEmail={userEmail} />
-                <span className="navbar-user">{userAvatar ? `Halo, ${userAvatar.last_name || userAvatar.first_name || userEmail}` : `Halo, Kak ${userEmail?.displayName}!`}</span>
-                <img className='user-profile-photo' src={userAvatar ? userAvatar.url : userEmail?.photoURL} />
+                <span className="navbar-user">{displayName ? `Halo, ${displayName}` : 'Halo!'}</span>
+                <img
+                    className="user-profile-photo"
+                    src={userAvatar ? userAvatar.url : userEmail?.photoURL}
+                    alt={displayName ? `Foto profil ${displayName}` : 'Foto profil'}
+                />
                 <div ref={menuRef} style={{ position: 'relative', display: 'inline-block' }}>
-                    <img
-                        className='navbar-profile'
-                        src={showMenu ? chevronUpIcon : chevronDownIcon}
-                        style={{ cursor: 'pointer' }}
+                    <button
+                        type="button"
+                        className="navbar-profile-btn"
+                        aria-haspopup="menu"
+                        aria-expanded={showMenu}
+                        aria-label={showMenu ? 'Tutup menu' : 'Buka menu'}
                         onClick={() => setShowMenu(prev => !prev)}
-                    />
+                    >
+                        <img
+                            className="navbar-profile"
+                            src={showMenu ? chevronUpIcon : chevronDownIcon}
+                            alt=""
+                        />
+                    </button>
                     {showMenu && (
-                        <ul className="navbar-dropdown-menu">
-                            <li onClick={() => { navigate('/'); setShowMenu(false); }}>Home</li>
-                            {canView('individual_schedule') && (
-                                <li onClick={() => { navigate('/individual-schedule'); setShowMenu(false); }}>Individual Schedule</li>
-                            )}
-                            {canView('piket_schedule') && (
-                                <li onClick={() => { navigate('/piket-schedule'); setShowMenu(false); }}>Piket Schedule</li>
-                            )}
-                            {canView('teacher_assignment') && (
-                                <li onClick={() => { navigate('/teacher-assignment'); setShowMenu(false); }}>Teacher Assignment</li>
-                            )}
-                            {canView('teacher_utilization') && (
-                                <li onClick={() => { navigate('/teacher-utilization'); setShowMenu(false); }}>Teacher Utilization</li>
-                            )}
-                            {canView('in_class_assessment') && (
-                                <li onClick={() => { navigate('/in-class-assessment'); setShowMenu(false); }}>In Class Assessment</li>
-                            )}
-                            {canView('teacher_monitoring') && (
-                                <li onClick={() => { navigate('/teacher-monitoring'); setShowMenu(false); }}>Teacher Monitoring</li>
-                            )}
-                            {canView('attendance_portal') && (
-                                <li onClick={() => { navigate('/attendance-portal'); setShowMenu(false); }}>Attendance & Stickiness</li>
-                            )}
-                            {canView('data_management') && (
-                                <li onClick={() => { navigate('/data-management'); setShowMenu(false); }}>Data Management</li>
-                            )}
-                            <li onClick={onLogoutClick}>Log Out</li>
+                        <ul className="navbar-dropdown-menu" role="menu">
+                            {menuItems.map(item => (
+                                <li
+                                    key={item.path}
+                                    role="menuitem"
+                                    tabIndex={0}
+                                    onClick={() => go(item.path)}
+                                    onKeyDown={menuKey(() => go(item.path))}
+                                >
+                                    {item.label}
+                                </li>
+                            ))}
+                            <li
+                                className="navbar-dropdown-logout"
+                                role="menuitem"
+                                tabIndex={0}
+                                onClick={onLogoutClick}
+                                onKeyDown={menuKey(onLogoutClick)}
+                            >
+                                Log Out
+                            </li>
                         </ul>
                     )}
                 </div>
             </div>
-        </nav >
+        </nav>
     );
 }
 

@@ -27,7 +27,6 @@ function Links({ category, onBack }) {
             fetchLinks();
         }
     }, [category]);
-    console.log(`cek links data: ${linksData}`)
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth <= 768);
@@ -111,8 +110,8 @@ function Links({ category, onBack }) {
                                         key={index}
                                         height={50}
                                         width={300}
-                                        baseColor="#c4e2f5"
-                                        highlightColor="#e6f6ff"
+                                        baseColor="#DBEEFF"
+                                        highlightColor="#ECF6FF"
                                     />
                                 ))}
                             </div>
@@ -150,8 +149,8 @@ function Links({ category, onBack }) {
                                         key={index}
                                         height={50}
                                         width={300}
-                                        baseColor="#c4e2f5"
-                                        highlightColor="#e6f6ff"
+                                        baseColor="#DBEEFF"
+                                        highlightColor="#ECF6FF"
                                     />
                                 ))}
                             </div>

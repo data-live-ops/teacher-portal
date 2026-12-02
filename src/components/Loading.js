@@ -20,13 +20,13 @@ const LoadingSpinner = () => {
                 <div className="spinner"></div>
                 <p style={{
                     marginTop: '20px',
-                    color: '#4a5568',
+                    color: '#465167',
                     fontWeight: 500,
                     animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
                 }}>Santai dulu, bestie...</p>
                 <p style={{
                     fontSize: '14px',
-                    color: '#718096',
+                    color: '#72839E',
                     marginTop: '8px'
                 }}>Data lagi loading, ambil kopi aja dulu! ☕</p>
 
@@ -46,8 +46,8 @@ const LoadingSpinner = () => {
             .spinner {
               width: 50px;
               height: 50px;
-              border: 4px solid #f3f3f3;
-              border-top: 4px solid #3498db;
+              border: 4px solid #D5DFEE;
+              border-top: 4px solid #1E5AF6;
               border-radius: 50%;
               animation: spin 1s linear infinite;
               margin: 0 auto;
@@ -62,7 +62,7 @@ const LoadingSpinner = () => {
               height: 100%;
               border-radius: 50%;
               border: 4px solid transparent;
-              border-top-color: #3498db;
+              border-top-color: #1E5AF6;
               animation: spin 0.8s linear infinite;
             }
           `}

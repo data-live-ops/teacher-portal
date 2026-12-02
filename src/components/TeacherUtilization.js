@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Select from './Select';
 import { Users, TrendingUp, AlertCircle, CheckCircle, XCircle, Search, ArrowUpDown, ArrowUp, ArrowDown, RefreshCw, Calendar, Download } from 'lucide-react';
 import '../styles/TeacherAssignment.css';
 import '../styles/TeacherUtilization.css';
@@ -493,30 +494,21 @@ const TeacherUtilization = ({ user, onLogout }) => {
                         {selectedSemester && (
                             <div style={{ marginTop: '12px', display: 'flex', gap: '12px', alignItems: 'center' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <Calendar size={18} color="#3b82f6" />
-                                    <select
+                                    <Calendar size={18} color="#1E5AF6" />
+                                    <Select className="cl-select--semester"
                                         value={selectedSemester?.id || ''}
                                         onChange={(e) => {
                                             const semester = semesters.find(s => s.id === e.target.value);
                                             setSelectedSemester(semester);
                                         }}
-                                        style={{
-                                            padding: '8px 12px',
-                                            borderRadius: '6px',
-                                            border: '2px solid #3b82f6',
-                                            fontSize: '14px',
-                                            fontWeight: '500',
-                                            cursor: 'pointer',
-                                            minWidth: '200px',
-                                            background: 'white'
-                                        }}
+                                       
                                     >
                                         {semesters.map(sem => (
                                             <option key={sem.id} value={sem.id}>
                                                 {sem.name} {sem.is_active ? '(Active)' : ''}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                             </div>
                         )}
@@ -540,12 +532,12 @@ const TeacherUtilization = ({ user, onLogout }) => {
                             gap: '8px',
                             padding: '10px 16px',
                             background: 'white',
-                            border: '1px solid #e2e8f0',
+                            border: '1px solid #D5DFEE',
                             borderRadius: '8px',
                             fontSize: '14px',
                             cursor: 'pointer',
                             fontWeight: '500',
-                            color: '#374151'
+                            color: '#2E3646'
                         }}>
                             <input
                                 type="checkbox"
@@ -556,24 +548,16 @@ const TeacherUtilization = ({ user, onLogout }) => {
                             Show Inactive
                         </label>
 
-                        <select
+                        <Select
                             value={filters.gjStatus50}
                             onChange={(e) => setFilters({ ...filters, gjStatus50: e.target.value })}
-                            style={{
-                                padding: '10px 12px',
-                                border: '1px solid #e2e8f0',
-                                borderRadius: '8px',
-                                background: 'white',
-                                fontSize: '14px',
-                                cursor: 'pointer',
-                                minWidth: '160px'
-                            }}
+                           
                         >
                             <option value="">All GJ 50% Status</option>
                             <option value="FULL CAPACITY">Full Capacity</option>
                             <option value="MEET MINIMUM">Meet Minimum</option>
                             <option value="BELOW MINIMUM">Below Minimum</option>
-                        </select>
+                        </Select>
 
                         <button
                             onClick={handleRecalculate}
@@ -592,7 +576,7 @@ const TeacherUtilization = ({ user, onLogout }) => {
                             onClick={handleExportCSV}
                             disabled={filteredAndSortedData.length === 0}
                             className="dropdown-button"
-                            style={{ backgroundColor: '#10b981' }}
+                            style={{ backgroundColor: '#00B282' }}
                             title="Export current view to CSV"
                         >
                             <Download size={16} />
@@ -609,9 +593,9 @@ const TeacherUtilization = ({ user, onLogout }) => {
                             padding: '12px 16px',
                             marginBottom: '16px',
                             borderRadius: '8px',
-                            background: recalculateResult.success ? '#dcfce7' : '#fee2e2',
-                            border: `1px solid ${recalculateResult.success ? '#86efac' : '#fca5a5'}`,
-                            color: recalculateResult.success ? '#166534' : '#dc2626',
+                            background: recalculateResult.success ? '#C4FDD8' : '#FFC4D5',
+                            border: `1px solid ${recalculateResult.success ? '#93F9BF' : '#FFB2C3'}`,
+                            color: recalculateResult.success ? '#006E5E' : '#E02954',
                             display: 'flex',
                             alignItems: 'flex-start',
                             gap: '12px'
@@ -651,7 +635,7 @@ const TeacherUtilization = ({ user, onLogout }) => {
                                 border: 'none',
                                 cursor: 'pointer',
                                 padding: '4px',
-                                color: recalculateResult.success ? '#166534' : '#dc2626'
+                                color: recalculateResult.success ? '#006E5E' : '#E02954'
                             }}
                         >
                             <XCircle size={16} />
@@ -925,7 +909,7 @@ const TeacherUtilization = ({ user, onLogout }) => {
                                     key={teacher.id}
                                     style={{
                                         opacity: teacher.is_active_in_semester ? 1 : 0.6,
-                                        background: teacher.is_active_in_semester ? 'transparent' : '#f9fafb'
+                                        background: teacher.is_active_in_semester ? 'transparent' : '#FFFFFF'
                                     }}
                                 >
                                     <td className="teacher-name">
@@ -936,8 +920,8 @@ const TeacherUtilization = ({ user, onLogout }) => {
                                                 <span style={{
                                                     marginLeft: '8px',
                                                     padding: '2px 8px',
-                                                    background: '#fee2e2',
-                                                    color: '#991b1b',
+                                                    background: '#FFC4D5',
+                                                    color: '#701027',
                                                     fontSize: '0.75rem',
                                                     borderRadius: '12px',
                                                     fontWeight: 600

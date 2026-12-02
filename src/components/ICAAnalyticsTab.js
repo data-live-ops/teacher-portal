@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import Select from './Select';
+import TabBar from './TabBar';
 import { GitCompare, X } from 'lucide-react';
 import '../styles/TeacherAssignment.css';
 import '../styles/ICAAnalytics.css';
@@ -63,18 +65,14 @@ const ICAAnalyticsTab = () => {
                 </div>
             </div>
 
-            <div className="tab-navigation">
-                {SUB_TABS.map(tab => {
-                    return (
-                        <button
-                            key={tab.key}
-                            className={`tab-button ${activeSubTab === tab.key ? 'active' : ''}`}
-                            onClick={() => setActiveSubTab(tab.key)}
-                        >
-                            {tab.label}
-                        </button>
-                    );
-                })}
+            <div className="cl-tabbar-row">
+                <TabBar
+                    fullWidth
+                    aria-label="Analytics view"
+                    items={SUB_TABS.map(tab => ({ value: tab.key, label: tab.label }))}
+                    value={activeSubTab}
+                    onChange={setActiveSubTab}
+                />
             </div>
 
             {activeSubTab === 'historical' && <ClassificationOverview mode="historical" />}
@@ -97,7 +95,7 @@ const ICAAnalyticsTab = () => {
 // to match the Below/Optimal/Above badges elsewhere in this table (validated
 // CVD-safe adjacent pairs via the dataviz skill's validate_palette.js).
 // ============================================================================
-const DISTRIBUTION_POINT_COLOR = { below: '#dc2626', optimal: '#3b82f6', above: '#16a34a' };
+const DISTRIBUTION_POINT_COLOR = { below: '#E02954', optimal: '#1E5AF6', above: '#00B282' };
 const DIST_CHART_WIDTH = 96;
 const DIST_CHART_HEIGHT = 40;
 const DIST_CHART_PAD = 6;
@@ -134,7 +132,7 @@ const DistributionChart = ({ pctBelow, pctOptimal, pctAbove, totalBelow, totalOp
             <polyline
                 points={coords.map(c => `${c.x},${c.y}`).join(' ')}
                 fill="none"
-                stroke="#94a3b8"
+                stroke="#8C9CB6"
                 strokeWidth={2}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -146,7 +144,7 @@ const DistributionChart = ({ pctBelow, pctOptimal, pctAbove, totalBelow, totalOp
                     cy={c.y}
                     r={DIST_DOT_RADIUS}
                     fill={DISTRIBUTION_POINT_COLOR[c.key]}
-                    stroke="#fff"
+                    stroke="#FFFFFF"
                     strokeWidth={2}
                     tabIndex={0}
                     className="ica-distribution-dot"
@@ -380,15 +378,15 @@ const ClassificationOverview = ({ mode }) => {
                             </div>
                         </div>
                         <div className="filter-group">
-                            <select value={weekFilter} onChange={(e) => setWeekFilter(e.target.value)} className="filter-select">
+                            <Select value={weekFilter} onChange={(e) => setWeekFilter(e.target.value)}>
                                 {availableWeeks.map(w => <option key={w} value={w}>Week of {formatDate(w)}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="filter-group">
-                            <select value={gradeFilter} onChange={(e) => setGradeFilter(e.target.value)} className="filter-select">
+                            <Select value={gradeFilter} onChange={(e) => setGradeFilter(e.target.value)}>
                                 <option value="">All Grades</option>
                                 {grades.map(g => <option key={g} value={g}>{g}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="search-bar">
                             <input
@@ -416,34 +414,34 @@ const ClassificationOverview = ({ mode }) => {
                     <div className="header-actions" style={{ marginBottom: 16 }}>
                         <div className="filter-group">
                             <span className="filter-label">Grade</span>
-                            <select value={compareGrade} onChange={(e) => setCompareGrade(e.target.value)} className="filter-select">
+                            <Select value={compareGrade} onChange={(e) => setCompareGrade(e.target.value)}>
                                 <option value="">Select Grade</option>
                                 {compareGrades.map(g => <option key={g} value={g}>{g}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="filter-group">
                             <span className="filter-label">Slot</span>
-                            <select
+                            <Select
                                 value={compareSlot}
                                 onChange={(e) => setCompareSlot(e.target.value)}
-                                className="filter-select"
+                               
                                 disabled={!compareGrade}
                             >
                                 <option value="">Select Slot</option>
                                 {compareSlots.map(s => <option key={s} value={s}>{s}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="filter-group">
                             <span className="filter-label">Week A</span>
-                            <select value={weekA} onChange={(e) => setWeekA(e.target.value)} className="filter-select">
+                            <Select value={weekA} onChange={(e) => setWeekA(e.target.value)}>
                                 {availableWeeks.map(w => <option key={w} value={w}>Week of {formatDate(w)}</option>)}
-                            </select>
+                            </Select>
                         </div>
                         <div className="filter-group">
                             <span className="filter-label">Week B</span>
-                            <select value={weekB} onChange={(e) => setWeekB(e.target.value)} className="filter-select">
+                            <Select value={weekB} onChange={(e) => setWeekB(e.target.value)}>
                                 {availableWeeks.map(w => <option key={w} value={w}>Week of {formatDate(w)}</option>)}
-                            </select>
+                            </Select>
                         </div>
                     </div>
 
@@ -632,8 +630,8 @@ const DUMBBELL_ROWS = [
     { key: 'optimal', label: 'Optimal' },
     { key: 'above', label: 'Above' },
 ];
-const DUMBBELL_COLOR_A = '#3b82f6';
-const DUMBBELL_COLOR_B = '#64748b';
+const DUMBBELL_COLOR_A = '#1E5AF6';
+const DUMBBELL_COLOR_B = '#72839E';
 
 const DumbbellChart = ({ rowA, rowB }) => {
     const width = 560;
@@ -666,8 +664,8 @@ const DumbbellChart = ({ rowA, rowB }) => {
         >
             {[0, 25, 50, 75, 100].map(g => (
                 <g key={g}>
-                    <line x1={xFor(g)} x2={xFor(g)} y1={padTop - 4} y2={height - padBottom} stroke="#e1e0d9" strokeWidth={1} />
-                    <text x={xFor(g)} y={height - padBottom + 16} textAnchor="middle" fontSize="10" fill="#898781">{g}%</text>
+                    <line x1={xFor(g)} x2={xFor(g)} y1={padTop - 4} y2={height - padBottom} stroke="#FFFBE9" strokeWidth={1} />
+                    <text x={xFor(g)} y={height - padBottom + 16} textAnchor="middle" fontSize="10" fill="#72839E">{g}%</text>
                 </g>
             ))}
             {DUMBBELL_ROWS.map((row, i) => {
@@ -681,23 +679,23 @@ const DumbbellChart = ({ rowA, rowB }) => {
 
                 return (
                     <g key={row.key}>
-                        <text x={padLeft - 12} y={y + 4} textAnchor="end" fontSize="12" fontWeight="600" fill="#334155">
+                        <text x={padLeft - 12} y={y + 4} textAnchor="end" fontSize="12" fontWeight="600" fill="#2E3646">
                             {row.label}
                         </text>
                         {xA != null && xB != null && (
-                            <line x1={xA} y1={y} x2={xB} y2={y} stroke="#cbd5e1" strokeWidth={2} />
+                            <line x1={xA} y1={y} x2={xB} y2={y} stroke="#BECBDF" strokeWidth={2} />
                         )}
                         {xB != null && (
                             <g>
-                                <circle cx={xB} cy={y} r={6} fill={DUMBBELL_COLOR_B} stroke="#fff" strokeWidth={2} tabIndex={0} className="ica-dumbbell-dot">
+                                <circle cx={xB} cy={y} r={6} fill={DUMBBELL_COLOR_B} stroke="#FFFFFF" strokeWidth={2} tabIndex={0} className="ica-dumbbell-dot">
                                     <title>{`Week B: ${pctB.toFixed(1)}%`}</title>
                                 </circle>
-                                <text x={xB} y={y + 19} textAnchor="middle" fontSize="10" fill="#64748b">{pctB.toFixed(0)}%</text>
+                                <text x={xB} y={y + 19} textAnchor="middle" fontSize="10" fill="#72839E">{pctB.toFixed(0)}%</text>
                             </g>
                         )}
                         {xA != null && (
                             <g>
-                                <circle cx={xA} cy={y} r={6} fill={DUMBBELL_COLOR_A} stroke="#fff" strokeWidth={2} tabIndex={0} className="ica-dumbbell-dot">
+                                <circle cx={xA} cy={y} r={6} fill={DUMBBELL_COLOR_A} stroke="#FFFFFF" strokeWidth={2} tabIndex={0} className="ica-dumbbell-dot">
                                     <title>{`Week A: ${pctA.toFixed(1)}%`}</title>
                                 </circle>
                                 <text x={xA} y={y - 13} textAnchor="middle" fontSize="10" fontWeight="600" fill={DUMBBELL_COLOR_A}>{pctA.toFixed(0)}%</text>
@@ -921,14 +919,14 @@ const GradeBreakdown = () => {
             <div className="header-actions" style={{ marginBottom: 16 }}>
                 <div className="filter-group">
                     <span className="filter-label">Grade</span>
-                    <select
+                    <Select
                         value={selectedGrade}
                         onChange={(e) => setSelectedGrade(e.target.value)}
-                        className="filter-select"
+                       
                     >
                         <option value="">Select Grade</option>
                         {grades.map(g => <option key={g} value={g}>{g}</option>)}
-                    </select>
+                    </Select>
                 </div>
                 {selectedGrade && (
                     <>
@@ -1025,7 +1023,7 @@ const QuestionTrendChart = ({ weeks }) => {
 
     if (validWeeks.length === 1) {
         const pct = validWeeks[0].pctFull;
-        const color = pct >= 80 ? '#16a34a' : pct >= 50 ? '#3b82f6' : '#dc2626';
+        const color = pct >= 80 ? '#00B282' : pct >= 50 ? '#1E5AF6' : '#E02954';
         return (
             <div className="ica-trend-bar-wrap" title={`${formatDate(validWeeks[0].week)}: ${pct.toFixed(1)}%`}>
                 <div className="ica-trend-bar-track">
@@ -1052,7 +1050,7 @@ const QuestionTrendChart = ({ weeks }) => {
     const yFor = (v) => range === 0 ? height / 2 : padY + plotH - ((v - minV) / range) * plotH;
 
     const lastPct = validWeeks[validWeeks.length - 1].pctFull;
-    const lineColor = lastPct >= 80 ? '#16a34a' : lastPct >= 50 ? '#3b82f6' : '#dc2626';
+    const lineColor = lastPct >= 80 ? '#00B282' : lastPct >= 50 ? '#1E5AF6' : '#E02954';
 
     const pts = validWeeks.map((w, i) => ({ x: xFor(i), y: yFor(w.pctFull), pct: w.pctFull, week: w.week }));
 
@@ -1067,7 +1065,7 @@ const QuestionTrendChart = ({ weeks }) => {
                 strokeLinecap="round"
             />
             {pts.map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r={3} fill={lineColor} stroke="#fff" strokeWidth={1}>
+                <circle key={i} cx={p.x} cy={p.y} r={3} fill={lineColor} stroke="#FFFFFF" strokeWidth={1}>
                     <title>{`${formatDate(p.week)}: ${p.pct.toFixed(1)}%`}</title>
                 </circle>
             ))}
@@ -1342,15 +1340,15 @@ const QuestionsBreakdown = () => {
             <div className="header-actions" style={{ marginBottom: 16 }}>
                 <div className="filter-group">
                     <span className="filter-label">Question Type</span>
-                    <select
+                    <Select
                         value={questionTypeFilter}
                         onChange={(e) => setQuestionTypeFilter(e.target.value)}
-                        className="filter-select"
+                       
                     >
                         <option value="all">All Questions</option>
                         <option value="mandatory">Mandatory Only</option>
                         <option value="non_mandatory">Non-Mandatory Only</option>
-                    </select>
+                    </Select>
                 </div>
                 <div className="filter-group ica-question-search-group">
                     <span className="filter-label">Question</span>
@@ -1497,10 +1495,10 @@ const QuestionsBreakdown = () => {
                                 <div className="header-actions" style={{ marginBottom: 12 }}>
                                     <div className="filter-group">
                                         <span className="filter-label">Grade</span>
-                                        <select value={gradeFilter} onChange={(e) => setGradeFilter(e.target.value)} className="filter-select">
+                                        <Select value={gradeFilter} onChange={(e) => setGradeFilter(e.target.value)}>
                                             <option value="">All Grades</option>
                                             {availableGrades.map(g => <option key={g} value={g}>{g}</option>)}
-                                        </select>
+                                        </Select>
                                     </div>
                                 </div>
                             )}

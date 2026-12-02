@@ -1,4 +1,6 @@
 import React, { useMemo, useState, useCallback } from 'react';
+import Select from './Select';
+import TabBar from './TabBar';
 import { Sparklines, SparklinesLine } from 'react-sparklines';
 import MultiSelectFilter from './MultiSelectFilter';
 import FilterReflection from './FilterReflection';
@@ -206,14 +208,14 @@ function WeeklyTrendTable({ allStickinessRows, weekPeriods }) {
                       <td>
                         {filterNull(sparklineData[group][status].avg).length > 1 ? (
                           <Sparklines data={filterNull(sparklineData[group][status].avg)} height={24} width={60} margin={2}>
-                            <SparklinesLine color="#3987e5" style={{ fill: 'none', strokeWidth: 1.5 }} />
+                            <SparklinesLine color="#4A83F9" style={{ fill: 'none', strokeWidth: 1.5 }} />
                           </Sparklines>
                         ) : '—'}
                       </td>
                       <td>
                         {filterNull(sparklineData[group][status].pct).length > 1 ? (
                           <Sparklines data={filterNull(sparklineData[group][status].pct)} height={24} width={60} margin={2}>
-                            <SparklinesLine color="#7c3aed" style={{ fill: 'none', strokeWidth: 1.5 }} />
+                            <SparklinesLine color="#7F1BFF" style={{ fill: 'none', strokeWidth: 1.5 }} />
                           </Sparklines>
                         ) : '—'}
                       </td>
@@ -360,8 +362,8 @@ function StickinessPerformanceDistribution({ stickinessRows, weekPeriods }) {
 
       <div className="stickiness-dist-header">
         <h2 className="stickiness-dist-title">Teachers Performance Distribution</h2>
-        <select
-          className="filter-select"
+        <Select
+         
           value={activeWeek || ''}
           onChange={(e) => setSelectedWeek(e.target.value)}
         >
@@ -371,21 +373,22 @@ function StickinessPerformanceDistribution({ stickinessRows, weekPeriods }) {
               {w.label} — {w.dateLabel}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <FilterReflection labels={filterReflections} />
 
-      <div className="tab-navigation" style={{ marginBottom: '16px' }}>
-        <button className={`tab-button ${innerTab === 'entire' ? 'active' : ''}`} onClick={() => setInnerTab('entire')}>
-          Entire Slot
-        </button>
-        <button className={`tab-button ${innerTab === 'jenjang' ? 'active' : ''}`} onClick={() => setInnerTab('jenjang')}>
-          Per Jenjang
-        </button>
-        <button className={`tab-button ${innerTab === 'trend' ? 'active' : ''}`} onClick={() => setInnerTab('trend')}>
-          Weekly Trend
-        </button>
+      <div style={{ marginBottom: '16px' }}>
+        <TabBar
+          aria-label="Distribution view"
+          items={[
+            { value: 'entire', label: 'Entire Slot' },
+            { value: 'jenjang', label: 'Per Jenjang' },
+            { value: 'trend', label: 'Weekly Trend' },
+          ]}
+          value={innerTab}
+          onChange={setInnerTab}
+        />
       </div>
 
       {innerTab === 'entire' && <EntireSlotTable distribution={distribution} />}

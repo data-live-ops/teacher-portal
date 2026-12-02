@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import TabBar from './TabBar';
 import Navbar from './Navbar';
 import { Database, Users, Settings, Shield, RefreshCw, Bell, FileText, Megaphone, Link2, Tag } from 'lucide-react';
 import TeacherLevelingManagement from './TeacherLevelingManagement';
@@ -43,19 +44,16 @@ const DataManagement = ({ user, onLogout }) => {
 
                 {/* Tab Navigation */}
                 <div className="dm-tab-navigation">
-                    {tabs.map(tab => {
-                        const Icon = tab.icon;
-                        return (
-                            <button
-                                key={tab.id}
-                                className={`tab-button ${activeTab === tab.id ? 'active' : ''}`}
-                                onClick={() => setActiveTab(tab.id)}
-                            >
-                                <Icon size={18} />
-                                {tab.label}
-                            </button>
-                        );
-                    })}
+                    <TabBar
+                        fullWidth
+                        aria-label="Data management sections"
+                        items={tabs.map(tab => {
+                            const Icon = tab.icon;
+                            return { value: tab.id, label: tab.label, icon: <Icon size={18} /> };
+                        })}
+                        value={activeTab}
+                        onChange={setActiveTab}
+                    />
                 </div>
 
                 {/* Tab Content */}

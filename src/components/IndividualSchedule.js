@@ -116,7 +116,7 @@ const IndividualSchedule = ({ user, onLogout }) => {
 
     const getBackgroundColor = (level, subject, isPiket = false, isNonMandatory = false) => {
         if (isPiket) return '#B67CFF';
-        if (isNonMandatory) return '#5B9BD5';
+        if (isNonMandatory) return '#75ABFB';
         if (level === 'SD') return '#F86077';
         if (level === 'SMP') return '#75ABFB';
         if (level === 'SMA') {
@@ -972,8 +972,8 @@ const IndividualSchedule = ({ user, onLogout }) => {
                     <div className="time-adjustment-banner">
                         <span className="time-adjustment-icon">
                             <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M24 4C20.5 4 17.2 5.1 14.5 7C18.9 9.4 22 14.3 22 20C22 25.7 18.9 30.6 14.5 33C17.2 34.9 20.5 36 24 36C32.8 36 40 28.8 40 20C40 11.2 32.8 4 24 4Z" fill="#d4af37"/>
-                                <path d="M12 8L13.5 12L17.5 12L14 14.5L15.5 18.5L12 16L8.5 18.5L10 14.5L6.5 12L10.5 12L12 8Z" fill="#d4af37"/>
+                                <path d="M24 4C20.5 4 17.2 5.1 14.5 7C18.9 9.4 22 14.3 22 20C22 25.7 18.9 30.6 14.5 33C17.2 34.9 20.5 36 24 36C32.8 36 40 28.8 40 20C40 11.2 32.8 4 24 4Z" fill="#FFD12E"/>
+                                <path d="M12 8L13.5 12L17.5 12L14 14.5L15.5 18.5L12 16L8.5 18.5L10 14.5L6.5 12L10.5 12L12 8Z" fill="#FFD12E"/>
                             </svg>
                         </span>
                         <span className="time-adjustment-text">

@@ -9,7 +9,7 @@ const styles = {
         backgroundColor: '#75ABFB',
     },
     navbar: {
-        backgroundColor: '#3B82F6',
+        backgroundColor: '#1E5AF6',
         padding: '16px',
         color: 'white',
     },
@@ -35,7 +35,7 @@ const styles = {
     jumpToLabel: {
         fontSize: '1.1rem',
         fontWeight: '600',
-        color: '#333',
+        color: '#2E3646',
         textDecoration: 'underline',
         marginRight: '1.5rem',
     },
@@ -75,7 +75,7 @@ const styles = {
         padding: '10px 16px',
         fontSize: '13px',
         fontWeight: '500',
-        color: '#333',
+        color: '#2E3646',
         cursor: 'pointer',
         backgroundColor: 'white',
         whiteSpace: 'nowrap',
@@ -122,7 +122,7 @@ const styles = {
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: '#0F32B1',
+        color: '#2238A8',
         fontWeight: 'bold',
         boxSizing: 'border-box',
     },
@@ -136,21 +136,21 @@ const styles = {
         marginBottom: '3rem',
     },
     tableHeader: {
-        backgroundColor: '#0F32B1',
+        backgroundColor: '#2238A8',
         color: '#FEE643',
         padding: '12px 16px',
         fontWeight: '600',
         textAlign: 'left',
     },
     tableHeaderCenter: {
-        backgroundColor: '#0F32B1',
+        backgroundColor: '#2238A8',
         color: '#FEE643',
         padding: '12px 16px',
         fontWeight: '600',
         textAlign: 'center',
     },
     tableHeaderFirst: {
-        backgroundColor: '#0F32B1',
+        backgroundColor: '#2238A8',
         color: '#FEE643',
         padding: '12px 16px',
         fontWeight: '600',
@@ -158,7 +158,7 @@ const styles = {
         borderTopLeftRadius: '20px',
     },
     tableHeaderLast: {
-        backgroundColor: '#0F32B1',
+        backgroundColor: '#2238A8',
         color: '#FEE643',
         padding: '12px 16px',
         fontWeight: '600',
@@ -243,7 +243,7 @@ const styles = {
         left: '50%',
         transform: 'translateX(-50%)',
         marginBottom: '8px',
-        backgroundColor: '#333',
+        backgroundColor: '#2E3646',
         color: 'white',
         padding: '8px 12px',
         borderRadius: '6px',
@@ -265,7 +265,7 @@ const styles = {
         height: 0,
         borderLeft: '5px solid transparent',
         borderRight: '5px solid transparent',
-        borderTop: '5px solid #333',
+        borderTop: '5px solid #2E3646',
     },
     tooltipEditable: {
         position: 'absolute',
@@ -273,7 +273,7 @@ const styles = {
         left: '50%',
         transform: 'translateX(-50%)',
         marginBottom: '8px',
-        backgroundColor: '#333',
+        backgroundColor: '#2E3646',
         color: 'white',
         padding: '8px 12px',
         borderRadius: '6px',
@@ -282,11 +282,11 @@ const styles = {
         boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
         maxWidth: '200px',
         cursor: 'pointer',
-        border: '1px solid #555',
+        border: '1px solid #465167',
         transition: 'background-color 0.2s ease',
     },
     tooltipEditableHover: {
-        backgroundColor: '#444',
+        backgroundColor: '#2E3646',
     },
     teacherNameWithIcon: {
         display: 'flex',
@@ -368,10 +368,10 @@ const styles = {
         width: '100%',
         minHeight: '60px',
         padding: '8px 12px',
-        border: '2px solid #333',
+        border: '2px solid #2E3646',
         borderRadius: '6px',
         fontSize: '12px',
-        backgroundColor: '#333',
+        backgroundColor: '#2E3646',
         color: 'white',
         outline: 'none',
         resize: 'vertical',
@@ -392,11 +392,11 @@ const styles = {
         transition: 'background-color 0.2s ease',
     },
     saveButton: {
-        backgroundColor: '#10B981',
+        backgroundColor: '#00B282',
         color: 'white',
     },
     cancelButton: {
-        backgroundColor: '#EF4444',
+        backgroundColor: '#E02954',
         color: 'white',
     },
     editHint: {
@@ -456,20 +456,20 @@ const styles = {
         padding: '8px 12px',
         cursor: 'pointer',
         fontSize: '14px',
-        borderBottom: '1px solid #E5E7EB',
+        borderBottom: '1px solid #D5DFEE',
         transition: 'background-color 0.2s ease',
     },
     dropdownItemHover: {
-        backgroundColor: '#F3F4F6',
+        backgroundColor: '#F3FAFF',
     },
     dropdownSearch: {
         width: '100%',
         padding: '8px 12px',
         border: 'none',
-        borderBottom: '2px solid #E5E7EB',
+        borderBottom: '2px solid #D5DFEE',
         fontSize: '14px',
         outline: 'none',
-        backgroundColor: '#F9FAFB',
+        backgroundColor: '#FFFFFF',
     },
     noAccess: {
         textAlign: 'center',
@@ -499,7 +499,7 @@ const styles = {
     },
     emptyCell: {
         backgroundColor: 'white',
-        color: '#999',
+        color: '#8C9CB6',
         padding: '12px 16px',
         textAlign: 'center',
         verticalAlign: 'middle',
@@ -509,12 +509,12 @@ const styles = {
         transition: 'background-color 0.2s ease',
     },
     emptyCellHover: {
-        backgroundColor: '#F3F4F6',
-        color: '#666',
+        backgroundColor: '#F3FAFF',
+        color: '#5E6C84',
     },
     addTeacherButton: {
         padding: '6px 12px',
-        backgroundColor: '#10B981',
+        backgroundColor: '#00B282',
         color: 'white',
         border: 'none',
         borderRadius: '4px',
@@ -524,7 +524,7 @@ const styles = {
         transition: 'background-color 0.2s ease',
     },
     addTeacherButtonHover: {
-        backgroundColor: '#059669',
+        backgroundColor: '#009274',
     },
     noteActions: {
         display: 'flex',
@@ -536,7 +536,7 @@ const styles = {
         padding: '4px',
         backgroundColor: 'rgba(255, 255, 255, 0.95)',
         borderRadius: '4px',
-        border: '1px solid #E5E7EB',
+        border: '1px solid #D5DFEE',
         boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
     },
     noteActionButton: {
@@ -549,7 +549,7 @@ const styles = {
         transition: 'background-color 0.2s ease',
     },
     addNoteActionButton: {
-        backgroundColor: '#3B82F6',
+        backgroundColor: '#1E5AF6',
         color: 'white',
     },
     deleteRecordAction: {
@@ -560,15 +560,15 @@ const styles = {
         fontSize: '10px',
         fontWeight: '600',
         transition: 'background-color 0.2s ease',
-        backgroundColor: '#f44336',
+        backgroundColor: '#E8641F',
         color: 'white',
     },
     editNoteActionButton: {
-        backgroundColor: '#F59E0B',
+        backgroundColor: '#FFD12E',
         color: 'white',
     },
     deleteNoteActionButton: {
-        backgroundColor: '#EF4444',
+        backgroundColor: '#E02954',
         color: 'white',
     },
 
@@ -600,7 +600,7 @@ const styles = {
         top: '8px',
         right: '8px',
         backgroundColor: 'rgba(0, 0, 0, 0.1)',
-        color: '#666',
+        color: '#5E6C84',
         padding: '2px 6px',
         borderRadius: '10px',
         fontSize: '10px',
@@ -886,10 +886,10 @@ const PiketSchedule = ({ user, onLogout }) => {
 
         if (g.includes('SMA')) {
             if (g.includes('FIS')) {
-                return '#A78BFA';
+                return '#B67CFF';
             }
             if (g.includes('KIM')) {
-                return '#FBBF24';
+                return '#FFD12E';
             }
             return '#67F5AD';
         }
@@ -1105,7 +1105,7 @@ const PiketSchedule = ({ user, onLogout }) => {
                                         ...styles.navButton,
                                         backgroundColor: getButtonColor(grade),
                                         color: ['4', '5', '6', 'SMP', 'SMA', 'IPA'].some(type =>
-                                            grade.includes(type)) ? 'white' : '#333',
+                                            grade.includes(type)) ? 'white' : '#2E3646',
                                         ...(hoveredNavButton === index ? styles.navButtonHover : {}),
                                         ...(isPopupOpen ? { boxShadow: '0 0 0 2px rgba(0,0,0,0.3)' } : {}),
                                     }}
@@ -1129,7 +1129,7 @@ const PiketSchedule = ({ user, onLogout }) => {
                                                     scrollToTable(grade, subject);
                                                     setShowSubjectPopup(null);
                                                 }}
-                                                onMouseEnter={e => e.currentTarget.style.backgroundColor = '#f0f0f0'}
+                                                onMouseEnter={e => e.currentTarget.style.backgroundColor = '#F3FAFF'}
                                                 onMouseLeave={e => e.currentTarget.style.backgroundColor = 'white'}
                                             >
                                                 {subject || '(Tanpa Subject)'}
@@ -1367,13 +1367,13 @@ const PiketSchedule = ({ user, onLogout }) => {
                                                                                                 <div style={{ fontWeight: '600' }}>
                                                                                                     {teacher.name}
                                                                                                 </div>
-                                                                                                <div style={{ fontSize: '12px', color: '#666' }}>
+                                                                                                <div style={{ fontSize: '12px', color: '#5E6C84' }}>
                                                                                                     {teacher.email}
                                                                                                 </div>
                                                                                             </div>
                                                                                         ))}
                                                                                         {filteredTeachers.length === 0 && (
-                                                                                            <div style={{ ...styles.dropdownItem, color: '#666', fontStyle: 'italic' }}>
+                                                                                            <div style={{ ...styles.dropdownItem, color: '#5E6C84', fontStyle: 'italic' }}>
                                                                                                 No teachers found
                                                                                             </div>
                                                                                         )}
