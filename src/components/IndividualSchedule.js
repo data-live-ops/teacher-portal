@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useMemo, use } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Navbar from './Navbar';
+import MentorProfileManager from './MentorProfileManager';
+import { usePermissions } from '../contexts/PermissionContext';
 import { supabase } from '../lib/supabaseClient.mjs';
 import '../styles/IndividualSchedule.css';
 
@@ -20,6 +22,11 @@ const IndividualSchedule = ({ user, onLogout }) => {
     const [teacherSearchQuery, setTeacherSearchQuery] = useState('');
     const [semesterStartDate, setSemesterStartDate] = useState(null);
     const [timeAdjustments, setTimeAdjustments] = useState([]);
+    const [mentorOverrides, setMentorOverrides] = useState({});
+    const [showMentorManager, setShowMentorManager] = useState(false);
+
+    const { canEdit } = usePermissions();
+    const canEditSchedule = canEdit('individual_schedule');
 
     const specialUser = 'annisa.nugraha@colearn.id';
     const userEmail = user?.email;
@@ -472,6 +479,56 @@ const IndividualSchedule = ({ user, onLogout }) => {
         return name;
     }
 
+    const getMentorDisplayName = (email, name) =>
+        mentorOverrides[email]?.display_name
+        || avatarData[email]?.last_name
+        || getNickNameOfMentor(name);
+
+    const getMentorPhoto = (email) =>
+        mentorOverrides[email]?.photo_url
+        || avatarData[email]?.url
+        || 'https://media.sessions.colearn.id/assets/other/images/2025-07-04T13:46:28.685Z-partner asset-coco 3.png';
+
+    // Unique mentors across mandatory + non-mandatory schedules (for the edit modal)
+    const mentorList = useMemo(() => {
+        const map = new Map();
+        const add = (email, name) => {
+            if (!email || !name || map.has(email)) return;
+            map.set(email, {
+                email,
+                name,
+                defaultLabel: avatarData[email]?.last_name || getNickNameOfMentor(name),
+                defaultPhoto: avatarData[email]?.url
+            });
+        };
+        allScheduleData.forEach(s => add(s.mentor_email, s.mentor_name));
+        nonMandatoryAssignments.forEach(a => add(a.mentor_email, a.mentor_name));
+        return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+    }, [allScheduleData, nonMandatoryAssignments, avatarData]);
+
+    const fetchMentorOverrides = async () => {
+        try {
+            const { data, error } = await supabase
+                .from('mentor_profile_overrides')
+                .select('email, display_name, photo_url');
+            if (error) throw error;
+            setMentorOverrides(
+                (data || []).reduce((acc, row) => ({ ...acc, [row.email]: row }), {})
+            );
+        } catch (e) {
+            console.error('Error fetching mentor overrides:', e);
+        }
+    };
+
+    const handleMentorOverrideSaved = (email, row) => {
+        setMentorOverrides(prev => {
+            const next = { ...prev };
+            if (row) next[email] = row;
+            else delete next[email];
+            return next;
+        });
+    };
+
     const handleSelectAllTeachers = () => {
         if (selectedTeachers.length === teacherList.length) {
             setSelectedTeachers([]);
@@ -828,6 +885,7 @@ const IndividualSchedule = ({ user, onLogout }) => {
     useEffect(() => {
         fetchActiveSemester();
         fetchTimeAdjustments();
+        fetchMentorOverrides();
     }, []);
 
     useEffect(() => {
@@ -1029,6 +1087,14 @@ const IndividualSchedule = ({ user, onLogout }) => {
                     </div>
 
                     <div className="control-right">
+                        {canEditSchedule && (
+                            <button
+                                className="manage-mentors-btn"
+                                onClick={() => setShowMentorManager(true)}
+                            >
+                                Manage Mentors
+                            </button>
+                        )}
                         <span className="month-year">{formatMonthYear(currentWeek)}</span>
                     </div>
                 </div>
@@ -1133,17 +1199,13 @@ const IndividualSchedule = ({ user, onLogout }) => {
                                                                     {schedule.mentor_email && schedule.mentor_email !== schedule.teacher_email && (
                                                                         <div className="avatar-container">
                                                                             <img
-                                                                                src={
-                                                                                    avatarData[schedule.mentor_email]?.url
-                                                                                    || 'https://media.sessions.colearn.id/assets/other/images/2025-07-04T13:46:28.685Z-partner asset-coco 3.png'
-                                                                                }
+                                                                                src={getMentorPhoto(schedule.mentor_email)}
                                                                                 alt={schedule.mentor_name}
                                                                                 className="avatar-image"
                                                                                 onError={e => { e.target.src = 'https://media.sessions.colearn.id/assets/other/images/2025-07-04T13:46:28.685Z-partner asset-coco 3.png'; }}
                                                                             />
                                                                             <div className="avatar-name">
-                                                                                {avatarData[schedule.mentor_email]?.last_name
-                                                                                    || getNickNameOfMentor(schedule.mentor_name)}
+                                                                                {getMentorDisplayName(schedule.mentor_email, schedule.mentor_name)}
                                                                             </div>
                                                                         </div>
                                                                     )}
@@ -1164,6 +1226,16 @@ const IndividualSchedule = ({ user, onLogout }) => {
                     </div>
                 </div>
             </div>
+
+            {canEditSchedule && showMentorManager && (
+                <MentorProfileManager
+                    mentors={mentorList}
+                    overrides={mentorOverrides}
+                    editorEmail={userEmail}
+                    onClose={() => setShowMentorManager(false)}
+                    onSaved={handleMentorOverrideSaved}
+                />
+            )}
         </div>
     );
 };
