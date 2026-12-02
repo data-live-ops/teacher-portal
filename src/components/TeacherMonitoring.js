@@ -769,6 +769,29 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     const emergencyClassIdsRef = useRef(null);
     const pendingNotStartedPlayRef = useRef(false);
 
+    // Alerts only sound once the user has an active PIC/Observer session — not while
+    // the PIC selector is showing (or while the existing session is still being checked).
+    const alertsEnabled = !checkingPIC && !showPICSelector && currentPIC !== null;
+    const alertsEnabledRef = useRef(alertsEnabled);
+    alertsEnabledRef.current = alertsEnabled;
+
+    // When alerts get disabled (end session, midnight rollover), stop any sound in progress
+    // and reset the "already alerted" baselines so re-entering behaves like a fresh start.
+    useEffect(() => {
+        if (alertsEnabled) return;
+        [leftAudioRef, notStartedAudioRef, emergencyAudioRef].forEach(ref => {
+            if (ref.current) {
+                ref.current.onended = null;
+                ref.current.pause();
+                ref.current = null;
+            }
+        });
+        leftClassIdsRef.current = null;
+        notStartedClassIdsRef.current = null;
+        emergencyClassIdsRef.current = null;
+        pendingNotStartedPlayRef.current = false;
+    }, [alertsEnabled]);
+
     // Preloaded audio instances — created once at mount so files are buffered before any event fires
     const preloadedLeftRef = useRef(null);
     const preloadedNotStartedRef = useRef(null);
@@ -790,6 +813,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     }, []);
 
     const playLeftAlertNTimes = (remaining) => {
+        if (!alertsEnabledRef.current) return;
         if (remaining <= 0) return;
         if (leftAudioRef.current !== null) return;
 
@@ -814,6 +838,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     };
 
     const playNotStartedAlert = () => {
+        if (!alertsEnabledRef.current) return;
         if (notStartedAudioRef.current !== null) return;
 
         try {
@@ -825,7 +850,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             audio.onerror = () => { notStartedAudioRef.current = null; };
             audio.play().catch(e => {
                 notStartedAudioRef.current = null;
-                if (e.name === 'NotAllowedError') {
+                if (e.name === 'NotAllowedError' && alertsEnabledRef.current) {
                     pendingNotStartedPlayRef.current = true;
                 }
                 console.warn('Could not play not_started alert sound:', e);
@@ -837,6 +862,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     };
 
     const playEmergencyAlert = () => {
+        if (!alertsEnabledRef.current) return;
         if (emergencyAudioRef.current !== null) return;
 
         try {
@@ -857,6 +883,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     };
 
     const playChatAlert = () => {
+        if (!alertsEnabledRef.current) return;
         if (chatAudioRef.current !== null) return;
 
         try {
@@ -1030,6 +1057,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
 
     // Detect new "left" entries and play alert sound
     useEffect(() => {
+        if (!alertsEnabled) return;
         const now = new Date();
         const activeLeft = data.filter(item =>
             item.status === 'left' &&
@@ -1046,10 +1074,11 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         if (hasNew) playLeftAlertNTimes(3);
 
         leftClassIdsRef.current = currentLeftIds;
-    }, [data]);
+    }, [data, alertsEnabled]);
 
     // Detect new "not_started" entries and play alert sound
     useEffect(() => {
+        if (!alertsEnabled) return;
         const now = new Date();
         const activeNotStarted = data.filter(item =>
             item.status === 'not_started' &&
@@ -1067,10 +1096,11 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         if (hasNew) playNotStartedAlert();
 
         notStartedClassIdsRef.current = currentNotStartedIds;
-    }, [data]);
+    }, [data, alertsEnabled]);
 
     // Detect new emergency entries and start continuous alert
     useEffect(() => {
+        if (!alertsEnabled) return;
         const now = new Date();
         const activeEmergency = data.filter(item =>
             item.has_slack_emergency && !item.escalated &&
@@ -1087,7 +1117,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         if (hasNew) playEmergencyAlert();
 
         emergencyClassIdsRef.current = currentEmergencyIds;
-    }, [data]);
+    }, [data, alertsEnabled]);
 
     // Emergency continuous alert — repeat every 5s until all resolved/escalated
     useEffect(() => {
@@ -1111,8 +1141,10 @@ const TeacherMonitoring = ({ user, onLogout }) => {
                 playNotStartedAlert();
             }
         };
-        document.addEventListener('click', handleFirstInteraction, { once: true });
-        document.addEventListener('keydown', handleFirstInteraction, { once: true });
+        // Not `once`: the first click is often the PIC/Observer choice itself, which
+        // happens before any pending alert exists — keep listening for later ones.
+        document.addEventListener('click', handleFirstInteraction);
+        document.addEventListener('keydown', handleFirstInteraction);
         return () => {
             document.removeEventListener('click', handleFirstInteraction);
             document.removeEventListener('keydown', handleFirstInteraction);
