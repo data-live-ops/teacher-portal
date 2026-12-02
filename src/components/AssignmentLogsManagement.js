@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import Select from './Select';
 import { Search, Filter, Calendar, User, Clock, ChevronDown, ChevronUp, AlertTriangle, CheckCircle, XCircle, Plus, Trash2, Edit3, RefreshCw, Eye, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient.mjs';
 import '../styles/DataManagement.css';
@@ -466,7 +467,7 @@ const AssignmentLogsManagement = () => {
                     />
                 </div>
                 <div className="filter-group">
-                    <select
+                    <Select
                         value={gradeFilter}
                         onChange={(e) => setGradeFilter(e.target.value)}
                     >
@@ -474,10 +475,10 @@ const AssignmentLogsManagement = () => {
                         {uniqueGrades.map(grade => (
                             <option key={grade} value={grade}>Grade {grade}</option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="filter-group">
-                    <select
+                    <Select
                         value={operationFilter}
                         onChange={(e) => setOperationFilter(e.target.value)}
                     >
@@ -485,10 +486,10 @@ const AssignmentLogsManagement = () => {
                         {uniqueOperations.map(op => (
                             <option key={op} value={op}>{getOperationLabel(op)}</option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="filter-group">
-                    <select
+                    <Select
                         value={editorFilter}
                         onChange={(e) => setEditorFilter(e.target.value)}
                     >
@@ -496,7 +497,7 @@ const AssignmentLogsManagement = () => {
                         {uniqueEditors.map(editor => (
                             <option key={editor} value={editor}>{editor}</option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
             </div>
 
@@ -532,7 +533,7 @@ const AssignmentLogsManagement = () => {
                     </div>
                     <div className="pagination-per-page">
                         <span>Per halaman:</span>
-                        <select
+                        <Select
                             value={itemsPerPage}
                             onChange={(e) => {
                                 setItemsPerPage(Number(e.target.value));
@@ -544,7 +545,7 @@ const AssignmentLogsManagement = () => {
                             <option value={20}>20</option>
                             <option value={50}>50</option>
                             <option value={100}>100</option>
-                        </select>
+                        </Select>
                     </div>
                 </div>
             )}

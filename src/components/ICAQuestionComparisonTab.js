@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import Select from './Select';
+import TabBar from './TabBar';
 import { Copy, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import '../styles/InClassAssessment.css'; // .cell-with-copy / .copy-btn used by the matrix's copy buttons
 import { supabase } from '../lib/supabaseClient.mjs';
@@ -23,7 +25,7 @@ const RESULT_TABS = [
 //     Grade 4-only question would otherwise show every Grade 10 student as
 //     "Not Attempted" on the Grade 4 question, which is misleading.
 const STATUS_ORDER = ['Full', 'No', 'Not Attempted', 'Not Launched'];
-const STATUS_COLOR = { Full: '#16a34a', No: '#dc2626', 'Not Attempted': '#94a3b8', 'Not Launched': '#475569' };
+const STATUS_COLOR = { Full: '#00B282', No: '#E02954', 'Not Attempted': '#8C9CB6', 'Not Launched': '#465167' };
 // 'Not Launched' renders italic wherever it's shown as a pill, matching the
 // existing INACTIVE-vs-ABSENT convention on the Dashboard tab (italic = the
 // row doesn't apply to this student, plain = it applies but has no data).
@@ -421,15 +423,15 @@ const QuestionComparison = () => {
             <div className="header-actions" style={{ marginBottom: 16 }}>
                 <div className="filter-group">
                     <span className="filter-label">Grade</span>
-                    <select
+                    <Select
                         value={selectedGrade}
                         onChange={(e) => handleGradeChange(e.target.value)}
-                        className="filter-select"
+                       
                         disabled={loadingGrades}
                     >
                         <option value="">{loadingGrades ? 'Loading grades...' : 'Select Grade'}</option>
                         {grades.map(g => <option key={g} value={g}>{g}</option>)}
-                    </select>
+                    </Select>
                 </div>
 
                 {selectedGrade && (
@@ -447,15 +449,15 @@ const QuestionComparison = () => {
                 {selectedGrade && (
                     <div className="filter-group">
                         <span className="filter-label">Question Type</span>
-                        <select
+                        <Select
                             value={questionTypeFilter}
                             onChange={(e) => setQuestionTypeFilter(e.target.value)}
-                            className="filter-select"
+                           
                         >
                             <option value="all">All Questions</option>
                             <option value="mandatory">Mandatory Only</option>
                             <option value="non_mandatory">Non-Mandatory Only</option>
-                        </select>
+                        </Select>
                     </div>
                 )}
 
@@ -552,16 +554,13 @@ const QuestionComparison = () => {
                 <div className="empty-state"><p>No assessment data found for the selected questions.</p></div>
             ) : (
                 <>
-                    <div className="tab-navigation" style={{ marginBottom: 16 }}>
-                        {RESULT_TABS.map(tab => (
-                            <button
-                                key={tab.key}
-                                className={`tab-button ${activeResultTab === tab.key ? 'active' : ''}`}
-                                onClick={() => setActiveResultTab(tab.key)}
-                            >
-                                {tab.label}
-                            </button>
-                        ))}
+                    <div style={{ marginBottom: 16 }}>
+                        <TabBar
+                            aria-label="Result view"
+                            items={RESULT_TABS.map(tab => ({ value: tab.key, label: tab.label }))}
+                            value={activeResultTab}
+                            onChange={setActiveResultTab}
+                        />
                     </div>
 
                     {activeResultTab === 'matrix' && (
@@ -899,7 +898,7 @@ const ComparisonSankey = ({ selectedQuestions, stageCounts, transitions, totalSt
                             textAnchor="middle"
                             fontSize="15"
                             fontWeight="600"
-                            fill="#334155"
+                            fill="#2E3646"
                         >
                             {refId}
                         </text>
@@ -924,7 +923,7 @@ const ComparisonSankey = ({ selectedQuestions, stageCounts, transitions, totalSt
                                                 x={xForStage(stageIdx) + nodeWidth + 8}
                                                 y={(node.y0 + node.y1) / 2 + 5}
                                                 fontSize="13"
-                                                fill="#475569"
+                                                fill="#465167"
                                             >
                                                 {node.count}
                                             </text>

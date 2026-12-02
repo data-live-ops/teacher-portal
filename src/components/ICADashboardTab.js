@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import Select from './Select';
 import { Users, Search, Download, Filter, BookOpen, Copy, Check, ListChecks } from 'lucide-react';
 import '../styles/TeacherAssignment.css';
 import '../styles/InClassAssessment.css';
@@ -487,15 +488,15 @@ const ICADashboardTab = ({ user }) => {
     const getParticipationStyle = (status) => {
         switch (status) {
             case 'Above':
-                return { backgroundColor: '#dcfce7', color: '#166534' }; // Green
+                return { backgroundColor: '#C4FDD8', color: '#006E5E' }; // Green
             case 'Optimal':
-                return { backgroundColor: '#dbeafe', color: '#1e40af' }; // Blue
+                return { backgroundColor: '#DBEEFF', color: '#2238A8' }; // Blue
             case 'Below':
-                return { backgroundColor: '#fee2e2', color: '#991b1b' }; // Red
+                return { backgroundColor: '#FFC4D5', color: '#701027' }; // Red
             case 'Not Considered':
-                return { backgroundColor: '#f3f4f6', color: '#6b7280' }; // Gray - belum cukup attempt (<3)
+                return { backgroundColor: '#F3FAFF', color: '#72839E' }; // Gray - belum cukup attempt (<3)
             default:
-                return { backgroundColor: '#f9fafb', color: '#374151' };
+                return { backgroundColor: '#FFFFFF', color: '#2E3646' };
         }
     };
 
@@ -503,17 +504,17 @@ const ICADashboardTab = ({ user }) => {
     const getCellStyle = (status) => {
         switch (status) {
             case 'Full Understanding':
-                return { backgroundColor: '#dcfce7', color: '#166534' }; // Green
+                return { backgroundColor: '#C4FDD8', color: '#006E5E' }; // Green
             case 'No Understanding':
-                return { backgroundColor: '#fee2e2', color: '#991b1b' }; // Red
+                return { backgroundColor: '#FFC4D5', color: '#701027' }; // Red
             case 'No Attempt':
-                return { backgroundColor: '#fef9c3', color: '#854d0e' }; // Yellow
+                return { backgroundColor: '#FFF7C9', color: '#E8641F' }; // Yellow
             case 'ABSENT':
-                return { backgroundColor: '#f3f4f6', color: '#6b7280' }; // Gray
+                return { backgroundColor: '#F3FAFF', color: '#72839E' }; // Gray
             case 'INACTIVE':
-                return { backgroundColor: '#e5e7eb', color: '#4b5563', fontStyle: 'italic' }; // Darker gray, italic
+                return { backgroundColor: '#D5DFEE', color: '#465167', fontStyle: 'italic' }; // Darker gray, italic
             default:
-                return { backgroundColor: '#f9fafb', color: '#374151' };
+                return { backgroundColor: '#FFFFFF', color: '#2E3646' };
         }
     };
 
@@ -646,44 +647,44 @@ const ICADashboardTab = ({ user }) => {
                     <div className="header-actions">
                         {/* Grade Filter */}
                         <div className="filter-group">
-                            <select
+                            <Select
                                 value={selectedGrade}
                                 onChange={(e) => setSelectedGrade(e.target.value)}
-                                className="filter-select"
+                               
                             >
                                 <option value="">Select Grade</option>
                                 {grades.map(grade => (
                                     <option key={grade} value={grade}>{grade}</option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
 
                         {/* Slot Filter */}
                         <div className="filter-group">
-                            <select
+                            <Select
                                 value={selectedSlot}
                                 onChange={(e) => setSelectedSlot(e.target.value)}
-                                className="filter-select"
+                               
                                 disabled={!selectedGrade}
                             >
                                 <option value="">Select Slot</option>
                                 {slots.map(slot => (
                                     <option key={slot} value={slot}>{slot}</option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
 
                         {/* Mandatory Filter */}
                         <div className="filter-group">
-                            <select
+                            <Select
                                 value={mandatoryFilter}
                                 onChange={(e) => setMandatoryFilter(e.target.value)}
-                                className="filter-select"
+                               
                             >
                                 <option value="all">All Questions</option>
                                 <option value="mandatory">Mandatory Only</option>
                                 <option value="non_mandatory">Non-Mandatory Only</option>
-                            </select>
+                            </Select>
                         </div>
 
                         {/* Search - works before Grade/Slot is picked too: a match auto-selects
@@ -704,7 +705,7 @@ const ICADashboardTab = ({ user }) => {
                                     {globalSearching ? (
                                         <div className="dropdown-item" style={{ cursor: 'default' }}>Mencari…</div>
                                     ) : globalSearchError ? (
-                                        <div className="dropdown-item" style={{ cursor: 'default', color: '#dc2626' }}>
+                                        <div className="dropdown-item" style={{ cursor: 'default', color: '#E02954' }}>
                                             Error: {globalSearchError}
                                         </div>
                                     ) : globalSearchResults.length === 0 ? (
@@ -771,7 +772,7 @@ const ICADashboardTab = ({ user }) => {
 
                         <div className="stat-card stat-success">
                             <div className="stat-content">
-                                <div className="stat-icon" style={{ color: '#166534' }}>
+                                <div className="stat-icon" style={{ color: '#006E5E' }}>
                                     <BookOpen size={24} />
                                 </div>
                                 <div>
@@ -783,7 +784,7 @@ const ICADashboardTab = ({ user }) => {
 
                         <div className="stat-card stat-danger">
                             <div className="stat-content">
-                                <div className="stat-icon" style={{ color: '#991b1b' }}>
+                                <div className="stat-icon" style={{ color: '#701027' }}>
                                     <BookOpen size={24} />
                                 </div>
                                 <div>
@@ -795,7 +796,7 @@ const ICADashboardTab = ({ user }) => {
 
                         <div className="stat-card stat-warning">
                             <div className="stat-content">
-                                <div className="stat-icon" style={{ color: '#854d0e' }}>
+                                <div className="stat-icon" style={{ color: '#E8641F' }}>
                                     <BookOpen size={24} />
                                 </div>
                                 <div>

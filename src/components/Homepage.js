@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../App.css";
 import Navbar from "./Navbar";
 import { supabase } from "../lib/supabaseClient.mjs";
+import { NAVIGATION_CATEGORIES } from "../data/navigationCategories";
 
 function Homepage({ user, onLogout }) {
     const [keywords, setKeywords] = useState([]);
@@ -58,39 +59,11 @@ function Homepage({ user, onLogout }) {
         window.open(fileLink, "_blank");
     };
 
-    const navigation_data = [
-        {
-            id: "001",
-            page_name: "Kelas Live",
-            description: "Segala hal tentang kelas live dapat ditemukan di sini!",
-            image_url:
-                "https://media.sessions.colearn.id/assets/other/images/2024-12-17T07:39:58.912Z-bird-learning.png",
-            image_alt: "bird-learning",
-        },
-        {
-            id: "002",
-            page_name: "Operasional",
-            description: "Mengajar tanpa hambatan, temukan hal terkait operasional di sini!",
-            image_url:
-                "https://media.sessions.colearn.id/assets/other/images/2024-12-17T07:39:23.217Z-bird-with-machine.png",
-            image_alt: "bird-with-machine",
-        },
-        {
-            id: "003",
-            page_name: "Learning Resources",
-            description: "Berikan yang terbaik untuk para murid, dapatkan bahan mengajar di sini!",
-            image_url:
-                "https://media.sessions.colearn.id/assets/other/images/2024-12-17T07:38:30.925Z-bird-brings-files.png",
-            image_alt: "bird-brings-files",
-        },
-    ];
-
     const toggleNavigation = () => {
         setIsNavigationVisible(!isNavigationVisible);
     };
 
     const handleNavigationClick = (pageName) => {
-        console.log("Navigating to:", pageName);
         setIsNavigationVisible(false);
         window.dispatchEvent(new CustomEvent("navigateTo", { detail: pageName }));
     };
@@ -109,10 +82,11 @@ function Homepage({ user, onLogout }) {
                     <input
                         className="search-bar-on-homepage"
                         placeholder="Search here..."
+                        aria-label="Search"
                         value={inputValue}
                         onChange={handleInputChange}
                     />
-                    <img src="https://media.sessions.colearn.id/assets/other/images/2025-06-26T08:53:34.114Z-Search.png" className="search-icon-on-homepage" />
+                    <img src="https://media.sessions.colearn.id/assets/other/images/2025-06-26T08:53:34.114Z-Search.png" className="search-icon-on-homepage" alt="" />
                     {suggestions.length > 0 && (
                         <ul className="dropdown">
                             {suggestions.map((item, index) => (
@@ -131,7 +105,11 @@ function Homepage({ user, onLogout }) {
             {isMobile && (
                 <div
                     className="plus-button-navigation"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={isNavigationVisible ? "Tutup navigasi" : "Buka navigasi"}
                     onClick={toggleNavigation}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleNavigation(); } }}
                     style={{
                         cursor: "pointer",
                         backgroundImage: isNavigationVisible
@@ -144,7 +122,7 @@ function Homepage({ user, onLogout }) {
                 <div className="navigation-modal">
                     <div className="overlay" onClick={toggleNavigation}></div>
                     <div className="navigation-content">
-                        {navigation_data.map((item, index) => (
+                        {NAVIGATION_CATEGORIES.map((item, index) => (
                             <div
                                 key={item.id}
                                 className={`navigation-item item-${index}`}

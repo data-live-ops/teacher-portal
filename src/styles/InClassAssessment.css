@@ -37,14 +37,14 @@
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    color: #64748b;
+    color: var(--cl-gray-600);
     font-weight: 500;
 }
 
 .filter-select {
     padding: 10px 12px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-sm);
     background: white;
     font-size: 14px;
     cursor: pointer;
@@ -53,19 +53,19 @@
 }
 
 .filter-select:hover:not(:disabled) {
-    border-color: #3b82f6;
+    border-color: var(--cl-blue-500);
 }
 
 .filter-select:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: var(--cl-blue-500);
+    box-shadow: 0 0 0 3px rgba(74, 131, 249, 0.1);
 }
 
 .filter-select:disabled {
-    background-color: #f1f5f9;
+    background-color: var(--cl-gray-50);
     cursor: not-allowed;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
 }
 
 /* ICA Table Styles */
@@ -73,8 +73,8 @@
     overflow-x: auto;
     overflow-y: auto;
     max-height: calc(100vh - 400px);
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-sm);
 }
 
 .ica-table {
@@ -87,15 +87,15 @@
 .ica-table td {
     padding: 8px 6px;
     text-align: center;
-    border-bottom: 1px solid #e2e8f0;
-    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--cl-gray-200);
+    border-right: 1px solid var(--cl-gray-200);
     white-space: nowrap;
     position: relative;
     box-sizing: border-box;
 }
 
 .ica-table th {
-    background: #f8fafc;
+    background: var(--cl-white-100);
     font-weight: 600;
     position: sticky;
     top: 0;
@@ -129,12 +129,12 @@
 .sticky-col-3 {
     width: 110px;
     min-width: 110px;
-    border-right: 2px solid #cbd5e1;
+    border-right: 2px solid var(--cl-gray-300);
 }
 
 /* Header row background */
 thead .sticky-col {
-    background: #f8fafc;
+    background: var(--cl-white-100);
 }
 
 /* Body row background */
@@ -154,18 +154,18 @@ tbody .sticky-col {
 .question-id {
     font-weight: 600;
     font-size: 13px;
-    color: #1e293b;
+    color: var(--cl-gray-900);
 }
 
 .session-date {
     font-size: 11px;
-    color: #64748b;
+    color: var(--cl-gray-600);
     font-weight: 400;
 }
 
 .question-attempt-count {
     font-size: 10px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     font-weight: 400;
     margin-top: 2px;
 }
@@ -174,14 +174,14 @@ tbody .sticky-col {
 .student-id {
     font-family: 'Monaco', 'Consolas', monospace;
     font-size: 11px;
-    color: #64748b;
+    color: var(--cl-gray-600);
     text-align: left;
 }
 
 .student-name {
     font-weight: 500;
     text-align: left;
-    color: #1e293b;
+    color: var(--cl-gray-900);
 }
 
 /* Cell with copy button */
@@ -208,9 +208,9 @@ tbody .sticky-col {
     padding: 0;
     border: none;
     background: transparent;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: var(--cl-radius-xs);
     transition: all 0.15s ease;
     flex-shrink: 0;
     opacity: 0;
@@ -221,8 +221,8 @@ tbody .sticky-col {
 }
 
 .copy-btn:hover {
-    background: #e2e8f0;
-    color: #3b82f6;
+    background: var(--cl-gray-200);
+    color: var(--cl-blue-500);
 }
 
 .copy-btn:active {
@@ -235,7 +235,7 @@ tbody .sticky-col {
 }
 
 .copy-btn:has(svg[class*="check"]) {
-    color: #22c55e;
+    color: var(--cl-green-600);
     opacity: 1;
 }
 
@@ -276,7 +276,7 @@ tbody .sticky-col {
 .status-cell:hover {
     transform: scale(1.05);
     z-index: 1;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--cl-shadow-sm);
 }
 
 /* Legend */
@@ -285,36 +285,36 @@ tbody .sticky-col {
     align-items: center;
     gap: 16px;
     padding: 12px 16px;
-    background: #f8fafc;
-    border-top: 1px solid #e2e8f0;
-    border-radius: 0 0 8px 8px;
+    background: var(--cl-white-100);
+    border-top: 1px solid var(--cl-gray-200);
+    border-radius: 0 0 var(--cl-radius-sm) var(--cl-radius-sm);
     flex-wrap: wrap;
 }
 
 .legend-title {
     font-weight: 600;
-    color: #374151;
+    color: var(--cl-gray-900);
     font-size: 13px;
 }
 
 .legend-item {
     padding: 4px 10px;
-    border-radius: 4px;
+    border-radius: var(--cl-radius-xs);
     font-size: 12px;
     font-weight: 500;
 }
 
 /* Stats cards additional styles */
 .stat-success {
-    border-left: 4px solid #22c55e;
+    border-left: 4px solid var(--cl-green-600);
 }
 
 .stat-danger {
-    border-left: 4px solid #ef4444;
+    border-left: 4px solid var(--cl-red-500);
 }
 
 .stat-warning {
-    border-left: 4px solid #eab308;
+    border-left: 4px solid var(--cl-yellow-500);
 }
 
 /* Question type banner - reflects the Mandatory Filter dropdown between the
@@ -328,12 +328,12 @@ tbody .sticky-col {
     margin: 20px 0;
     padding: 14px 20px;
     border: 2px solid transparent;
-    border-radius: 10px;
+    border-radius: var(--cl-radius-md);
     font-size: 15px;
 }
 
 .question-type-banner-text {
-    color: rgba(0, 0, 0, 0.55);
+    color: rgba(24, 27, 37, 0.55);
     font-weight: 500;
 }
 
@@ -352,30 +352,30 @@ tbody .sticky-col {
 }
 
 .question-type-banner-all {
-    background: #eef2ff;
-    border-color: #6366f1;
-    color: #3730a3;
+    background: var(--cl-gray-100);
+    border-color: var(--cl-blue-500);
+    color: var(--cl-blue-800);
 }
 .question-type-banner-all .question-type-banner-pill {
-    background: #4f46e5;
+    background: var(--cl-blue-500);
 }
 
 .question-type-banner-mandatory {
-    background: #fffbeb;
-    border-color: #f59e0b;
-    color: #92400e;
+    background: var(--cl-yellow-50);
+    border-color: var(--cl-yellow-500);
+    color: var(--cl-yellow-700);
 }
 .question-type-banner-mandatory .question-type-banner-pill {
-    background: #d97706;
+    background: var(--cl-yellow-600);
 }
 
 .question-type-banner-non_mandatory {
-    background: #f1f5f9;
-    border-color: #94a3b8;
-    color: #334155;
+    background: var(--cl-gray-50);
+    border-color: var(--cl-gray-500);
+    color: var(--cl-gray-900);
 }
 .question-type-banner-non_mandatory .question-type-banner-pill {
-    background: #64748b;
+    background: var(--cl-gray-600);
 }
 
 /* Empty state enhancement */
@@ -385,9 +385,9 @@ tbody .sticky-col {
     align-items: center;
     justify-content: center;
     padding: 60px 20px;
-    color: #64748b;
-    background: #f8fafc;
-    border-radius: 12px;
+    color: var(--cl-gray-600);
+    background: var(--cl-white-100);
+    border-radius: var(--cl-radius-lg);
     margin-top: 20px;
 }
 

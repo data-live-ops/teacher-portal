@@ -1,7 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import './styles/tokens.css';
 import App from './App';
+import './styles/ui.css';
 import reportWebVitals from './reportWebVitals';
 import "core-js/stable";
 import "regenerator-runtime/runtime";

@@ -251,7 +251,7 @@ function StickinessWeeklyGrid({ stickinessRows, rosterRows, weekPeriods, stickin
                     <td className="stickiness-sparkline-cell">
                       {sparkValid.length > 1 ? (
                         <Sparklines data={sparkValid} height={28} width={80} margin={2}>
-                          <SparklinesLine color="#3987e5" style={{ fill: 'none', strokeWidth: 1.5 }} />
+                          <SparklinesLine color="#4A83F9" style={{ fill: 'none', strokeWidth: 1.5 }} />
                         </Sparklines>
                       ) : '—'}
                     </td>

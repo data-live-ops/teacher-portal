@@ -19,7 +19,7 @@
 .stickiness-approach-label {
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--cl-gray-800);
 }
 
 /* ── Weekly Grid ─────────────────────────────────────────────────── */
@@ -31,9 +31,9 @@
   position: sticky;
   left: 694px;
   z-index: 2;
-  background: #fff;
+  background: var(--cl-white-100);
   min-width: 110px;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--cl-gray-200);
   will-change: transform;
 }
 
@@ -67,16 +67,16 @@
 }
 
 .stickiness-cell-holiday {
-  background: #f5f0e8 !important;
-  color: #92400e !important;
+  background: var(--cl-yellow-50) !important;
+  color: var(--cl-yellow-700) !important;
   font-style: italic;
   font-size: 12px;
 }
 
 .stickiness-row-holiday td {
-  background: #fefce8;
+  background: var(--cl-yellow-50);
   font-style: italic;
-  color: #92400e;
+  color: var(--cl-yellow-700);
 }
 
 /* ── Current Week ────────────────────────────────────────────────── */
@@ -89,12 +89,12 @@
 .stickiness-current-table th,
 .stickiness-current-table td {
   padding: 6px 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--cl-gray-200);
   white-space: nowrap;
 }
 
 .stickiness-current-table th {
-  background: #f8fafc;
+  background: var(--cl-white-100);
   font-weight: 600;
   text-align: center;
 }
@@ -107,14 +107,14 @@
 .stickiness-row-number-cell {
   width: 40px;
   text-align: center;
-  color: #94a3b8;
+  color: var(--cl-gray-500);
   font-size: 12px;
 }
 
 .stickiness-status-badge {
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 12px;
+  border-radius: var(--cl-radius-lg);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -138,7 +138,7 @@
   font-size: 14px;
   font-weight: 600;
   margin: 0 0 8px;
-  color: #475569;
+  color: var(--cl-gray-800);
 }
 
 
@@ -154,26 +154,26 @@
 .stickiness-dist-table th,
 .stickiness-dist-table td {
   padding: 6px 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--cl-gray-200);
   white-space: nowrap;
 }
 
 .stickiness-dist-table th {
-  background: #f8fafc;
+  background: var(--cl-white-100);
   font-weight: 600;
   text-align: center;
 }
 
 .stickiness-dist-total td {
   font-weight: 700;
-  background: #f1f5f9;
+  background: var(--cl-gray-50);
 }
 
 .stickiness-dist-gap td {
   font-style: italic;
   font-size: 12px;
-  color: #475569;
-  background: #f8fafc;
+  color: var(--cl-gray-800);
+  background: var(--cl-white-100);
 }
 
 .stickiness-jenjang-table th,
@@ -187,7 +187,7 @@
 }
 
 .stickiness-trendline-row td {
-  background: #f8fafc;
+  background: var(--cl-white-100);
   padding: 4px 6px;
   text-align: center;
 }
@@ -201,15 +201,15 @@
 .stickiness-empty {
   padding: 40px;
   text-align: center;
-  color: #64748b;
+  color: var(--cl-gray-600);
   font-size: 14px;
 }
 
 .stickiness-error {
   padding: 12px 16px;
-  background: #fde8e8;
-  color: #9b2c2c;
-  border-radius: 6px;
+  background: var(--cl-red-50);
+  color: var(--cl-red-600);
+  border-radius: var(--cl-radius-xs);
   margin-bottom: 16px;
   font-size: 14px;
 }

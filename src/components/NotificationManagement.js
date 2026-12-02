@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Select from './Select';
 import {
   Bell,
   Send,
@@ -292,16 +293,16 @@ const NotificationManagement = ({ currentUserEmail }) => {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <select
+        <Select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
-          className="type-filter"
+          triggerClassName="type-filter"
         >
           <option value="all">Semua Tipe</option>
           <option value="new_slot_assignment">Slot Assignment</option>
           <option value="admin_message">Admin Message</option>
           <option value="system">System</option>
-        </select>
+        </Select>
         <button onClick={fetchNotifications} className="refresh-btn">
           <RefreshCw size={16} />
         </button>
@@ -421,7 +422,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
                   <User size={14} />
                   Penerima
                 </label>
-                <select
+                <Select
                   value={sendForm.recipient_email}
                   onChange={(e) => setSendForm({ ...sendForm, recipient_email: e.target.value })}
                 >
@@ -431,7 +432,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
                       {user.name} ({user.email})
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="dm-form-group">
@@ -504,11 +505,11 @@ const NotificationManagement = ({ currentUserEmail }) => {
           gap: 10px;
           margin: 0;
           font-size: 1.5rem;
-          color: #2d3748;
+          color: #2E3646;
         }
 
         .section-description {
-          color: #718096;
+          color: #72839E;
           margin-bottom: 20px;
         }
 
@@ -529,15 +530,15 @@ const NotificationManagement = ({ currentUserEmail }) => {
         }
 
         .notif-mgmt-message.success {
-          background: #dcfce7;
-          border: 1px solid #86efac;
-          color: #166534;
+          background: #C4FDD8;
+          border: 1px solid #93F9BF;
+          color: #006E5E;
         }
 
         .notif-mgmt-message.error {
-          background: #fee2e2;
-          border: 1px solid #fca5a5;
-          color: #991b1b;
+          background: #FFC4D5;
+          border: 1px solid #FFB2C3;
+          color: #701027;
         }
 
         .notif-mgmt-message span {
@@ -571,13 +572,13 @@ const NotificationManagement = ({ currentUserEmail }) => {
           align-items: center;
           gap: 10px;
           padding: 10px 14px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: #FFFFFF;
+          border: 1px solid #D5DFEE;
           border-radius: 8px;
         }
 
         .search-box svg {
-          color: #94a3b8;
+          color: #8C9CB6;
         }
 
         .search-box input {
@@ -590,7 +591,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
 
         .type-filter {
           padding: 10px 14px;
-          border: 1px solid #e2e8f0;
+          border: 1px solid #D5DFEE;
           border-radius: 8px;
           font-size: 14px;
           background: white;
@@ -603,17 +604,17 @@ const NotificationManagement = ({ currentUserEmail }) => {
           justify-content: center;
           width: 42px;
           height: 42px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: #FFFFFF;
+          border: 1px solid #D5DFEE;
           border-radius: 8px;
           cursor: pointer;
-          color: #64748b;
+          color: #72839E;
           transition: all 0.2s;
         }
 
         .refresh-btn:hover {
-          background: #e2e8f0;
-          color: #374151;
+          background: #D5DFEE;
+          color: #2E3646;
         }
 
         /* Stats */
@@ -625,8 +626,8 @@ const NotificationManagement = ({ currentUserEmail }) => {
         }
 
         .stat-item {
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: #FFFFFF;
+          border: 1px solid #D5DFEE;
           border-radius: 8px;
           padding: 16px;
           text-align: center;
@@ -636,13 +637,13 @@ const NotificationManagement = ({ currentUserEmail }) => {
           display: block;
           font-size: 24px;
           font-weight: 700;
-          color: #667eea;
+          color: #1E5AF6;
           margin-bottom: 4px;
         }
 
         .stat-label {
           font-size: 12px;
-          color: #64748b;
+          color: #72839E;
           text-transform: uppercase;
           letter-spacing: 0.5px;
         }
@@ -657,34 +658,34 @@ const NotificationManagement = ({ currentUserEmail }) => {
         }
 
         .notif-type-badge.type-slot {
-          background: #f3e8ff;
-          color: #7c3aed;
+          background: #F7F0FF;
+          color: #7F1BFF;
         }
 
         .notif-type-badge.type-admin {
-          background: #dbeafe;
-          color: #2563eb;
+          background: #DBEEFF;
+          color: #1E5AF6;
         }
 
         .notif-type-badge.type-system {
-          background: #fef3c7;
-          color: #d97706;
+          background: #FFF7C9;
+          color: #F49B26;
         }
 
         .recipient-cell {
           display: flex;
           align-items: center;
           gap: 6px;
-          color: #374151;
+          color: #2E3646;
         }
 
         .recipient-cell svg {
-          color: #94a3b8;
+          color: #8C9CB6;
         }
 
         .title-cell {
           font-weight: 500;
-          color: #1f2937;
+          color: #2E3646;
           max-width: 200px;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -692,7 +693,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
         }
 
         .message-cell {
-          color: #64748b;
+          color: #72839E;
           max-width: 250px;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -701,7 +702,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
 
         .date-cell {
           font-size: 12px;
-          color: #64748b;
+          color: #72839E;
           white-space: nowrap;
         }
 
@@ -714,19 +715,19 @@ const NotificationManagement = ({ currentUserEmail }) => {
         }
 
         .read-status.read {
-          background: #dcfce7;
-          color: #166534;
+          background: #C4FDD8;
+          color: #006E5E;
         }
 
         .read-status.unread {
-          background: #fee2e2;
-          color: #dc2626;
+          background: #FFC4D5;
+          color: #E02954;
         }
 
         .empty-cell {
           text-align: center;
           padding: 60px 20px !important;
-          color: #94a3b8;
+          color: #8C9CB6;
         }
 
         .empty-cell svg {
@@ -742,7 +743,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
         .form-section textarea {
           width: 100%;
           padding: 10px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 6px;
           font-size: 14px;
           font-family: inherit;
@@ -751,7 +752,7 @@ const NotificationManagement = ({ currentUserEmail }) => {
 
         .form-section textarea:focus {
           outline: none;
-          border-color: #667eea;
+          border-color: #1E5AF6;
           box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 

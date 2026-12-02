@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Select from './Select';
 import { Plus, X, Edit3, Trash2, Check, Calendar, Copy, AlertCircle, Clock, Moon } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient.mjs';
 
@@ -589,8 +590,8 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             justify-content: space-between;
             align-items: center;
             padding: 24px;
-            border-bottom: 2px solid #e5e7eb;
-            background: linear-gradient(to right, #3b82f6, #2563eb);
+            border-bottom: 2px solid #D5DFEE;
+            background: linear-gradient(to right, #1E5AF6, #1E5AF6);
             color: white;
             border-radius: 12px 12px 0 0;
           }
@@ -627,7 +628,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             align-items: center;
             gap: 8px;
             padding: 12px 20px;
-            background: #3b82f6;
+            background: #1E5AF6;
             color: white;
             border: none;
             border-radius: 8px;
@@ -638,22 +639,22 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .add-semester-btn:hover {
-            background: #2563eb;
+            background: #1E5AF6;
             transform: translateY(-1px);
           }
 
           .semester-form {
-            background: #f8fafc;
+            background: #FFFFFF;
             padding: 24px;
             border-radius: 12px;
             margin-bottom: 24px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid #D5DFEE;
           }
 
           .form-title {
             font-size: 18px;
             font-weight: 600;
-            color: #1e293b;
+            color: #2E3646;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
@@ -679,14 +680,14 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
 
           .form-group label {
             font-weight: 500;
-            color: #475569;
+            color: #465167;
             font-size: 14px;
           }
 
           .form-group input,
           .form-group select {
             padding: 10px 12px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #BECBDF;
             border-radius: 6px;
             font-size: 14px;
             transition: all 0.2s;
@@ -695,7 +696,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           .form-group input:focus,
           .form-group select:focus {
             outline: none;
-            border-color: #3b82f6;
+            border-color: #1E5AF6;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
           }
 
@@ -718,21 +719,21 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .btn-primary {
-            background: #3b82f6;
+            background: #1E5AF6;
             color: white;
           }
 
           .btn-primary:hover {
-            background: #2563eb;
+            background: #1E5AF6;
           }
 
           .btn-secondary {
-            background: #e2e8f0;
-            color: #475569;
+            background: #D5DFEE;
+            color: #465167;
           }
 
           .btn-secondary:hover {
-            background: #cbd5e1;
+            background: #BECBDF;
           }
 
           .semesters-list {
@@ -748,25 +749,25 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             align-items: center;
             padding: 20px;
             background: white;
-            border: 2px solid #e2e8f0;
+            border: 2px solid #D5DFEE;
             border-radius: 12px;
             transition: all 0.2s;
           }
 
           .semester-item:hover {
-            border-color: #cbd5e1;
+            border-color: #BECBDF;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
           }
 
           .semester-item.active {
-            border-color: #3b82f6;
-            background: #eff6ff;
+            border-color: #1E5AF6;
+            background: #ECF6FF;
           }
 
           .semester-info h3 {
             margin: 0 0 8px 0;
             font-size: 18px;
-            color: #1e293b;
+            color: #2E3646;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -776,7 +777,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             display: flex;
             gap: 16px;
             font-size: 13px;
-            color: #64748b;
+            color: #72839E;
           }
 
           .detail-item {
@@ -794,23 +795,23 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .status-active {
-            background: #dcfce7;
-            color: #166534;
+            background: #C4FDD8;
+            color: #006E5E;
           }
 
           .status-completed {
-            background: #dbeafe;
-            color: #1e40af;
+            background: #DBEEFF;
+            color: #2238A8;
           }
 
           .status-draft {
-            background: #fef3c7;
-            color: #92400e;
+            background: #FFF7C9;
+            color: #E8641F;
           }
 
           .status-archived {
-            background: #f1f5f9;
-            color: #475569;
+            background: #F3FAFF;
+            color: #465167;
           }
 
           .action-btn {
@@ -827,30 +828,30 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .action-btn-active {
-            background: #dcfce7;
-            color: #166534;
+            background: #C4FDD8;
+            color: #006E5E;
           }
 
           .action-btn-active:hover {
-            background: #bbf7d0;
+            background: #C4FDD8;
           }
 
           .action-btn-edit {
-            background: #dbeafe;
-            color: #1e40af;
+            background: #DBEEFF;
+            color: #2238A8;
           }
 
           .action-btn-edit:hover {
-            background: #bfdbfe;
+            background: #BECBDF;
           }
 
           .action-btn-delete {
-            background: #fee2e2;
-            color: #dc2626;
+            background: #FFC4D5;
+            color: #E02954;
           }
 
           .action-btn-delete:hover {
-            background: #fecaca;
+            background: #FFC4D5;
           }
 
           .loading-overlay {
@@ -870,24 +871,24 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           .empty-state {
             text-align: center;
             padding: 60px 20px;
-            color: #64748b;
+            color: #72839E;
           }
 
           .empty-state-icon {
             width: 80px;
             height: 80px;
             margin: 0 auto 16px;
-            color: #cbd5e1;
+            color: #BECBDF;
           }
 
           .required {
-            color: #dc2626;
+            color: #E02954;
           }
 
           /* Time Adjustment Styles */
           .section-divider {
             margin: 40px 0 24px;
-            border-top: 2px solid #e2e8f0;
+            border-top: 2px solid #D5DFEE;
             padding-top: 24px;
           }
 
@@ -901,7 +902,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           .section-title {
             font-size: 20px;
             font-weight: 600;
-            color: #1e293b;
+            color: #2E3646;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -909,7 +910,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .section-title-icon {
-            color: #8b5cf6;
+            color: #7F1BFF;
           }
 
           .add-adjustment-btn {
@@ -917,7 +918,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             align-items: center;
             gap: 6px;
             padding: 8px 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1E5AF6 0%, #213288 100%);
             color: white;
             border: none;
             border-radius: 6px;
@@ -933,11 +934,11 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .time-adjustment-form {
-            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            background: linear-gradient(135deg, #F7F0FF 0%, #F7F0FF 100%);
             padding: 24px;
             border-radius: 12px;
             margin-bottom: 24px;
-            border: 2px solid #c4b5fd;
+            border: 2px solid #D1ACFF;
           }
 
           .time-mappings-section {
@@ -953,7 +954,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
 
           .time-mappings-label {
             font-weight: 500;
-            color: #475569;
+            color: #465167;
             font-size: 14px;
           }
 
@@ -962,7 +963,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             align-items: center;
             gap: 4px;
             padding: 6px 12px;
-            background: #8b5cf6;
+            background: #7F1BFF;
             color: white;
             border: none;
             border-radius: 4px;
@@ -972,7 +973,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .add-mapping-btn:hover {
-            background: #7c3aed;
+            background: #7F1BFF;
           }
 
           .time-mapping-row {
@@ -985,20 +986,20 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           .time-mapping-row input {
             flex: 1;
             padding: 8px 12px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #BECBDF;
             border-radius: 6px;
             font-size: 14px;
           }
 
           .time-mapping-arrow {
-            color: #8b5cf6;
+            color: #7F1BFF;
             font-weight: bold;
           }
 
           .remove-mapping-btn {
             padding: 6px;
-            background: #fee2e2;
-            color: #dc2626;
+            background: #FFC4D5;
+            color: #E02954;
             border: none;
             border-radius: 4px;
             cursor: pointer;
@@ -1006,7 +1007,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           }
 
           .remove-mapping-btn:hover {
-            background: #fecaca;
+            background: #FFC4D5;
           }
 
           .time-adjustment-item {
@@ -1015,20 +1016,20 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             gap: 12px;
             padding: 20px;
             background: white;
-            border: 2px solid #e2e8f0;
+            border: 2px solid #D5DFEE;
             border-radius: 12px;
             margin-bottom: 12px;
             transition: all 0.2s;
           }
 
           .time-adjustment-item:hover {
-            border-color: #c4b5fd;
+            border-color: #D1ACFF;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
           }
 
           .time-adjustment-item.active {
-            border-color: #8b5cf6;
-            background: #faf5ff;
+            border-color: #7F1BFF;
+            background: #F7F0FF;
           }
 
           .time-adjustment-header {
@@ -1040,7 +1041,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
           .time-adjustment-info h4 {
             margin: 0 0 8px 0;
             font-size: 16px;
-            color: #1e293b;
+            color: #2E3646;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -1048,7 +1049,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
 
           .time-adjustment-dates {
             font-size: 13px;
-            color: #64748b;
+            color: #72839E;
             display: flex;
             align-items: center;
             gap: 4px;
@@ -1070,43 +1071,43 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             align-items: center;
             gap: 6px;
             padding: 6px 12px;
-            background: #f1f5f9;
+            background: #F3FAFF;
             border-radius: 20px;
             font-size: 12px;
-            color: #475569;
+            color: #465167;
           }
 
           .time-mapping-badge .arrow {
-            color: #8b5cf6;
+            color: #7F1BFF;
             font-weight: bold;
           }
 
           .status-badge-active {
-            background: #dcfce7;
-            color: #166534;
+            background: #C4FDD8;
+            color: #006E5E;
           }
 
           .status-badge-inactive {
-            background: #f1f5f9;
-            color: #64748b;
+            background: #F3FAFF;
+            color: #72839E;
           }
 
           .action-btn-toggle {
-            background: #f0fdf4;
-            color: #166534;
+            background: #E4FFEE;
+            color: #006E5E;
           }
 
           .action-btn-toggle:hover {
-            background: #dcfce7;
+            background: #C4FDD8;
           }
 
           .action-btn-toggle.inactive {
-            background: #f1f5f9;
-            color: #64748b;
+            background: #F3FAFF;
+            color: #72839E;
           }
 
           .action-btn-toggle.inactive:hover {
-            background: #e2e8f0;
+            background: #D5DFEE;
           }
         `}</style>
 
@@ -1165,14 +1166,14 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
 
                   <div className="form-group">
                     <label>Semester Number <span className="required">*</span></label>
-                    <select
+                    <Select
                       value={formData.semester_number}
                       onChange={(e) => setFormData({ ...formData, semester_number: parseInt(e.target.value) })}
-                      required
+                     
                     >
                       <option value={1}>1</option>
                       <option value={2}>2</option>
-                    </select>
+                    </Select>
                   </div>
 
                   <div className="form-group">
@@ -1198,7 +1199,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
                   {!editingSemester && semesters.length > 0 && (
                     <div className="form-group full-width">
                       <label>Clone Assignments From (Optional)</label>
-                      <select
+                      <Select
                         value={formData.clone_from}
                         onChange={(e) => setFormData({ ...formData, clone_from: e.target.value })}
                       >
@@ -1206,7 +1207,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
                         {semesters.map(sem => (
                           <option key={sem.id} value={sem.id}>{sem.name}</option>
                         ))}
-                      </select>
+                      </Select>
                     </div>
                   )}
                 </div>
@@ -1406,7 +1407,7 @@ const SemesterManager = ({ isOpen, onClose, onSemesterChange, currentUser }) => 
             <div className="time-adjustments-list">
               {timeAdjustments.length === 0 ? (
                 <div className="empty-state" style={{ padding: '30px 20px' }}>
-                  <Clock size={48} style={{ color: '#cbd5e1', marginBottom: '12px' }} />
+                  <Clock size={48} style={{ color: '#BECBDF', marginBottom: '12px' }} />
                   <p style={{ margin: 0 }}>No time adjustments configured</p>
                 </div>
               ) : (

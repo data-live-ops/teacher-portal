@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import TabBar from './TabBar';
 import { LayoutDashboard, BarChart3, SlidersHorizontal } from 'lucide-react';
 import '../styles/TeacherAssignment.css';
 import '../styles/InClassAssessment.css';
@@ -37,22 +38,16 @@ const InClassAssessment = ({ user, onLogout }) => {
                 a single global setting that affects both Dashboard and Analytics -
                 it needs to be reachable no matter which tab is currently open. */}
             <div className="ica-page-tabs-clearance">
-                <div className="tab-navigation" style={{ justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex' }}>
-                        {MAIN_TABS.map(tab => {
+                <div className="cl-tabbar-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
+                    <TabBar
+                        aria-label="In Class Assessment sections"
+                        items={MAIN_TABS.map(tab => {
                             const Icon = tab.icon;
-                            return (
-                                <button
-                                    key={tab.key}
-                                    className={`tab-button ${activeTab === tab.key ? 'active' : ''}`}
-                                    onClick={() => setActiveTab(tab.key)}
-                                >
-                                    <Icon size={16} />
-                                    {tab.label}
-                                </button>
-                            );
+                            return { value: tab.key, label: tab.label, icon: <Icon size={16} /> };
                         })}
-                    </div>
+                        value={activeTab}
+                        onChange={setActiveTab}
+                    />
                     {canEdit('in_class_assessment') && (
                         <button
                             className="dropdown-button"

@@ -27,7 +27,7 @@ const classificationSlug = (classification) => classification?.toLowerCase().rep
 // threshold - same red/blue/green as DistributionChart in ICAAnalyticsTab,
 // validated via the dataviz skill's validate_palette.js (all checks pass).
 // ============================================================================
-const SCORE_BIN_COLOR = { below: '#dc2626', optimal: '#3b82f6', above: '#16a34a' };
+const SCORE_BIN_COLOR = { below: '#E02954', optimal: '#1E5AF6', above: '#00B282' };
 const SCORE_BIN_LABEL = { below: 'Below', optimal: 'Optimal', above: 'Above' };
 const SCORE_BIN_GAP = 2;
 const SCORE_BINS_META = Array.from({ length: 10 }, (_, i) => ({
@@ -113,10 +113,10 @@ const ScoreDistributionHistogram = ({ bins, notConsideredCount }) => {
                     role="img"
                     aria-label={bins.map((b, i) => `${SCORE_BINS_META[i].label}: ${b.below + b.optimal + b.above} siswa`).join(', ')}
                 >
-                    <line x1={padLeft} x2={padLeft} y1={padTop} y2={baselineY} stroke="#e1e0d9" strokeWidth={1} />
-                    <line x1={padLeft} x2={width - padRight} y1={baselineY} y2={baselineY} stroke="#e1e0d9" strokeWidth={1} />
-                    <text x={padLeft - 6} y={padTop + 4} textAnchor="end" fontSize="10" fill="#898781">{maxCount}</text>
-                    <text x={padLeft - 6} y={baselineY + 4} textAnchor="end" fontSize="10" fill="#898781">0</text>
+                    <line x1={padLeft} x2={padLeft} y1={padTop} y2={baselineY} stroke="#FFFBE9" strokeWidth={1} />
+                    <line x1={padLeft} x2={width - padRight} y1={baselineY} y2={baselineY} stroke="#FFFBE9" strokeWidth={1} />
+                    <text x={padLeft - 6} y={padTop + 4} textAnchor="end" fontSize="10" fill="#72839E">{maxCount}</text>
+                    <text x={padLeft - 6} y={baselineY + 4} textAnchor="end" fontSize="10" fill="#72839E">0</text>
 
                     {bins.map((b, i) => {
                         const x = padLeft + i * slotW + (slotW - barW) / 2;
@@ -155,7 +155,7 @@ const ScoreDistributionHistogram = ({ bins, notConsideredCount }) => {
                                         />
                                     );
                                 })}
-                                <text x={x + barW / 2} y={baselineY + 14} textAnchor="middle" fontSize="9" fill="#64748b">
+                                <text x={x + barW / 2} y={baselineY + 14} textAnchor="middle" fontSize="9" fill="#72839E">
                                     {SCORE_BINS_META[i].label}
                                 </text>
                             </g>

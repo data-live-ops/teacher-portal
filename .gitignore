@@ -39,3 +39,9 @@ supabase/migrations/*
 *.md
 *.sql
 
+
+# Design system docs are part of the repo (other *.md stay ignored)
+!CLAUDE.md
+!docs/
+!docs/design-system/
+!docs/design-system/**

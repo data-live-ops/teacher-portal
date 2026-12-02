@@ -9,7 +9,7 @@
 
 .ica-analytics-slot-cell {
     font-weight: 500;
-    color: #1e293b;
+    color: var(--cl-gray-900);
 }
 
 .ica-row-clickable {
@@ -18,7 +18,7 @@
 }
 
 .ica-row-clickable:hover {
-    background-color: #f8fafc;
+    background-color: var(--cl-white-100);
 }
 
 /* Slot detail drill-down modal - wider than the default 700px modal so the
@@ -51,10 +51,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #92400e;
-    border-radius: 8px;
+    background: var(--cl-yellow-50);
+    border: 1px solid var(--cl-yellow-200);
+    color: var(--cl-yellow-700);
+    border-radius: var(--cl-radius-sm);
     padding: 10px 14px;
     margin-bottom: 12px;
     font-size: 13px;
@@ -68,12 +68,12 @@
     margin: 0;
     align-self: center;
     font-size: 13px;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 .ica-analytics-no-data {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     font-style: italic;
 }
 
@@ -82,30 +82,30 @@
 .ica-badge {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: 4px;
+    border-radius: var(--cl-radius-xs);
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
 }
 
 .ica-badge-below {
-    background-color: #fee2e2;
-    color: #991b1b;
+    background-color: var(--cl-red-100);
+    color: var(--cl-red-700);
 }
 
 .ica-badge-optimal {
-    background-color: #dbeafe;
-    color: #1e40af;
+    background-color: var(--cl-blue-100);
+    color: var(--cl-blue-700);
 }
 
 .ica-badge-above {
-    background-color: #dcfce7;
-    color: #166534;
+    background-color: var(--cl-green-100);
+    color: var(--cl-green-900);
 }
 
 .ica-badge-not-considered {
-    background-color: #f3f4f6;
-    color: #6b7280;
+    background-color: var(--cl-gray-50);
+    color: var(--cl-gray-600);
 }
 
 /* Per-question chips in the Grade Breakdown table */
@@ -118,16 +118,16 @@
 .ica-question-chip {
     display: inline-block;
     padding: 3px 8px;
-    border-radius: 4px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    border-radius: var(--cl-radius-xs);
+    background: var(--cl-white-100);
+    border: 1px solid var(--cl-gray-200);
     font-size: 12px;
-    color: #374151;
+    color: var(--cl-gray-900);
     white-space: nowrap;
 }
 
 .ica-question-chip strong {
-    color: #1e293b;
+    color: var(--cl-gray-900);
 }
 
 /* Distribution mini-chart (Below/Optimal/Above 3-bar histogram) */
@@ -138,7 +138,7 @@
     font-size: 10px;
     font-weight: 400;
     text-transform: none;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 .ica-distribution-legend span {
@@ -163,7 +163,7 @@
 }
 
 .ica-distribution-dot:focus-visible {
-    outline: 2px solid #6366f1;
+    outline: 2px solid var(--cl-blue-500);
     outline-offset: 2px;
 }
 
@@ -188,16 +188,16 @@
 
 .ica-compare-card {
     background: white;
-    border-radius: 12px;
+    border-radius: var(--cl-radius-lg);
     padding: 16px 18px;
-    border-left: 4px solid #cbd5e1;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid var(--cl-gray-300);
+    box-shadow: var(--cl-shadow-xs);
 }
 
-.ica-compare-card-neutral { border-left-color: #94a3b8; }
-.ica-compare-card-below { border-left-color: #dc2626; }
-.ica-compare-card-optimal { border-left-color: #3b82f6; }
-.ica-compare-card-above { border-left-color: #16a34a; }
+.ica-compare-card-neutral { border-left-color: var(--cl-gray-500); }
+.ica-compare-card-below { border-left-color: var(--cl-red-500); }
+.ica-compare-card-optimal { border-left-color: var(--cl-blue-500); }
+.ica-compare-card-above { border-left-color: var(--cl-green-700); }
 
 .ica-compare-card-label {
     margin: 0 0 8px;
@@ -205,7 +205,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 .ica-compare-card-values {
@@ -218,18 +218,18 @@
 .ica-compare-card-value {
     font-size: 20px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--cl-gray-1000);
 }
 
 .ica-compare-card-value-muted {
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     font-weight: 600;
     font-size: 16px;
 }
 
 .ica-compare-card-vs {
     font-size: 11px;
-    color: #cbd5e1;
+    color: var(--cl-gray-300);
     text-transform: uppercase;
 }
 
@@ -240,26 +240,26 @@
 }
 
 .ica-compare-card-delta-good {
-    color: #166534;
+    color: var(--cl-green-900);
     font-weight: 700;
 }
 
 .ica-compare-card-delta-bad {
-    color: #991b1b;
+    color: var(--cl-red-700);
     font-weight: 700;
 }
 
 .ica-compare-card-delta-neutral {
-    color: #475569;
+    color: var(--cl-gray-800);
     font-weight: 500;
 }
 
 /* Dumbbell chart card */
 .ica-dumbbell-card {
     background: white;
-    border-radius: 12px;
+    border-radius: var(--cl-radius-lg);
     padding: 20px 24px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--cl-shadow-xs);
 }
 
 .ica-dumbbell-header {
@@ -275,14 +275,14 @@
     margin: 0;
     font-size: 14px;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--cl-gray-900);
 }
 
 .ica-dumbbell-legend {
     display: flex;
     gap: 16px;
     font-size: 12px;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 .ica-dumbbell-legend span {
@@ -298,8 +298,8 @@
     border-radius: 50%;
 }
 
-.ica-dumbbell-swatch-a { background: #3b82f6; }
-.ica-dumbbell-swatch-b { background: #64748b; }
+.ica-dumbbell-swatch-a { background: var(--cl-blue-500); }
+.ica-dumbbell-swatch-b { background: var(--cl-gray-600); }
 
 .ica-dumbbell-chart {
     display: block;
@@ -310,7 +310,7 @@
 }
 
 .ica-dumbbell-dot:focus-visible {
-    outline: 2px solid #6366f1;
+    outline: 2px solid var(--cl-blue-500);
     outline-offset: 2px;
 }
 
@@ -324,10 +324,10 @@
    .ica-dumbbell-card so it reads as part of the same chart family */
 .ica-histogram-card {
     background: white;
-    border-radius: 12px;
+    border-radius: var(--cl-radius-lg);
     padding: 16px 20px;
     margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--cl-shadow-xs);
 }
 
 .ica-histogram-chart-wrap {
@@ -343,22 +343,22 @@
 }
 
 .ica-histogram-segment:focus-visible {
-    outline: 2px solid #6366f1;
+    outline: 2px solid var(--cl-blue-500);
     outline-offset: 2px;
 }
 
 .ica-histogram-tooltip {
     position: absolute;
     transform: translate(-50%, calc(-100% - 10px));
-    background: #1e293b;
-    color: #f8fafc;
+    background: var(--cl-gray-900);
+    color: var(--cl-white-100);
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: var(--cl-radius-xs);
     font-size: 12px;
     line-height: 1.4;
     white-space: nowrap;
     pointer-events: none;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--cl-shadow-md);
     z-index: 5;
 }
 
@@ -367,7 +367,7 @@
 }
 
 .ica-histogram-tooltip-sub {
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     font-size: 11px;
     margin-top: 2px;
 }
@@ -375,20 +375,20 @@
 .ica-histogram-note {
     margin: 8px 0 0;
     font-size: 12px;
-    color: #898781;
+    color: var(--cl-gray-600);
 }
 
 /* ── Questions Breakdown (Section D) ─────────────────────────────────────── */
 
 /* Mandatory / Optional badges */
 .ica-badge-mandatory {
-    background-color: #fef9c3;
-    color: #854d0e;
+    background-color: var(--cl-yellow-100);
+    color: var(--cl-yellow-700);
 }
 
 .ica-badge-optional {
-    background-color: #f1f5f9;
-    color: #475569;
+    background-color: var(--cl-gray-50);
+    color: var(--cl-gray-800);
 }
 
 /* Colored % Full values — green/blue/red matching the sparkline colors */
@@ -397,9 +397,9 @@
     font-size: 13px;
 }
 
-.ica-pct-high { color: #15803d; }
-.ica-pct-mid  { color: #1d4ed8; }
-.ica-pct-low  { color: #b91c1c; }
+.ica-pct-high { color: var(--cl-green-800); }
+.ica-pct-mid  { color: var(--cl-blue-600); }
+.ica-pct-low  { color: var(--cl-red-600); }
 
 /* Expandable question rows */
 .ica-expand-th {
@@ -414,7 +414,7 @@
 
 .ica-expand-icon {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
 }
 
 .ica-question-row {
@@ -422,39 +422,39 @@
 }
 
 .ica-question-row:hover {
-    background-color: #f8fafc;
+    background-color: var(--cl-white-100);
 }
 
 .ica-question-row-expanded {
-    background-color: #f0f9ff;
+    background-color: var(--cl-gray-50);
 }
 
 .ica-ref-id {
     font-family: ui-monospace, 'Cascadia Code', monospace;
     font-size: 12px;
-    background: #f1f5f9;
+    background: var(--cl-gray-50);
     padding: 2px 6px;
-    border-radius: 4px;
-    color: #1e293b;
+    border-radius: var(--cl-radius-xs);
+    color: var(--cl-gray-900);
 }
 
 /* Expanded per-week table */
 .ica-question-expanded-row td {
     padding: 0;
-    background: #f8fafc;
+    background: var(--cl-white-100);
     border-top: none;
 }
 
 .ica-week-breakdown {
     padding: 12px 16px 16px 40px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--cl-gray-200);
 }
 
 .ica-week-breakdown-title {
     margin: 0 0 10px;
     font-size: 12px;
     font-weight: 600;
-    color: #64748b;
+    color: var(--cl-gray-600);
     text-transform: uppercase;
     letter-spacing: 0.4px;
 }
@@ -469,7 +469,7 @@
 .ica-week-table td {
     padding: 6px 16px 6px 0;
     text-align: left;
-    color: #374151;
+    color: var(--cl-gray-900);
     white-space: nowrap;
 }
 
@@ -478,13 +478,13 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #94a3b8;
-    border-bottom: 1px solid #e2e8f0;
+    color: var(--cl-gray-500);
+    border-bottom: 1px solid var(--cl-gray-200);
     padding-bottom: 6px;
 }
 
 .ica-week-table tbody tr:hover {
-    background: #eff6ff;
+    background: var(--cl-blue-50);
 }
 
 /* Trend sparkline */
@@ -503,7 +503,7 @@
 .ica-trend-bar-track {
     width: 80px;
     height: 6px;
-    background: #e2e8f0;
+    background: var(--cl-gray-200);
     border-radius: 3px;
     overflow: hidden;
     flex-shrink: 0;
@@ -536,10 +536,10 @@
 
 .ica-overall-card {
     background: white;
-    border-radius: 10px;
+    border-radius: var(--cl-radius-md);
     padding: 14px 16px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--cl-gray-200);
+    box-shadow: var(--cl-shadow-xs);
 }
 
 .ica-overall-card-label {
@@ -548,22 +548,22 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
 }
 
 .ica-overall-card-value {
     margin: 0;
     font-size: 22px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--cl-gray-1000);
 }
 
 /* Per Week / Per Slot toggle (also used for All Questions / Mandatory Only) */
 .ica-view-toggle {
     display: flex;
     gap: 0;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-sm);
     overflow: hidden;
     width: fit-content;
 }
@@ -575,22 +575,22 @@
     background: white;
     border: none;
     cursor: pointer;
-    color: #64748b;
+    color: var(--cl-gray-600);
     transition: background 0.15s, color 0.15s;
 }
 
 .ica-view-toggle-btn + .ica-view-toggle-btn {
-    border-left: 1px solid #e2e8f0;
+    border-left: 1px solid var(--cl-gray-200);
 }
 
 .ica-view-toggle-btn.active {
-    background: #1e40af;
+    background: var(--cl-blue-700);
     color: white;
 }
 
 .ica-view-toggle-btn:not(.active):hover {
-    background: #f8fafc;
-    color: #1e293b;
+    background: var(--cl-white-100);
+    color: var(--cl-gray-900);
 }
 
 /* Threshold toggle button */
@@ -601,36 +601,36 @@
     padding: 6px 12px;
     font-size: 13px;
     font-weight: 500;
-    color: #475569;
+    color: var(--cl-gray-800);
     background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-sm);
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s, color 0.15s;
     white-space: nowrap;
 }
 
 .ica-threshold-toggle:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #1e293b;
+    background: var(--cl-white-100);
+    border-color: var(--cl-gray-300);
+    color: var(--cl-gray-900);
 }
 
 .ica-threshold-toggle.active {
-    background: #eff6ff;
-    border-color: #3b82f6;
-    color: #1d4ed8;
+    background: var(--cl-blue-50);
+    border-color: var(--cl-blue-500);
+    color: var(--cl-blue-600);
 }
 
 .ica-threshold-toggle.modified {
-    border-color: #f59e0b;
-    color: #b45309;
+    border-color: var(--cl-yellow-500);
+    color: var(--cl-yellow-700);
 }
 
 .ica-threshold-toggle.modified.active {
-    background: #fffbeb;
-    border-color: #f59e0b;
-    color: #b45309;
+    background: var(--cl-yellow-50);
+    border-color: var(--cl-yellow-500);
+    color: var(--cl-yellow-700);
 }
 
 /* Modified indicator dot */
@@ -638,20 +638,20 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #f59e0b;
+    background: var(--cl-yellow-500);
     flex-shrink: 0;
 }
 
 /* Threshold panel */
 .ica-threshold-panel {
     background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-md);
     padding: 14px 16px;
     margin-bottom: 12px;
     display: inline-block;
     min-width: 320px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    box-shadow: var(--cl-shadow-sm);
 }
 
 .ica-threshold-panel-header {
@@ -664,24 +664,24 @@
 .ica-threshold-panel-title {
     font-size: 13px;
     font-weight: 600;
-    color: #374151;
+    color: var(--cl-gray-900);
 }
 
 .ica-threshold-reset {
     padding: 4px 10px;
     font-size: 12px;
-    color: #6b7280;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
+    color: var(--cl-gray-600);
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-xs);
     background: white;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
 }
 
 .ica-threshold-reset:hover {
-    background: #f1f5f9;
-    color: #374151;
-    border-color: #cbd5e1;
+    background: var(--cl-gray-50);
+    color: var(--cl-gray-900);
+    border-color: var(--cl-gray-300);
 }
 
 .ica-threshold-actions {
@@ -695,16 +695,16 @@
     font-size: 12px;
     font-weight: 600;
     color: white;
-    border: 1px solid #2563eb;
-    border-radius: 6px;
-    background: #3b82f6;
+    border: 1px solid var(--cl-blue-500);
+    border-radius: var(--cl-radius-xs);
+    background: var(--cl-blue-500);
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
 }
 
 .ica-threshold-save:hover {
-    background: #2563eb;
-    border-color: #1d4ed8;
+    background: var(--cl-blue-500);
+    border-color: var(--cl-blue-600);
 }
 
 .ica-threshold-save:disabled,
@@ -724,10 +724,10 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     padding: 0 12px 8px 0;
     text-align: left;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--cl-gray-50);
 }
 
 .ica-threshold-table th:first-child {
@@ -742,7 +742,7 @@
 .ica-threshold-jenjang {
     font-size: 13px;
     font-weight: 600;
-    color: #374151;
+    color: var(--cl-gray-900);
 }
 
 .ica-threshold-cell {
@@ -754,29 +754,29 @@
 .ica-threshold-input {
     width: 54px;
     padding: 5px 8px;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-xs);
     font-size: 13px;
     text-align: center;
-    color: #1e293b;
-    background: #f8fafc;
+    color: var(--cl-gray-900);
+    background: var(--cl-white-100);
     transition: border-color 0.15s, background 0.15s;
 }
 
 .ica-threshold-input:hover {
     background: white;
-    border-color: #cbd5e1;
+    border-color: var(--cl-gray-300);
 }
 
 .ica-threshold-input:focus {
     outline: none;
-    border-color: #3b82f6;
+    border-color: var(--cl-blue-500);
     background: white;
 }
 
 .ica-threshold-pct {
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     font-weight: 500;
 }
 
@@ -784,34 +784,34 @@
 .ica-threshold-footer {
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid var(--cl-gray-50);
 }
 
 .ica-threshold-footer-info {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
 }
 
 .ica-threshold-loading-text {
     font-size: 11px;
-    color: #3b82f6;
+    color: var(--cl-blue-500);
 }
 
 .ica-threshold-footer-warn {
     font-size: 11px;
-    color: #b45309;
+    color: var(--cl-yellow-700);
 }
 
 .ica-threshold-footer-error {
     font-size: 11px;
-    color: #dc2626;
+    color: var(--cl-red-500);
     cursor: help;
 }
 
 /* Loading spinner (inside toggle button) */
 .ica-threshold-loading {
     font-size: 13px;
-    color: #3b82f6;
+    color: var(--cl-blue-500);
     animation: ica-spin 0.8s linear infinite;
     display: inline-block;
 }
@@ -850,13 +850,13 @@
     border: none;
     cursor: pointer;
     font-size: 12px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     padding: 0;
     line-height: 1;
 }
 
 .ica-question-search-clear:hover {
-    color: #475569;
+    color: var(--cl-gray-800);
 }
 
 .ica-question-dropdown {
@@ -868,9 +868,9 @@
     max-height: 280px;
     overflow-y: auto;
     background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-sm);
+    box-shadow: var(--cl-shadow-lg);
     list-style: none;
     margin: 0;
     padding: 4px 0;
@@ -887,11 +887,11 @@
 
 .ica-question-dropdown-item:hover,
 .ica-question-dropdown-item-selected {
-    background: #f0f9ff;
+    background: var(--cl-gray-50);
 }
 
 .ica-question-dropdown-subject {
-    color: #475569;
+    color: var(--cl-gray-800);
     flex: 1;
     white-space: nowrap;
     overflow: hidden;
@@ -900,7 +900,7 @@
 
 .ica-question-dropdown-grade {
     font-size: 11px;
-    color: #94a3b8;
+    color: var(--cl-gray-500);
     white-space: nowrap;
     margin-left: auto;
 }
@@ -911,9 +911,9 @@
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-radius: 8px;
+    background: var(--cl-gray-50);
+    border: 1px solid var(--cl-blue-100);
+    border-radius: var(--cl-radius-sm);
     margin-bottom: 16px;
     flex-wrap: wrap;
 }
@@ -923,18 +923,18 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 .ica-question-summary-subject {
     font-size: 13px;
-    color: #1e293b;
+    color: var(--cl-gray-900);
     font-weight: 500;
 }
 
 .ica-question-summary-meta {
     font-size: 12px;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 /* Question Comparison tab - interactive multi-select chips (order = comparison
@@ -951,11 +951,11 @@
     align-items: center;
     gap: 8px;
     padding: 6px 8px 6px 10px;
-    border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    border-radius: var(--cl-radius-sm);
+    background: var(--cl-white-100);
+    border: 1px solid var(--cl-gray-200);
     font-size: 13px;
-    color: #374151;
+    color: var(--cl-gray-900);
 }
 
 .ica-compare-chip-order {
@@ -966,14 +966,14 @@
     height: 18px;
     padding: 0 4px;
     border-radius: 50%;
-    background: #dbeafe;
-    color: #1e40af;
+    background: var(--cl-blue-100);
+    color: var(--cl-blue-700);
     font-size: 11px;
     font-weight: 700;
 }
 
 .ica-compare-chip-subject {
-    color: #64748b;
+    color: var(--cl-gray-600);
     font-size: 12px;
 }
 
@@ -993,15 +993,15 @@
     padding: 0;
     border: none;
     background: transparent;
-    border-radius: 4px;
-    color: #64748b;
+    border-radius: var(--cl-radius-xs);
+    color: var(--cl-gray-600);
     font-size: 12px;
     cursor: pointer;
 }
 
 .ica-compare-chip-btn:hover:not(:disabled) {
-    background: #e2e8f0;
-    color: #1e293b;
+    background: var(--cl-gray-200);
+    color: var(--cl-gray-900);
 }
 
 .ica-compare-chip-btn:disabled {
@@ -1010,8 +1010,8 @@
 }
 
 .ica-compare-chip-remove:hover:not(:disabled) {
-    background: #fee2e2;
-    color: #991b1b;
+    background: var(--cl-red-100);
+    color: var(--cl-red-700);
 }
 
 .ica-compare-status-pill {
@@ -1034,7 +1034,7 @@
 
 .ica-compare-pagination-info {
     font-size: 12px;
-    color: #64748b;
+    color: var(--cl-gray-600);
 }
 
 .ica-compare-pagination-buttons {
@@ -1047,16 +1047,16 @@
     align-items: center;
     gap: 4px;
     padding: 6px 12px;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
+    border: 1px solid var(--cl-gray-200);
+    border-radius: var(--cl-radius-xs);
     background: white;
     font-size: 12px;
     cursor: pointer;
 }
 
 .ica-compare-pagination-buttons button:hover:not(:disabled) {
-    border-color: #3b82f6;
-    color: #3b82f6;
+    border-color: var(--cl-blue-500);
+    color: var(--cl-blue-500);
 }
 
 .ica-compare-pagination-buttons button:disabled {
@@ -1070,7 +1070,7 @@
     gap: 16px;
     margin-bottom: 12px;
     font-size: 12px;
-    color: #475569;
+    color: var(--cl-gray-800);
 }
 
 .ica-sankey-legend-item {

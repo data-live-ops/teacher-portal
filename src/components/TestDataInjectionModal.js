@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Select from './Select';
 import { X, FlaskConical, Plus, Trash2, AlertCircle, CheckCircle, Loader, Copy, Download } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient.mjs';
 import '../styles/TestDataInjectionModal.css';
@@ -392,8 +393,8 @@ const TestDataInjectionModal = ({
               <div className="quick-fill-section">
                 <h4>Quick Generate from Assignment</h4>
                 <div className="quick-fill-row">
-                  <select
-                    className="quick-fill-select"
+                  <Select
+                    triggerClassName="quick-fill-select"
                     onChange={(e) => {
                       if (e.target.value) {
                         generateBulkSessions(e.target.value, 4);
@@ -407,7 +408,7 @@ const TestDataInjectionModal = ({
                         Grade {a.grade} - {a.subject} - {a.slot_name} ({a.guru_juara_name || 'No teacher'})
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -442,28 +443,28 @@ const TestDataInjectionModal = ({
                         <tr key={session.id}>
                           <td>{index + 1}</td>
                           <td>
-                            <select
+                            <Select
                               value={session.grade}
                               onChange={(e) => updateSession(session.id, 'grade', e.target.value)}
-                              className="table-input"
+                              triggerClassName="table-input"
                             >
                               <option value="">Select</option>
                               {uniqueGrades.map(g => (
                                 <option key={g} value={g}>{g}</option>
                               ))}
-                            </select>
+                            </Select>
                           </td>
                           <td>
-                            <select
+                            <Select
                               value={session.subject}
                               onChange={(e) => updateSession(session.id, 'subject', e.target.value)}
-                              className="table-input"
+                              triggerClassName="table-input"
                             >
                               <option value="">Select</option>
                               {uniqueSubjects.map(s => (
                                 <option key={s} value={s}>{s}</option>
                               ))}
-                            </select>
+                            </Select>
                           </td>
                           <td>
                             <input
@@ -481,16 +482,16 @@ const TestDataInjectionModal = ({
                             </datalist>
                           </td>
                           <td>
-                            <select
+                            <Select
                               value={session.teacher_name}
                               onChange={(e) => updateSession(session.id, 'teacher_name', e.target.value)}
-                              className="table-input"
+                              triggerClassName="table-input"
                             >
                               <option value="">Select teacher</option>
                               {uniqueTeachers.map(t => (
                                 <option key={t.id} value={t.name}>{t.name}</option>
                               ))}
-                            </select>
+                            </Select>
                           </td>
                           <td>
                             <input
@@ -504,25 +505,25 @@ const TestDataInjectionModal = ({
                             <span className="day-badge">{session.day}</span>
                           </td>
                           <td>
-                            <select
+                            <Select
                               value={session.class_time}
                               onChange={(e) => updateSession(session.id, 'class_time', e.target.value)}
-                              className="table-input"
+                              triggerClassName="table-input"
                             >
                               {TIME_SLOTS.map(slot => (
                                 <option key={slot} value={slot}>{slot}</option>
                               ))}
-                            </select>
+                            </Select>
                           </td>
                           <td>
-                            <select
+                            <Select
                               onChange={(e) => {
                                 if (e.target.value) {
                                   fillFromAssignment(session.id, e.target.value);
                                   e.target.value = '';
                                 }
                               }}
-                              className="table-input"
+                              triggerClassName="table-input"
                             >
                               <option value="">Fill from...</option>
                               {assignments.map(a => (
@@ -530,7 +531,7 @@ const TestDataInjectionModal = ({
                                   G{a.grade} {a.slot_name}
                                 </option>
                               ))}
-                            </select>
+                            </Select>
                           </td>
                           <td>
                             <button

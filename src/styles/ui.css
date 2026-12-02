@@ -1,0 +1,587 @@
+/*
+ * Shared UI layer aligned with the Colearn design system (colearn_id_frontend/src/design-system).
+ * Loaded LAST (see index.js) so it is the single source of truth for primitives that were
+ * previously redefined with different values in several page stylesheets
+ * (.tab-navigation/.tab-button, .primary-button, .secondary-button, .filter-select, ...).
+ */
+
+/* ---------- Base ---------- */
+:focus-visible {
+  outline: var(--cl-stroke-md) solid var(--cl-border-focus);
+  outline-offset: 2px;
+}
+
+.cl-btn:disabled,
+[aria-disabled='true'] {
+  opacity: var(--cl-opacity-disabled);
+  cursor: not-allowed;
+}
+
+h1 {
+  color: var(--cl-text-brand);
+  font-size: 2.25rem; /* DS heading/h2 */
+  line-height: 2.875rem;
+  font-weight: 700;
+}
+
+/* ---------- Button (DS: appearance x variant x size) ---------- */
+.cl-btn,
+.primary-button,
+.secondary-button,
+.export-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cl-space-md);
+  height: auto;
+  padding: var(--cl-space-md) var(--cl-space-2xl);
+  border: none;
+  border-radius: var(--cl-radius-xs);
+  font-family: var(--cl-font-primary);
+  font-size: 0.875rem; /* caption6 */
+  line-height: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease-in;
+}
+
+.cl-btn:active,
+.primary-button:active,
+.secondary-button:active,
+.export-button:active {
+  transform: scale(0.97);
+}
+
+.cl-btn--sm { padding: var(--cl-space-sm) var(--cl-space-xl); font-size: 0.75rem; line-height: 1rem; }
+.cl-btn--lg { padding: var(--cl-space-xl) var(--cl-space-4xl); font-size: 1rem; line-height: 1.5rem; }
+.cl-btn--block { width: 100%; }
+
+/* general / primary */
+.cl-btn--primary,
+.primary-button {
+  background: var(--cl-bg-brand-bold);
+  color: var(--cl-text-invert);
+}
+.cl-btn--primary:hover:not(:disabled),
+.primary-button:hover:not(:disabled) {
+  background: var(--cl-bg-brand-bold-2);
+}
+.primary-button:disabled { background: var(--cl-bg-brand-bold); }
+
+/* general / secondary */
+.cl-btn--secondary,
+.secondary-button {
+  background: var(--cl-bg-information-soft);
+  color: var(--cl-text-brand);
+  border: none;
+}
+.cl-btn--secondary:hover:not(:disabled),
+.secondary-button:hover:not(:disabled) {
+  background: var(--cl-bg-information-soft-2);
+  border-color: transparent;
+}
+
+/* general / ghost */
+.cl-btn--ghost {
+  background: transparent;
+  color: var(--cl-text-brand);
+}
+.cl-btn--ghost:hover:not(:disabled) { color: var(--cl-text-brand-hover); }
+
+/* destructive */
+.cl-btn--destructive { background: var(--cl-bg-error-bold); color: var(--cl-text-invert); }
+.cl-btn--destructive:hover:not(:disabled) { background: var(--cl-bg-error-bold-2); }
+.cl-btn--destructive-soft { background: var(--cl-bg-error-soft); color: var(--cl-text-destructive); }
+.cl-btn--destructive-soft:hover:not(:disabled) { background: var(--cl-bg-error-soft-2); }
+
+/* success (export etc.) */
+.export-button {
+  background: var(--cl-bg-success-bold);
+  color: var(--cl-text-invert);
+}
+.export-button:hover:not(:disabled) { background: var(--cl-green-700); }
+
+/* ---------- Form controls (DS input field) ---------- */
+.filter-select,
+.cl-input {
+  min-height: 40px;
+  padding: var(--cl-space-md) var(--cl-space-xl);
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-sm);
+  background: var(--cl-bg-default);
+  color: var(--cl-text-primary);
+  font-family: var(--cl-font-secondary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.filter-select:hover,
+.cl-input:hover { border-color: var(--cl-border-hover); }
+.filter-select:focus,
+.cl-input:focus {
+  outline: none;
+  border-color: var(--cl-border-focus);
+}
+.cl-input[aria-invalid='true'],
+.cl-input--error { border-color: var(--cl-bg-error-bold); }
+.cl-helper { margin-top: var(--cl-space-xs); font-size: 0.75rem; line-height: 1rem; color: var(--cl-text-secondary); }
+.cl-helper--error { color: var(--cl-text-destructive); }
+
+/* ---------- Badge (DS StatusBadge) ---------- */
+.cl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cl-space-xs);
+  padding: var(--cl-space-2xs) var(--cl-space-md);
+  border-radius: var(--cl-radius-xs);
+  font-family: var(--cl-font-secondary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+}
+.cl-badge--neutral     { background: var(--cl-bg-neutral-soft-2); color: var(--cl-gray-800); }
+.cl-badge--information { background: var(--cl-bg-information-soft-2); color: var(--cl-text-brand); }
+.cl-badge--warning     { background: var(--cl-bg-warning-soft-2); color: var(--cl-text-warning); }
+.cl-badge--success     { background: var(--cl-bg-success-soft-2); color: var(--cl-text-positive); }
+.cl-badge--error       { background: var(--cl-bg-error-soft-2); color: var(--cl-text-destructive); }
+.cl-badge--disabled    { background: var(--cl-bg-disabled); color: var(--cl-text-secondary); }
+
+/* ---------- Infobox / Snackbar ---------- */
+.cl-infobox {
+  display: flex;
+  gap: var(--cl-space-md);
+  padding: var(--cl-space-xl);
+  border: var(--cl-stroke-xs) solid;
+  border-radius: var(--cl-radius-sm);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.cl-infobox--neutral     { background: var(--cl-bg-neutral-soft-2); border-color: var(--cl-border-default); }
+.cl-infobox--information { background: var(--cl-bg-information-soft-2); border-color: var(--cl-blue-200); color: var(--cl-text-brand); }
+.cl-infobox--warning     { background: var(--cl-bg-warning-soft-2); border-color: var(--cl-yellow-500); color: var(--cl-yellow-700); }
+.cl-infobox--success     { background: var(--cl-bg-success-soft-2); border-color: var(--cl-green-200); color: var(--cl-text-positive); }
+.cl-infobox--error       { background: var(--cl-bg-error-soft-2); border-color: var(--cl-red-200); color: var(--cl-text-destructive); }
+
+/* ---------- Surfaces ---------- */
+.cl-card {
+  background: var(--cl-bg-default);
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-xs);
+}
+
+/* ---------- Navbar (DS: solid bg.base.primary, white text) ---------- */
+.navbar {
+  background: var(--cl-bg-primary);
+  box-shadow: var(--cl-shadow-sm);
+}
+.navbar-title { font-size: 1.125rem; line-height: 1.5rem; }
+.navbar-left img,
+.navbar-right img { border-radius: var(--cl-radius-xs); }
+.navbar-right .user-profile-photo { border-radius: var(--cl-radius-pill); box-shadow: none; object-fit: cover; }
+.navbar-profile-btn {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.navbar-dropdown-menu {
+  right: 0;
+  top: calc(100% + var(--cl-space-xl));
+  min-width: 240px;
+  max-width: calc(100vw - 2rem);
+  padding: var(--cl-space-md);
+  background: var(--cl-bg-default);
+  color: var(--cl-text-primary);
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-lg);
+  font-family: var(--cl-font-secondary);
+  font-weight: 600;
+}
+.navbar-dropdown-menu li {
+  padding: var(--cl-space-xl) var(--cl-space-2xl);
+  border-radius: var(--cl-radius-sm);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.navbar-dropdown-menu li:hover,
+.navbar-dropdown-menu li:focus-visible {
+  background: var(--cl-bg-brand-soft);
+  color: var(--cl-text-brand);
+}
+.navbar-dropdown-menu .navbar-dropdown-logout { color: var(--cl-text-destructive); }
+.navbar-dropdown-menu .navbar-dropdown-logout:hover { background: var(--cl-bg-error-soft-2); color: var(--cl-text-destructive); }
+
+/* ---------- Home / Login ---------- */
+.login-button {
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-xs);
+  background: var(--cl-bg-default);
+  color: var(--cl-text-primary);
+  font-family: var(--cl-font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.login-button:hover { background: var(--cl-bg-brand-soft-2); color: var(--cl-text-brand); border: var(--cl-stroke-xs) solid var(--cl-border-hover); }
+
+.search-bar-on-homepage {
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-sm);
+  box-shadow: var(--cl-shadow-xs);
+  background: var(--cl-bg-default);
+  font-family: var(--cl-font-secondary);
+}
+.search-bar-on-homepage:focus { outline: none; border-color: var(--cl-border-focus); }
+
+.card {
+  border: var(--cl-stroke-xs) solid transparent;
+  border-radius: var(--cl-radius-lg);
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.card:hover { background: var(--cl-bg-default); border-color: var(--cl-border-hover); box-shadow: var(--cl-shadow-md); }
+.card:focus-visible { border-color: var(--cl-border-focus); }
+
+/* ---------- Filter dropdown (icon + select as ONE DS input field) ---------- */
+.filter-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cl-space-md);
+  height: 44px;
+  min-width: 180px;
+  padding: 0 var(--cl-space-xl);
+  background: var(--cl-bg-default);
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-sm);
+  color: var(--cl-icon-secondary, var(--cl-gray-600));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.filter-dropdown:hover { border-color: var(--cl-border-hover); }
+.filter-dropdown:focus-within {
+  border-color: var(--cl-border-focus);
+  box-shadow: 0 0 0 3px rgba(30, 90, 246, 0.16);
+}
+.filter-dropdown > svg { flex-shrink: 0; color: var(--cl-gray-600); }
+.filter-dropdown .filter-select {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0 var(--cl-space-4xl) 0 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--cl-text-primary);
+  font-family: var(--cl-font-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2372839E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+.filter-dropdown .filter-select:hover,
+.filter-dropdown .filter-select:focus { border: none; box-shadow: none; outline: none; }
+
+/* Same control height as the search field and buttons beside it */
+.search-input { height: 44px; }
+.search-input:focus { box-shadow: 0 0 0 3px rgba(30, 90, 246, 0.16); }
+
+/* ---------- Select (custom listbox, DS input + menu) ---------- */
+.cl-select { position: relative; display: inline-block; min-width: 0; }
+.cl-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cl-space-md);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--cl-space-xl);
+  background: var(--cl-bg-default);
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-sm);
+  color: var(--cl-text-primary);
+  font-family: var(--cl-font-secondary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cl-select-trigger:hover:not(:disabled) { border-color: var(--cl-border-hover); }
+.cl-select.is-open .cl-select-trigger,
+.cl-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--cl-border-focus);
+  box-shadow: 0 0 0 3px rgba(30, 90, 246, 0.16);
+}
+.cl-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-select-value.is-placeholder { color: var(--cl-text-disabled); font-weight: 400; }
+.cl-select-chevron { flex-shrink: 0; color: var(--cl-gray-600); transition: transform 0.15s ease; }
+.cl-select.is-open .cl-select-chevron { transform: rotate(180deg); color: var(--cl-blue-500); }
+
+.cl-select-menu {
+  position: fixed;
+  z-index: 5000;
+  width: max-content;
+  max-width: 320px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--cl-space-xs);
+  list-style: none;
+  background: var(--cl-bg-default);
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-md);
+  box-shadow: var(--cl-shadow-lg);
+}
+.cl-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cl-space-2xl);
+  padding: var(--cl-space-lg) var(--cl-space-xl);
+  border-radius: var(--cl-radius-xs);
+  color: var(--cl-text-primary);
+  font-family: var(--cl-font-secondary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cl-select-option.is-active { background: var(--cl-bg-brand-soft-2); }
+.cl-select-option.is-selected { color: var(--cl-text-brand); font-weight: 700; background: var(--cl-bg-brand-soft-2); }
+.cl-select-option.is-disabled { color: var(--cl-text-disabled); cursor: not-allowed; }
+
+/* Inside the filter pill the wrapper already draws the border */
+.filter-dropdown .cl-select { flex: 1; }
+.filter-dropdown .cl-select-trigger {
+  min-height: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+.cl-select--semester .cl-select-trigger { min-width: 220px; min-height: 40px; }
+
+/* Inside the filter pill only the pill shows hover/focus/open state (beats .cl-select.is-open .cl-select-trigger) */
+.filter-dropdown .cl-select .cl-select-trigger,
+.filter-dropdown .cl-select.is-open .cl-select-trigger,
+.filter-dropdown .cl-select .cl-select-trigger:hover:not(:disabled),
+.filter-dropdown .cl-select .cl-select-trigger:focus,
+.filter-dropdown .cl-select .cl-select-trigger:focus-visible {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+.filter-dropdown:has(.cl-select.is-open) {
+  border-color: var(--cl-border-focus);
+  box-shadow: 0 0 0 3px rgba(30, 90, 246, 0.16);
+}
+
+/* ---------- TabBar (port of design-system/components/tab-bar) ---------- */
+.cl-tabbar {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cl-tabbar::-webkit-scrollbar { display: none; }
+.cl-tabbar--underline { box-shadow: inset 0 calc(var(--cl-stroke-xs) * -1) 0 var(--cl-border-default); }
+.cl-tabbar--button {
+  gap: var(--cl-space-sm);
+  padding: var(--cl-space-sm);
+  border-radius: var(--cl-radius-lg);
+  background: var(--cl-bg-disabled);
+}
+.cl-tabbar--full { display: flex; width: 100%; }
+.cl-tabbar--full.cl-tabbar--button > .cl-tab { flex: 1; justify-content: center; }
+
+.cl-tabbar-indicator {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.cl-tabbar-indicator.is-animated {
+  transition: transform 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+.cl-tabbar--underline .cl-tabbar-indicator,
+.cl-tab-underline {
+  bottom: 0;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--cl-bg-primary);
+}
+.cl-tabbar--button .cl-tabbar-indicator {
+  top: 0;
+  border-radius: var(--cl-radius-sm);
+  background: var(--cl-bg-default);
+  box-shadow: inset 0 0 0 var(--cl-stroke-xs) var(--cl-border-default), var(--cl-shadow-xs);
+}
+
+.cl-tab {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.cl-tab:disabled { cursor: not-allowed; opacity: var(--cl-opacity-disabled); }
+.cl-tab:focus-visible { outline: var(--cl-stroke-md) solid var(--cl-border-focus); outline-offset: var(--cl-stroke-md); }
+.cl-tab-content { display: inline-flex; align-items: center; justify-content: center; gap: var(--cl-space-md); }
+.cl-tab-icon { display: inline-flex; align-items: center; line-height: 1; }
+
+/* underline variant: caption6, label sits above a 4px indicator */
+.cl-tabbar--underline .cl-tab {
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--cl-space-xl);
+  min-height: 40px;
+  padding: 0;
+  font-family: var(--cl-font-primary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: var(--cl-text-secondary);
+}
+.cl-tabbar--underline .cl-tab:hover:not(:disabled):not(.is-active) { color: var(--cl-text-brand-hover); }
+.cl-tabbar--underline .cl-tab.is-active { color: var(--cl-text-brand); }
+.cl-tabbar--underline .cl-tab-content { padding: 0 var(--cl-space-xl); }
+.cl-tab-underline { display: block; background: transparent; }
+.cl-tab.is-filled .cl-tab-underline { background: var(--cl-bg-primary); }
+
+/* button variant: body4Bold pill */
+.cl-tabbar--button .cl-tab {
+  padding: var(--cl-space-lg) var(--cl-space-2xl);
+  border-radius: var(--cl-radius-sm);
+  font-family: var(--cl-font-secondary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: var(--cl-text-secondary);
+}
+.cl-tabbar--button .cl-tab.is-active { color: var(--cl-text-primary); }
+.cl-tabbar--button .cl-tab:hover:not(:disabled):not(.is-active) { background: var(--cl-bg-brand-soft-2); }
+.cl-tabbar--button .cl-tab.is-filled {
+  background: var(--cl-bg-default);
+  box-shadow: inset 0 0 0 var(--cl-stroke-xs) var(--cl-border-default), var(--cl-shadow-xs);
+}
+
+/* count badge (DS badge-new-feature, size sm) */
+.cl-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cl-space-2xs) var(--cl-space-sm);
+  border-radius: 999px;
+  font-family: var(--cl-font-primary);
+  font-size: 0.625rem;
+  line-height: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cl-tab-badge--alert   { background: var(--cl-bg-error-bold); color: var(--cl-text-invert); }
+.cl-tab-badge--neutral { background: var(--cl-bg-neutral-soft); color: var(--cl-text-secondary); }
+.cl-tab.is-active .cl-tab-badge--neutral { background: var(--cl-bg-brand-soft); color: var(--cl-text-brand); }
+.cl-tabbar-row { margin: var(--cl-space-3xl) 0; }
+
+/* ---------- Tables (DS: BonusCourseSchedule table from colearn_id_frontend #1341) ----------
+ * Bordered wrapper (radius xs), solid brand header with white Poppins-bold caption7 text,
+ * Overpass body text, 1px row separators, no heavy shadows.
+ */
+.tm-table-container,
+.spreadsheet-container,
+.ica-table-scroll,
+.mqm-table-scroll,
+.user-clicks-table-wrapper,
+.test-sessions-table-wrapper,
+.existing-data-table-wrapper {
+  border: var(--cl-stroke-xs) solid var(--cl-border-default);
+  border-radius: var(--cl-radius-xs);
+  box-shadow: none;
+  background: var(--cl-bg-default);
+}
+.tm-table-container,
+.spreadsheet-container { overflow: hidden; }
+
+:is(.assignment-table, .attendance-grid-table, .management-table, .tm-table, .stickiness-current-table,
+    .stickiness-dist-table, .mqm-table, .existing-data-table, .ica-threshold-table, .ica-week-table,
+    .test-sessions-table, .user-clicks-table) thead :is(th, td) {
+  background: var(--cl-bg-primary) !important;
+  color: var(--cl-text-invert) !important;
+  font-family: var(--cl-font-primary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  border-bottom: none;
+  white-space: nowrap;
+}
+:is(.assignment-table, .management-table) thead :is(th, td):hover { background: var(--cl-bg-brand-bold-2) !important; }
+.attendance-grid-table thead .attendance-week-date,
+:is(.assignment-table, .stickiness-dist-table) thead :is(th, td) :is(span, small, svg) { color: rgba(255, 255, 255, 0.8) !important; }
+.attendance-grid-table thead .attendance-week-index { color: var(--cl-text-invert); }
+
+:is(.assignment-table, .attendance-grid-table, .management-table, .tm-table, .stickiness-current-table,
+    .stickiness-dist-table, .mqm-table, .existing-data-table, .ica-threshold-table, .ica-week-table,
+    .test-sessions-table, .user-clicks-table) tbody td {
+  font-family: var(--cl-font-secondary);
+  color: var(--cl-text-primary);
+  border-bottom: var(--cl-stroke-xs) solid var(--cl-border-default);
+}
+:is(.assignment-table, .attendance-grid-table, .management-table, .tm-table, .stickiness-current-table,
+    .stickiness-dist-table, .mqm-table, .existing-data-table, .ica-threshold-table, .ica-week-table,
+    .test-sessions-table, .user-clicks-table) tbody tr:last-child td { border-bottom: none; }
+
+/* hover = DS brand-soft-2 (status-colored rows keep their own tint) */
+:is(.assignment-table, .management-table, .stickiness-current-table, .stickiness-dist-table, .mqm-table)
+  tbody tr:hover { background-color: var(--cl-bg-brand-soft-2); }
+.tm-table tbody tr:not(.stuck):not(.need-replacement):not(.slack-emergency):not(.urgent-not-started):hover {
+  background-color: var(--cl-bg-brand-soft-2);
+}
+.attendance-grid-table tbody tr:hover td:not([style]) { background-color: var(--cl-bg-brand-soft-2); }
+
+/* zebra, as in the DS schedule table (not on virtualized/status-coloured tables) */
+.management-table tbody tr:nth-child(even) { background-color: var(--cl-bg-disabled); }
+.management-table tbody tr:nth-child(even):hover { background-color: var(--cl-bg-brand-soft-2); }
+
+/* Attendance grid: sticky body columns get the same surface as the row; sticky header cells match the header */
+.attendance-grid-table tbody td.attendance-sticky-col,
+.attendance-grid-table tbody td.row-number-col { background: var(--cl-bg-default); }
+.attendance-grid-table tbody tr:hover td.attendance-sticky-col,
+.attendance-grid-table tbody tr:hover td.row-number-col { background: var(--cl-bg-brand-soft-2); }
+.attendance-grid-table td.row-number-col { color: var(--cl-text-secondary); }
+.attendance-sticky-col-5 { border-right: var(--cl-stroke-xs) solid var(--cl-border-default); box-shadow: 6px 0 6px rgba(24, 27, 37, 0.06); }
+
+/* Select used as a form control */
+.cl-select-trigger.error,
+.cl-select-trigger.required { border-color: var(--cl-bg-error-bold); }
+[class*="form-group"] > .cl-select,
+.filter-group > .cl-select,
+td > .cl-select,
+.modal-body .cl-select { display: block; width: 100%; }
+td .cl-select-trigger { min-height: 36px; }
+
+/* Text nested in a blue table header must stay readable (their own grays are for white headers) */
+.ica-table thead .question-id,
+.attendance-grid-table thead .attendance-week-index { color: var(--cl-text-invert) !important; }
+.ica-table thead .session-date { color: rgba(255, 255, 255, 0.85) !important; }
+.ica-table thead .question-attempt-count { color: rgba(255, 255, 255, 0.72) !important; }
+.ica-table thead .question-id { font-family: var(--cl-font-primary); font-weight: 700; }
+.ica-table thead th { border-right: var(--cl-stroke-xs) solid rgba(255, 255, 255, 0.24); border-bottom: none; }

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import Select from './Select';
 import Navbar from './Navbar';
 import { Plus, Edit2, Trash2, Save, X, AlertCircle, Search } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient.mjs';
@@ -499,7 +500,7 @@ const TeachersManagement = () => {
                                         {teacher.email ? (
                                             <span style={{ fontSize: '0.85rem' }}>{teacher.email}</span>
                                         ) : (
-                                            <span style={{ color: '#f59e0b', fontSize: '0.8rem', fontStyle: 'italic' }}>
+                                            <span style={{ color: '#FFD12E', fontSize: '0.8rem', fontStyle: 'italic' }}>
                                                 ⚠️ Belum ada
                                             </span>
                                         )}
@@ -521,11 +522,11 @@ const TeachersManagement = () => {
                                                             key={idx}
                                                             style={{
                                                                 padding: '4px 10px',
-                                                                background: '#f0f4ff',
-                                                                border: '1px solid #d1d5db',
+                                                                background: '#EAF2FD',
+                                                                border: '1px solid #BECBDF',
                                                                 borderRadius: '12px',
                                                                 fontSize: '0.8rem',
-                                                                color: '#4c51bf',
+                                                                color: '#2238A8',
                                                                 fontWeight: '500'
                                                             }}
                                                         >
@@ -535,7 +536,7 @@ const TeachersManagement = () => {
                                                 })}
                                             </div>
                                         ) : (
-                                            <span style={{ color: '#999', fontStyle: 'italic' }}>No subjects</span>
+                                            <span style={{ color: '#8C9CB6', fontStyle: 'italic' }}>No subjects</span>
                                         )}
                                     </td>
                                     <td>
@@ -624,17 +625,17 @@ const TeachersManagement = () => {
                                             className={errors.email ? 'error' : ''}
                                         />
                                         {errors.email && <span className="error-message">{errors.email}</span>}
-                                        <small style={{ color: '#666', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>
+                                        <small style={{ color: '#5E6C84', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>
                                             Email diperlukan agar nama dan avatar guru/mentor muncul di Individual Schedule
                                         </small>
                                     </div>
 
                                     <div className="dm-form-group">
                                         <label>Teacher Leveling *</label>
-                                        <select
+                                        <Select
                                             value={formData.teacher_leveling_id}
                                             onChange={(e) => setFormData(prev => ({ ...prev, teacher_leveling_id: e.target.value }))}
-                                            className={errors.teacher_leveling_id ? 'error' : ''}
+                                            triggerClassName={errors.teacher_leveling_id ? 'error' : ''}
                                         >
                                             <option value="">Select Leveling</option>
                                             {levelings.map(leveling => (
@@ -642,19 +643,19 @@ const TeachersManagement = () => {
                                                     {leveling.level} - {leveling.responsibility}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                         {errors.teacher_leveling_id && <span className="error-message">{errors.teacher_leveling_id}</span>}
                                     </div>
 
                                     <div className="dm-form-group">
                                         <label>Status</label>
-                                        <select
+                                        <Select
                                             value={formData.is_active}
                                             onChange={(e) => setFormData(prev => ({ ...prev, is_active: e.target.value === 'true' }))}
                                         >
                                             <option value="true">Active</option>
                                             <option value="false">Inactive</option>
-                                        </select>
+                                        </Select>
                                     </div>
                                 </div>
                             </div>
@@ -670,10 +671,10 @@ const TeachersManagement = () => {
                                             <h4>Subject Capabilities</h4>
                                             <p className="text-muted" style={{
                                                 padding: '15px',
-                                                background: '#f0f4ff',
-                                                border: '1px solid #d1d5db',
+                                                background: '#EAF2FD',
+                                                border: '1px solid #BECBDF',
                                                 borderRadius: '6px',
-                                                color: '#4c51bf',
+                                                color: '#2238A8',
                                                 fontWeight: '500'
                                             }}>
                                                 ℹ️ Mentor level teachers automatically have access to <strong>All Grades</strong> and <strong>All Subjects</strong>.
@@ -713,16 +714,16 @@ const TeachersManagement = () => {
 
                                                     <div className="dm-form-group">
                                                         <label>Level *</label>
-                                                        <select
+                                                        <Select
                                                             value={subject.level}
                                                             onChange={(e) => updateSubject(index, 'level', e.target.value)}
-                                                            className={errors[`level_${index}`] ? 'error' : ''}
+                                                            triggerClassName={errors[`level_${index}`] ? 'error' : ''}
                                                         >
                                                             <option value="">Select</option>
                                                             <option value="SD">SD</option>
                                                             <option value="SMP">SMP</option>
                                                             <option value="SMA">SMA</option>
-                                                        </select>
+                                                        </Select>
                                                         {errors[`level_${index}`] && <span className="error-message">{errors[`level_${index}`]}</span>}
                                                     </div>
 
@@ -741,13 +742,13 @@ const TeachersManagement = () => {
 
                                                     <div className="dm-form-group">
                                                         <label>Status</label>
-                                                        <select
+                                                        <Select
                                                             value={subject.is_active}
                                                             onChange={(e) => updateSubject(index, 'is_active', e.target.value === 'true')}
                                                         >
                                                             <option value="true">Active</option>
                                                             <option value="false">Inactive</option>
-                                                        </select>
+                                                        </Select>
                                                     </div>
                                                 </div>
 

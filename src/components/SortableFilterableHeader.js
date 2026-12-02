@@ -214,8 +214,8 @@ const SortableFilterableHeader = ({
 
       <style jsx>{`
         .sortable-header {
-          background: #f8fafc;
-          border-bottom: 2px solid #e2e8f0;
+          background: #FFFFFF;
+          border-bottom: 2px solid #D5DFEE;
           padding: 8px 12px;
           position: relative;
           user-select: none;
@@ -230,7 +230,7 @@ const SortableFilterableHeader = ({
 
         .header-title {
           font-weight: 600;
-          color: #374151;
+          color: #2E3646;
           flex: 1;
         }
 
@@ -239,16 +239,16 @@ const SortableFilterableHeader = ({
         }
 
         .sort-icon.inactive {
-          color: #9ca3af;
+          color: #8C9CB6;
         }
 
         .sort-icon.active {
-          color: #3b82f6;
+          color: #1E5AF6;
         }
 
         .filter-button {
           background: none;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 4px;
           padding: 4px;
           cursor: pointer;
@@ -260,21 +260,21 @@ const SortableFilterableHeader = ({
         }
 
         .filter-button:hover {
-          background: #f3f4f6;
-          border-color: #9ca3af;
+          background: #F3FAFF;
+          border-color: #8C9CB6;
         }
 
         .filter-button.active {
-          background: #dbeafe;
-          border-color: #3b82f6;
-          color: #3b82f6;
+          background: #DBEEFF;
+          border-color: #1E5AF6;
+          color: #1E5AF6;
         }
 
         .filter-count {
           position: absolute;
           top: -6px;
           right: -6px;
-          background: #3b82f6;
+          background: #1E5AF6;
           color: white;
           font-size: 9px;
           font-weight: 600;
@@ -292,7 +292,7 @@ const SortableFilterableHeader = ({
           top: 100%;
           right: 0;
           background: white;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 6px;
           box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
           z-index: 1000;
@@ -314,16 +314,16 @@ const SortableFilterableHeader = ({
           display: flex;
           gap: 6px;
           padding-bottom: 8px;
-          border-bottom: 1px solid #e5e7eb;
+          border-bottom: 1px solid #D5DFEE;
         }
 
         .select-all-btn {
           flex: 1;
           padding: 4px 8px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 4px;
           background: white;
-          color: #374151;
+          color: #2E3646;
           font-size: 11px;
           font-weight: 500;
           cursor: pointer;
@@ -331,9 +331,9 @@ const SortableFilterableHeader = ({
         }
 
         .select-all-btn:hover {
-          background: #f3f4f6;
-          border-color: #9ca3af;
-          color: #1f2937;
+          background: #F3FAFF;
+          border-color: #8C9CB6;
+          color: #2E3646;
         }
 
         .checkbox-list {
@@ -355,7 +355,7 @@ const SortableFilterableHeader = ({
         }
 
         .checkbox-item:hover {
-          background: #f9fafb;
+          background: #FFFFFF;
         }
 
         .checkbox-item input[type="checkbox"] {
@@ -367,14 +367,14 @@ const SortableFilterableHeader = ({
         .checkbox-label {
           flex: 1;
           font-size: 13px;
-          color: #374151;
+          color: #2E3646;
           user-select: none;
         }
 
         .filter-input, .filter-select {
           width: 100%;
           padding: 6px 8px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #BECBDF;
           border-radius: 4px;
           font-size: 14px;
           margin-bottom: 8px;
@@ -382,7 +382,7 @@ const SortableFilterableHeader = ({
 
         .filter-input:focus, .filter-select:focus {
           outline: none;
-          border-color: #3b82f6;
+          border-color: #1E5AF6;
           box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
 
@@ -402,30 +402,30 @@ const SortableFilterableHeader = ({
         }
 
         .apply-button {
-          background: #3b82f6;
+          background: #1E5AF6;
           color: white;
         }
 
         .apply-button:hover {
-          background: #2563eb;
+          background: #1E5AF6;
         }
 
         .clear-button {
-          background: #fee2e2;
-          color: #dc2626;
+          background: #FFC4D5;
+          color: #E02954;
         }
 
         .clear-button:hover {
-          background: #fecaca;
+          background: #FFC4D5;
         }
 
         .close-button {
-          background: #3b82f6;
+          background: #1E5AF6;
           color: white;
         }
 
         .close-button:hover {
-          background: #2563eb;
+          background: #1E5AF6;
         }
 
         .resize-handle {
@@ -447,18 +447,18 @@ const SortableFilterableHeader = ({
           top: 0;
           bottom: 0;
           width: 2px;
-          background: #cbd5e1;
+          background: #BECBDF;
           transition: background-color 0.2s;
         }
 
         .resize-handle:hover::before {
-          background: #3b82f6;
+          background: #1E5AF6;
           width: 3px;
           right: 2.5px;
         }
 
         .resize-handle:active::before {
-          background: #2563eb;
+          background: #1E5AF6;
           width: 4px;
           right: 2px;
         }
