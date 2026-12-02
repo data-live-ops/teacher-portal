@@ -1509,3 +1509,22 @@
     background: var(--cl-gray-300);
     cursor: not-allowed;
 }
+/* Alert delivery: blocked-audio banner + desktop notification controls */
+.tm-audio-blocked {
+    align-items: center;
+    margin-bottom: var(--cl-space-xl);
+}
+
+.tm-notif-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cl-space-sm);
+}
+
+.tm-notif-denied {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cl-space-sm);
+    font-size: 0.75rem;
+    color: var(--cl-text-secondary);
+}

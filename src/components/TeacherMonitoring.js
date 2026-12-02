@@ -5,7 +5,7 @@ import Navbar from './Navbar';
 import PICSelector from './PICSelector';
 import { toWaLink } from '../utils/phone';
 import { supabase } from '../lib/supabaseClient.mjs';
-import { ExternalLink, AlertTriangle, Users, X, Phone, LogOut, Eye, CheckCircle, Loader, MessageSquare, Pencil, MessageCircle, Send, Copy, Check } from 'lucide-react';
+import { ExternalLink, AlertTriangle, Users, X, Phone, LogOut, Eye, CheckCircle, Loader, MessageSquare, Pencil, MessageCircle, Send, Copy, Check, Bell, BellOff, VolumeX } from 'lucide-react';
 import '../styles/TeacherMonitoring.css';
 
 // Helper function to get local date in YYYY-MM-DD format
@@ -275,11 +275,159 @@ const loadZoomEvents = async (supabaseClient, scheduleIds) => {
 
     if (error) {
         console.error('Error loading zoom events:', error);
-        return [];
+        // null (not []) so callers can keep the previous events instead of wiping every
+        // status back to not_started — which would also fire false alarms afterwards.
+        return null;
     }
 
     return events || [];
 };
+
+// Load pending emergencies as { live_class_id: {...} }. Returns null on error.
+const loadPendingEmergencies = async (supabaseClient) => {
+    const { data: emergencies, error } = await supabaseClient
+        .from('emergency_replacements')
+        .select('live_class_id, reason, requested_by_name, created_at, escalated, slack_ts')
+        .eq('status', 'pending');
+
+    if (error) {
+        console.error('Error loading emergencies:', error);
+        return null;
+    }
+
+    const emergencyMap = {};
+    (emergencies || []).forEach(e => {
+        emergencyMap[e.live_class_id] = {
+            reason: e.reason,
+            requested_by: e.requested_by_name,
+            requested_at: e.created_at,
+            escalated: e.escalated || false,
+            slack_ts: e.slack_ts || null,
+        };
+    });
+    return emergencyMap;
+};
+
+// ===== Alert delivery helpers (background tab / idle / sleep resilience) =====
+
+// Main-thread timers are throttled hard in background tabs (Chrome: ~1x per minute after
+// 5 min hidden). Timers inside a dedicated Web Worker are not, so tick from a worker.
+// Falls back to setInterval if workers are unavailable.
+const createBackgroundTicker = (intervalMs, onTick) => {
+    let fallbackId = null;
+    let worker = null;
+    let url = null;
+    const startFallback = () => {
+        if (fallbackId === null) fallbackId = setInterval(onTick, intervalMs);
+    };
+    try {
+        const src = `setInterval(function () { postMessage('tick'); }, ${intervalMs});`;
+        url = URL.createObjectURL(new Blob([src], { type: 'application/javascript' }));
+        worker = new Worker(url);
+        worker.onmessage = () => onTick();
+        worker.onerror = () => {
+            worker.terminate();
+            worker = null;
+            startFallback();
+        };
+    } catch (e) {
+        worker = null;
+        startFallback();
+    }
+    return () => {
+        if (worker) worker.terminate();
+        if (url) URL.revokeObjectURL(url);
+        if (fallbackId !== null) clearInterval(fallbackId);
+    };
+};
+
+const canNotify = () => typeof window !== 'undefined' && 'Notification' in window;
+
+// System (OS) notification, like WhatsApp Web: only when the user isn't looking at this tab.
+// silent: our own alarm sound already plays.
+const showSystemNotification = ({ title, body, tag, requireInteraction = false, onClick }) => {
+    if (!canNotify() || Notification.permission !== 'granted') return;
+    if (document.visibilityState === 'visible' && document.hasFocus()) return;
+    try {
+        const n = new Notification(title, {
+            body,
+            tag,
+            renotify: true,
+            requireInteraction,
+            silent: true,
+            icon: `${process.env.PUBLIC_URL}/logo192.png`,
+        });
+        n.onclick = () => {
+            window.focus();
+            if (onClick) onClick();
+            n.close();
+        };
+    } catch (e) {
+        console.warn('Could not show system notification:', e);
+    }
+};
+
+const describeClass = (item) =>
+    `${item.teacher_name || '-'} — ${[item.class_subject, item.class_grade].filter(Boolean).join(' ')} (${item.class_time || '-'})`;
+
+const describeClasses = (items) =>
+    items.length === 1
+        ? describeClass(items[0])
+        : `${describeClass(items[0])} dan ${items.length - 1} kelas lain`;
+
+// Operational tab a (non-escalated) class shows up in
+const tabForItem = (item) => {
+    if (item.escalated) return 'need_replacement';
+    if (item.status === 'not_started') return 'not_started';
+    if (item.status === 'left') return 'left';
+    return 'ongoing';
+};
+
+// Red count badge on the favicon (like WhatsApp Web's unread count)
+const faviconState = { originalHref: null, image: null, imageLoaded: false, count: 0 };
+const setFaviconBadge = (count) => {
+    const link = document.querySelector("link[rel~='icon']");
+    if (!link) return;
+    if (faviconState.originalHref === null) faviconState.originalHref = link.href;
+    faviconState.count = count;
+
+    if (!count) {
+        link.href = faviconState.originalHref;
+        return;
+    }
+
+    const draw = () => {
+        const n = faviconState.count;
+        if (!n) return;
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (faviconState.imageLoaded) ctx.drawImage(faviconState.image, 0, 0, size, size);
+        const css = getComputedStyle(document.documentElement);
+        ctx.beginPath();
+        ctx.arc(size - 20, 20, 20, 0, 2 * Math.PI);
+        ctx.fillStyle = css.getPropertyValue('--cl-bg-error-bold').trim() || 'red';
+        ctx.fill();
+        ctx.fillStyle = css.getPropertyValue('--cl-text-invert').trim() || 'white';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n > 9 ? '9+' : String(n), size - 20, 22);
+        link.href = canvas.toDataURL('image/png');
+    };
+
+    if (!faviconState.image) {
+        faviconState.image = new Image();
+        faviconState.image.onload = () => { faviconState.imageLoaded = true; draw(); };
+        faviconState.image.onerror = () => draw();
+        faviconState.image.src = faviconState.originalHref;
+    } else {
+        draw();
+    }
+};
+
 
 // Map class data to UI format with status
 const mapToUIFormat = (classSchedule, status, joiningTime, rejoinedAfterLeft, emergencyMap) => {
@@ -591,6 +739,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
 
     // Real-time subscription to emergency_replacements (Slack emergencies)
     useEffect(() => {
+        let emergencySubscribedBefore = false;
         const subscription = supabase
             .channel('emergency_replacements_changes')
             .on('postgres_changes', {
@@ -626,6 +775,13 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             })
             .subscribe((status) => {
                 console.log('Emergency replacements realtime status:', status);
+                if (status === 'SUBSCRIBED') {
+                    // Re-subscribed after a drop → fetch emergencies created while disconnected
+                    if (emergencySubscribedBefore) {
+                        resyncRef.current({ force: true, reason: 'emergency realtime reconnected' });
+                    }
+                    emergencySubscribedBefore = true;
+                }
             });
 
         return () => supabase.removeChannel(subscription);
@@ -685,6 +841,9 @@ const TeacherMonitoring = ({ user, onLogout }) => {
 
     const handlePICSelect = async (picNumber) => {
         if (!userEmail) return;
+
+        // Ask for desktop-notification permission while we have a user gesture (the PIC click)
+        requestNotificationPermission();
 
         // Observer (0) is not persisted — DB constraint only allows 1,2,3
         if (picNumber === 0) {
@@ -761,13 +920,22 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     const zoomEventsRef = useRef([]);
 
     const leftClassIdsRef = useRef(null);
+    // live_class_ids of urgent not_started classes already alerted (once per class)
     const notStartedClassIdsRef = useRef(null);
     const dataRef = useRef([]);
     const notStartedAudioRef = useRef(null);
     const leftAudioRef = useRef(null);
     const emergencyAudioRef = useRef(null);
     const emergencyClassIdsRef = useRef(null);
-    const pendingNotStartedPlayRef = useRef(false);
+    // Alert types whose sound was blocked by the browser autoplay policy — replayed on next interaction
+    const pendingAlertsRef = useRef(new Set());
+    const [audioBlocked, setAudioBlocked] = useState(false);
+    const [notifPermission, setNotifPermission] = useState(
+        canNotify() ? Notification.permission : 'unsupported'
+    );
+    // Clock tick (driven by a worker) so time-based alerts and the tab title stay current
+    // even when the tab is in the background
+    const [nowTick, setNowTick] = useState(() => Date.now());
 
     // Alerts only sound once the user has an active PIC/Observer session — not while
     // the PIC selector is showing (or while the existing session is still being checked).
@@ -778,7 +946,14 @@ const TeacherMonitoring = ({ user, onLogout }) => {
     // When alerts get disabled (end session, midnight rollover), stop any sound in progress
     // and reset the "already alerted" baselines so re-entering behaves like a fresh start.
     useEffect(() => {
-        if (alertsEnabled) return;
+        if (alertsEnabled) {
+            // No click/keypress on this page yet → the browser will block alarm sounds.
+            // Ask for one click up front instead of finding out when the first alarm fails.
+            if (navigator.userActivation && !navigator.userActivation.hasBeenActive) {
+                setAudioBlocked(true);
+            }
+            return;
+        }
         [leftAudioRef, notStartedAudioRef, emergencyAudioRef].forEach(ref => {
             if (ref.current) {
                 ref.current.onended = null;
@@ -789,8 +964,19 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         leftClassIdsRef.current = null;
         notStartedClassIdsRef.current = null;
         emergencyClassIdsRef.current = null;
-        pendingNotStartedPlayRef.current = false;
+        pendingAlertsRef.current.clear();
+        setAudioBlocked(false);
     }, [alertsEnabled]);
+
+    const requestNotificationPermission = async () => {
+        if (!canNotify() || Notification.permission !== 'default') return;
+        try {
+            const result = await Notification.requestPermission();
+            setNotifPermission(result);
+        } catch (e) {
+            console.warn('Notification permission request failed:', e);
+        }
+    };
 
     // Preloaded audio instances — created once at mount so files are buffered before any event fires
     const preloadedLeftRef = useRef(null);
@@ -812,6 +998,13 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         preloadedChatRef.current = preload(AUDIO_URLS.chat);
     }, []);
 
+    // Remember an alarm the browser refused to play (no user interaction yet)
+    const markAudioBlocked = (type) => {
+        if (!alertsEnabledRef.current) return;
+        pendingAlertsRef.current.add(type);
+        setAudioBlocked(true);
+    };
+
     const playLeftAlertNTimes = (remaining) => {
         if (!alertsEnabledRef.current) return;
         if (remaining <= 0) return;
@@ -829,6 +1022,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             audio.onerror = () => { leftAudioRef.current = null; };
             audio.play().catch(e => {
                 leftAudioRef.current = null;
+                if (e.name === 'NotAllowedError') markAudioBlocked('left');
                 console.warn('Could not play left alert sound:', e);
             });
         } catch (e) {
@@ -850,9 +1044,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             audio.onerror = () => { notStartedAudioRef.current = null; };
             audio.play().catch(e => {
                 notStartedAudioRef.current = null;
-                if (e.name === 'NotAllowedError' && alertsEnabledRef.current) {
-                    pendingNotStartedPlayRef.current = true;
-                }
+                if (e.name === 'NotAllowedError') markAudioBlocked('notStarted');
                 console.warn('Could not play not_started alert sound:', e);
             });
         } catch (e) {
@@ -874,6 +1066,7 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             audio.onerror = () => { emergencyAudioRef.current = null; };
             audio.play().catch(e => {
                 emergencyAudioRef.current = null;
+                if (e.name === 'NotAllowedError') markAudioBlocked('emergency');
                 console.warn('Could not play emergency alert sound:', e);
             });
         } catch (e) {
@@ -932,28 +1125,12 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             }
 
             // 2. Fetch pending emergencies
-            const { data: emergencies, error: emergencyError } = await supabase
-                .from('emergency_replacements')
-                .select('live_class_id, reason, requested_by_name, created_at, escalated, slack_ts')
-                .eq('status', 'pending');
-
-            const emergencyMap = {};
-            if (!emergencyError && emergencies) {
-                emergencies.forEach(e => {
-                    emergencyMap[e.live_class_id] = {
-                        reason: e.reason,
-                        requested_by: e.requested_by_name,
-                        requested_at: e.created_at,
-                        escalated: e.escalated || false,
-                        slack_ts: e.slack_ts || null,
-                    };
-                });
-            }
+            const emergencyMap = (await loadPendingEmergencies(supabase)) || {};
             emergencyMapRef.current = emergencyMap;
 
             // 3. Load zoom events for today's classes
             const scheduleIds = classes.map(c => c.schedule_id);
-            const zoomEvents = await loadZoomEvents(supabase, scheduleIds);
+            const zoomEvents = (await loadZoomEvents(supabase, scheduleIds)) || [];
             zoomEventsRef.current = zoomEvents;
 
             // 4. Calculate statuses and map to UI format
@@ -974,10 +1151,71 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         loadRealData();
     }, []);
 
-    // Real-time subscription to zoom_event_logs (event-based, no polling needed)
+    // Silent full re-sync (no spinner) of everything realtime may have missed: Supabase
+    // realtime does NOT replay events that happened while the socket was down (laptop sleep,
+    // Wi-Fi drop, background-tab heartbeat timeout). Throttled so a burst of
+    // wake/focus/online events causes one fetch; `force` bypasses the throttle and queues
+    // a rerun if a sync is already in flight.
+    const resyncInFlightRef = useRef(false);
+    const resyncQueuedRef = useRef(null);
+    const lastResyncRef = useRef(0);
+    const resyncAll = async ({ includeClasses = false, force = false, reason = '' } = {}) => {
+        if (resyncInFlightRef.current) {
+            if (force) resyncQueuedRef.current = { includeClasses, force, reason };
+            return;
+        }
+        if (!force && Date.now() - lastResyncRef.current < 5000) return;
+        resyncInFlightRef.current = true;
+        lastResyncRef.current = Date.now();
+        try {
+            if (includeClasses) {
+                const classes = await loadTodayClasses(supabase);
+                // loadTodayClasses returns [] on error too — don't wipe a populated list on a blip
+                if (classes.length > 0 || classesRef.current.length === 0) {
+                    classesRef.current = classes;
+                }
+            }
+            if (classesRef.current.length === 0) return;
+
+            const [emergencyMap, zoomEvents] = await Promise.all([
+                loadPendingEmergencies(supabase),
+                loadZoomEvents(supabase, classesRef.current.map(c => c.schedule_id)),
+            ]);
+            // On error keep the previous values rather than resetting statuses
+            if (emergencyMap) emergencyMapRef.current = emergencyMap;
+            if (zoomEvents) {
+                // Union by id: a realtime event that arrived while this fetch was in flight
+                // must not be dropped (zoom events are append-only, so a union is safe)
+                const fetchedIds = new Set(zoomEvents.map(e => e.id));
+                const arrivedMeanwhile = zoomEventsRef.current.filter(e => !fetchedIds.has(e.id));
+                zoomEventsRef.current = [...zoomEvents, ...arrivedMeanwhile];
+            }
+
+            setData(recalculateStatuses(
+                classesRef.current,
+                zoomEventsRef.current,
+                emergencyMapRef.current
+            ));
+            setLastRefresh(new Date());
+            if (reason) console.log(`Monitoring data re-synced (${reason})`);
+        } catch (err) {
+            console.error('Error re-syncing monitoring data:', err);
+        } finally {
+            resyncInFlightRef.current = false;
+            const queued = resyncQueuedRef.current;
+            if (queued) {
+                resyncQueuedRef.current = null;
+                resyncRef.current(queued);
+            }
+        }
+    };
+    // Always-current handle for long-lived callbacks (subscriptions, worker ticks, listeners)
+    const resyncRef = useRef(resyncAll);
+    resyncRef.current = resyncAll;
+
+    // Real-time subscription to zoom_event_logs
     useEffect(() => {
-        // Build filter for today's classes
-        const scheduleIds = classesRef.current.map(c => c.schedule_id);
+        let subscribedBefore = false;
 
         const subscription = supabase
             .channel('zoom_events_realtime')
@@ -1012,6 +1250,13 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             })
             .subscribe((status) => {
                 console.log('Zoom realtime subscription status:', status);
+                if (status === 'SUBSCRIBED') {
+                    // Re-subscribed after a drop → fetch whatever happened while disconnected
+                    if (subscribedBefore) {
+                        resyncRef.current({ force: true, reason: 'zoom realtime reconnected' });
+                    }
+                    subscribedBefore = true;
+                }
             });
 
         return () => {
@@ -1019,43 +1264,81 @@ const TeacherMonitoring = ({ user, onLogout }) => {
         };
     }, []);
 
-    // Fallback: refresh every 60 seconds (instead of 5s) as safety net
-    useEffect(() => {
-        const refreshZoomEvents = async () => {
-            if (classesRef.current.length === 0) {
-                return;
-            }
-
-            try {
-                const scheduleIds = classesRef.current.map(c => c.schedule_id);
-                const zoomEvents = await loadZoomEvents(supabase, scheduleIds);
-                zoomEventsRef.current = zoomEvents;
-
-                const updatedData = recalculateStatuses(
-                    classesRef.current,
-                    zoomEvents,
-                    emergencyMapRef.current
-                );
-                setData(updatedData);
-                setLastRefresh(new Date());
-            } catch (err) {
-                console.error('Error refreshing zoom events:', err);
-            }
-        };
-
-        // Fallback poll every 60 seconds (safety net if realtime misses something)
-        const pollInterval = setInterval(refreshZoomEvents, 60000);
-
-        return () => clearInterval(pollInterval);
-    }, []);
-
-    // Helper: filter only active classes (not ended > 15 min ago)
     // Keep dataRef always in sync with latest data state
     useEffect(() => {
         dataRef.current = data;
     }, [data]);
 
-    // Detect new "left" entries and play alert sound
+    // Background clock (Web Worker, not throttled in hidden tabs), every 5s:
+    // - detects sleep/freeze: a gap far beyond 5s means JS was suspended → full re-sync
+    // - fallback poll every 60s (zoom events AND emergencies)
+    // - repeats the emergency alarm while any pending, non-escalated emergency exists
+    // - every 15s, advances `nowTick` for time-based alerts and the tab title/favicon
+    useEffect(() => {
+        let lastTickAt = Date.now();
+        let tickCount = 0;
+
+        const stop = createBackgroundTicker(5000, () => {
+            const now = Date.now();
+            const gap = now - lastTickAt;
+            lastTickAt = now;
+            tickCount += 1;
+
+            if (gap > 30000) {
+                resyncRef.current({
+                    includeClasses: true,
+                    force: true,
+                    reason: `woke up after ${Math.round(gap / 1000)}s`,
+                });
+            } else if (tickCount % 12 === 0) {
+                resyncRef.current({ reason: 'periodic poll' });
+            }
+
+            if (alertsEnabledRef.current) {
+                const nowDate = new Date(now);
+                const hasEmergency = dataRef.current.some(item =>
+                    item.has_slack_emergency && !item.escalated &&
+                    new Date(item.class_end_time) >= nowDate
+                );
+                if (hasEmergency) playEmergencyAlert();
+            }
+
+            if (gap > 30000 || tickCount % 3 === 0) setNowTick(now);
+        });
+
+        return stop;
+    }, []);
+
+    // Re-sync when coming back: tab visible again, window focused, network back online,
+    // tab restored from back/forward cache, or unfrozen by Chrome (Page Lifecycle 'resume').
+    useEffect(() => {
+        const onVisibilityChange = () => {
+            if (document.visibilityState === 'visible') {
+                resyncRef.current({ includeClasses: true, reason: 'tab visible' });
+            }
+        };
+        const onFocus = () => resyncRef.current({ reason: 'window focus' });
+        const onOnline = () => resyncRef.current({ includeClasses: true, force: true, reason: 'back online' });
+        const onResume = () => resyncRef.current({ includeClasses: true, force: true, reason: 'tab resumed' });
+        const onPageShow = (e) => {
+            if (e.persisted) resyncRef.current({ includeClasses: true, force: true, reason: 'restored from cache' });
+        };
+
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        document.addEventListener('resume', onResume);
+        window.addEventListener('focus', onFocus);
+        window.addEventListener('online', onOnline);
+        window.addEventListener('pageshow', onPageShow);
+        return () => {
+            document.removeEventListener('visibilitychange', onVisibilityChange);
+            document.removeEventListener('resume', onResume);
+            window.removeEventListener('focus', onFocus);
+            window.removeEventListener('online', onOnline);
+            window.removeEventListener('pageshow', onPageShow);
+        };
+    }, []);
+
+    // Detect new "left" entries → alarm (3x) + system notification
     useEffect(() => {
         if (!alertsEnabled) return;
         const now = new Date();
@@ -1070,35 +1353,53 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             return;
         }
 
-        const hasNew = [...currentLeftIds].some(id => !leftClassIdsRef.current.has(id));
-        if (hasNew) playLeftAlertNTimes(3);
+        const newLeft = activeLeft.filter(item => !leftClassIdsRef.current.has(item.live_class_id));
+        if (newLeft.length > 0) {
+            playLeftAlertNTimes(3);
+            showSystemNotification({
+                title: '⚠️ Guru keluar dari kelas',
+                body: describeClasses(newLeft),
+                tag: 'tm-left',
+                onClick: () => setActiveTab(tabForItem(newLeft[0])),
+            });
+        }
 
         leftClassIdsRef.current = currentLeftIds;
     }, [data, alertsEnabled]);
 
-    // Detect new "not_started" entries and play alert sound
+    // Time-based "class not started" alarm: fires when a class enters its urgent window
+    // (≤5 min before start, same rule as the "Urgent" badge) and the meeting still hasn't
+    // started. Every class is `not_started` from the morning until its meeting starts, so
+    // diffing the not_started list (the old approach) never caught a class becoming late.
+    // On session start, already-urgent classes alert once.
     useEffect(() => {
         if (!alertsEnabled) return;
         const now = new Date();
-        const activeNotStarted = data.filter(item =>
+        const urgent = data.filter(item =>
             item.status === 'not_started' &&
+            !item.escalated &&
+            now >= new Date(new Date(item.class_start_time).getTime() - 5 * 60 * 1000) &&
             new Date(item.class_end_time) >= now
         );
-        const currentNotStartedIds = new Set(activeNotStarted.map(item => item.live_class_id));
 
         if (notStartedClassIdsRef.current === null) {
-            notStartedClassIdsRef.current = currentNotStartedIds;
-            if (currentNotStartedIds.size > 0) playNotStartedAlert();
-            return;
+            notStartedClassIdsRef.current = new Set();
         }
 
-        const hasNew = [...currentNotStartedIds].some(id => !notStartedClassIdsRef.current.has(id));
-        if (hasNew) playNotStartedAlert();
+        const newUrgent = urgent.filter(item => !notStartedClassIdsRef.current.has(item.live_class_id));
+        if (newUrgent.length > 0) {
+            newUrgent.forEach(item => notStartedClassIdsRef.current.add(item.live_class_id));
+            playNotStartedAlert();
+            showSystemNotification({
+                title: '⏰ Kelas belum dimulai',
+                body: describeClasses(newUrgent),
+                tag: 'tm-not-started',
+                onClick: () => setActiveTab('not_started'),
+            });
+        }
+    }, [data, nowTick, alertsEnabled]);
 
-        notStartedClassIdsRef.current = currentNotStartedIds;
-    }, [data, alertsEnabled]);
-
-    // Detect new emergency entries and start continuous alert
+    // Detect new emergency entries → alarm (repeats via the background clock) + sticky notification
     useEffect(() => {
         if (!alertsEnabled) return;
         const now = new Date();
@@ -1113,74 +1414,77 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             return;
         }
 
-        const hasNew = [...currentEmergencyIds].some(id => !emergencyClassIdsRef.current.has(id));
-        if (hasNew) playEmergencyAlert();
+        const newEmergency = activeEmergency.filter(item => !emergencyClassIdsRef.current.has(item.live_class_id));
+        if (newEmergency.length > 0) {
+            playEmergencyAlert();
+            showSystemNotification({
+                title: '🚨 Emergency kelas',
+                body: `${describeClasses(newEmergency)}${newEmergency[0].replacement_reason ? ` — ${newEmergency[0].replacement_reason}` : ''}`,
+                tag: 'tm-emergency',
+                requireInteraction: true, // stays on screen until clicked, like a call
+                onClick: () => setActiveTab(tabForItem(newEmergency[0])),
+            });
+        }
 
         emergencyClassIdsRef.current = currentEmergencyIds;
     }, [data, alertsEnabled]);
 
-    // Emergency continuous alert — repeat every 5s until all resolved/escalated
+    // Replay alarms the browser blocked, on the next click/keypress anywhere on the page
+    // (autoplay policy needs one user interaction after a page load).
     useEffect(() => {
-        const interval = setInterval(() => {
-            const now = new Date();
-            const count = dataRef.current.filter(item =>
-                item.has_slack_emergency && !item.escalated &&
-                new Date(item.class_end_time) >= now
-            ).length;
-            if (count > 0) playEmergencyAlert();
-        }, 5 * 1000);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    // Play pending not_started audio on first user interaction (bypasses autoplay policy)
-    useEffect(() => {
-        const handleFirstInteraction = () => {
-            if (pendingNotStartedPlayRef.current) {
-                pendingNotStartedPlayRef.current = false;
-                playNotStartedAlert();
-            }
+        const handleInteraction = () => {
+            setAudioBlocked(false);
+            if (pendingAlertsRef.current.size === 0) return;
+            const pending = [...pendingAlertsRef.current];
+            pendingAlertsRef.current.clear();
+            pending.forEach(type => {
+                if (type === 'left') playLeftAlertNTimes(3);
+                else if (type === 'notStarted') playNotStartedAlert();
+                else if (type === 'emergency') playEmergencyAlert();
+            });
         };
-        // Not `once`: the first click is often the PIC/Observer choice itself, which
-        // happens before any pending alert exists — keep listening for later ones.
-        document.addEventListener('click', handleFirstInteraction);
-        document.addEventListener('keydown', handleFirstInteraction);
+        document.addEventListener('pointerdown', handleInteraction);
+        document.addEventListener('keydown', handleInteraction);
         return () => {
-            document.removeEventListener('click', handleFirstInteraction);
-            document.removeEventListener('keydown', handleFirstInteraction);
+            document.removeEventListener('pointerdown', handleInteraction);
+            document.removeEventListener('keydown', handleInteraction);
         };
     }, []);
 
-    // Reload zoom events when tab becomes visible again (handles laptop wake / tab switch)
+    // Restore the app's title and favicon when leaving the page
+    // (declared before the title effect below so it captures the original title)
     useEffect(() => {
-        const handleVisibilityChange = async () => {
-            if (document.visibilityState !== 'visible') return;
-            if (classesRef.current.length === 0) return;
-
-            try {
-                const scheduleIds = classesRef.current.map(c => c.schedule_id);
-                const zoomEvents = await loadZoomEvents(supabase, scheduleIds);
-                zoomEventsRef.current = zoomEvents;
-
-                const updatedData = recalculateStatuses(
-                    classesRef.current,
-                    zoomEvents,
-                    emergencyMapRef.current
-                );
-                setData(updatedData);
-                setLastRefresh(new Date());
-                // Note: this setData triggers the "detect new left/not_started/emergency"
-                // effects below via the [data] dependency, so alerts for genuinely new
-                // events (missed while the tab was hidden) already fire from there —
-                // no need to re-check and replay here for already-known conditions.
-            } catch (err) {
-                console.error('Error reloading on visibility change:', err);
-            }
+        const previousTitle = document.title;
+        return () => {
+            document.title = previousTitle;
+            setFaviconBadge(0);
         };
-
-        document.addEventListener('visibilitychange', handleVisibilityChange);
-        return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
     }, []);
+
+    // Tab title + favicon badge with the number of classes needing attention (like WA Web's
+    // unread count) — visible from other tabs/windows even when the sound is missed.
+    useEffect(() => {
+        const baseTitle = 'Teacher Monitoring';
+        if (!alertsEnabled) {
+            document.title = baseTitle;
+            setFaviconBadge(0);
+            return;
+        }
+        const now = new Date();
+        const active = data.filter(item => !item.escalated && new Date(item.class_end_time) >= now);
+        const emergencies = active.filter(item => item.has_slack_emergency).length;
+        const urgentNotStarted = active.filter(item =>
+            item.status === 'not_started' &&
+            now >= new Date(new Date(item.class_start_time).getTime() - 5 * 60 * 1000)
+        ).length;
+        const leftNotBack = active.filter(item => item.status === 'left' && !item.rejoined_after_left).length;
+        const total = emergencies + urgentNotStarted + leftNotBack;
+
+        document.title = total > 0
+            ? `(${total}) ${emergencies > 0 ? '🚨 ' : ''}${baseTitle}`
+            : baseTitle;
+        setFaviconBadge(total);
+    }, [data, nowTick, alertsEnabled]);
 
     // Classes still within their scheduled time window — feeds the operational tabs
     const activeData = useMemo(() => {
@@ -1708,12 +2012,42 @@ const TeacherMonitoring = ({ user, onLogout }) => {
                                 </span>
                             ))}
                         </div>
+                        {notifPermission === 'default' && (
+                            <button
+                                type="button"
+                                className="cl-btn cl-btn--secondary cl-btn--sm tm-notif-btn"
+                                onClick={requestNotificationPermission}
+                                title="Tampilkan popup notifikasi saat kamu sedang di tab/aplikasi lain"
+                            >
+                                <Bell size={14} />
+                                Aktifkan notifikasi desktop
+                            </button>
+                        )}
+                        {notifPermission === 'denied' && (
+                            <span
+                                className="tm-notif-denied"
+                                title="Izinkan notifikasi untuk situs ini lewat ikon gembok di address bar, lalu refresh halaman"
+                            >
+                                <BellOff size={14} />
+                                Notifikasi desktop diblokir browser
+                            </span>
+                        )}
                         <div className="tm-refresh-info">
                             Last update: {lastRefresh.toLocaleTimeString('id-ID')}
                             {loading && <span className="tm-refreshing"> (refreshing...)</span>}
                         </div>
                     </div>
                 </div>
+
+                {audioBlocked && (
+                    <div className="cl-infobox cl-infobox--warning tm-audio-blocked" role="alert">
+                        <VolumeX size={18} />
+                        <span>
+                            <strong>Suara alarm belum aktif.</strong> Browser butuh satu klik dulu —
+                            klik di mana saja pada halaman ini agar alarm bisa berbunyi.
+                        </span>
+                    </div>
+                )}
 
                 {/* Tabs */}
                 <div className="tm-tabs">
