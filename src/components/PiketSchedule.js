@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Navbar from "./Navbar";
 import { supabase } from "../lib/supabaseClient.mjs";
 import { usePermissions } from '../contexts/PermissionContext';
+import PiketNavEditor from './PiketNavEditor';
+import { buildEffectiveConfig, getVisible, colorVar, textColorVar } from '../lib/piketNav';
 
 const styles = {
     container: {
@@ -610,9 +612,8 @@ const styles = {
 
 const PiketSchedule = ({ user, onLogout }) => {
     const [piketData, setPiketData] = useState([]);
-    const [gradeSubjects, setGradeSubjects] = useState([]);
-    const [uniqueGrades, setUniqueGrades] = useState([]);
-    const [timeSlots, setTimeSlots] = useState([]);
+    const [navConfig, setNavConfig] = useState({ groups: [], tables: [] });
+    const [showNavEditor, setShowNavEditor] = useState(false);
     const [tooltipVisible, setTooltipVisible] = useState(null);
     const [hoveredNavButton, setHoveredNavButton] = useState(null);
     const [editingTeacher, setEditingTeacher] = useState(null);
@@ -670,6 +671,21 @@ const PiketSchedule = ({ user, onLogout }) => {
             setPiketData(piketDataRaw || []);
         } catch (error) {
             console.error("Error fetching piket data:", error);
+        }
+    };
+
+    const fetchNavConfig = async () => {
+        try {
+            const [groupsRes, tablesRes] = await Promise.all([
+                supabase.from('piket_nav_groups').select('*').order('position'),
+                supabase.from('piket_group_mappings').select('*').order('position'),
+            ]);
+            if (groupsRes.error) throw groupsRes.error;
+            if (tablesRes.error) throw tablesRes.error;
+            setNavConfig({ groups: groupsRes.data || [], tables: tablesRes.data || [] });
+        } catch (error) {
+            // Migrasi belum dijalankan / gagal: halaman tetap tampil dari isi piket_schedule
+            console.error("Error fetching piket nav config:", error);
         }
     };
 
@@ -760,6 +776,7 @@ const PiketSchedule = ({ user, onLogout }) => {
 
     useEffect(() => {
         fetchPiketData();
+        fetchNavConfig();
     }, []);
 
     useEffect(() => {
@@ -768,71 +785,15 @@ const PiketSchedule = ({ user, onLogout }) => {
         }
     }, [hasEditPermission]);
 
-    useEffect(() => {
-        const uniqueGradeSubjects = [...new Set(piketData.map(item => `${item.grade}|||${item.subject}`))];
-        const uniqueGrades = [...new Set(piketData.map(item => item.grade))];
-        const gradeSubjectArr = uniqueGradeSubjects.map(gs => {
-            const [grade, subject] = gs.split('|||');
-            return { grade, subject };
-        });
-
-        const getGradeSortKey = (grade) => {
-            const g = grade.trim();
-            const gUpper = g.toUpperCase();
-
-            if (/^\d+$/.test(g)) {
-                return { priority: 1, subPriority: parseInt(g), name: g };
-            }
-
-            // 2. SMP related
-            if (gUpper.includes('SMP')) {
-                return { priority: 2, subPriority: 0, name: g };
-            }
-
-            // 3. IPA with grade range (e.g., "IPA (7-10)")
-            if (gUpper.includes('IPA') && !gUpper.includes('SMA')) {
-                const match = g.match(/\((\d+)/);
-                const startGrade = match ? parseInt(match[1]) : 0;
-                return { priority: 3, subPriority: startGrade, name: g };
-            }
-
-            // 4. SMA (pure SMA without specific subject)
-            if (gUpper === 'SMA') {
-                return { priority: 4, subPriority: 0, name: g };
-            }
-
-            // 5. SMA subjects (FIS SMA, KIM SMA, etc.)
-            if (gUpper.includes('SMA')) {
-                const match = g.match(/\((\d+)/);
-                const startGrade = match ? parseInt(match[1]) : 0;
-                return { priority: 5, subPriority: startGrade, name: g };
-            }
-
-            // 6. Everything else - sort alphabetically
-            return { priority: 99, subPriority: 0, name: g };
-        };
-
-        const compareGrades = (a, b) => {
-            const keyA = getGradeSortKey(a.grade || a);
-            const keyB = getGradeSortKey(b.grade || b);
-
-            if (keyA.priority !== keyB.priority) {
-                return keyA.priority - keyB.priority;
-            }
-            if (keyA.subPriority !== keyB.subPriority) {
-                return keyA.subPriority - keyB.subPriority;
-            }
-            return keyA.name.localeCompare(keyB.name);
-        };
-
-        gradeSubjectArr.sort(compareGrades);
-        uniqueGrades.sort(compareGrades);
-
-        setGradeSubjects(gradeSubjectArr);
-        setUniqueGrades(uniqueGrades);
-        const uniqueTimes = [...new Set(piketData.map(item => item.time))].sort();
-        setTimeSlots(uniqueTimes);
-    }, [piketData]);
+    const effectiveConfig = useMemo(() => buildEffectiveConfig(navConfig, piketData), [navConfig, piketData]);
+    const visible = useMemo(() => getVisible(effectiveConfig), [effectiveConfig]);
+    // Tabel & tombol nav berasal dari config (grup aktif); slot jam = gabungan semua jam di piket_schedule
+    const navGroups = visible.groups;
+    const gradeSubjects = useMemo(
+        () => visible.tables.map(t => ({ grade: t.group_name, subject: t.subject })),
+        [visible]
+    );
+    const timeSlots = useMemo(() => [...new Set(piketData.map(item => item.time))].sort(), [piketData]);
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -864,38 +825,6 @@ const PiketSchedule = ({ user, onLogout }) => {
     }, [showSubjectPopup]);
 
     const dayNames = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-
-    const getButtonColor = (grade) => {
-        const g = grade.toUpperCase();
-
-        if (/^\d+$/.test(grade)) {
-            return '#F86077';
-        }
-
-        if (g.includes('SMP')) {
-            return '#75ABFB';
-        }
-
-        if (g.includes('IPA') && !g.includes('SMA')) {
-            return '#FF8D9E';
-        }
-
-        if (g === 'SMA') {
-            return '#67F5AD';
-        }
-
-        if (g.includes('SMA')) {
-            if (g.includes('FIS')) {
-                return '#B67CFF';
-            }
-            if (g.includes('KIM')) {
-                return '#FFD12E';
-            }
-            return '#67F5AD';
-        }
-
-        return '#FFED76';
-    };
 
     const getTeachersForSlot = (time, day, grade, subject) => {
         const teachers = piketData.filter(item =>
@@ -1089,7 +1018,8 @@ const PiketSchedule = ({ user, onLogout }) => {
             <div style={styles.navigationContainer}>
                 <span style={styles.jumpToLabel}>Jump to</span>
                 <div style={styles.navigationButtons}>
-                    {uniqueGrades.map((grade, index) => {
+                    {navGroups.filter(group => getSubjectsForGrade(group.name).length > 0).map((group, index) => {
+                        const grade = group.name;
                         const subjects = getSubjectsForGrade(grade);
                         const hasMultipleSubjects = subjects.length > 1;
                         const isPopupOpen = showSubjectPopup === grade;
@@ -1103,9 +1033,8 @@ const PiketSchedule = ({ user, onLogout }) => {
                                     onClick={() => handleNavButtonClick(grade)}
                                     style={{
                                         ...styles.navButton,
-                                        backgroundColor: getButtonColor(grade),
-                                        color: ['4', '5', '6', 'SMP', 'SMA', 'IPA'].some(type =>
-                                            grade.includes(type)) ? 'white' : '#2E3646',
+                                        backgroundColor: colorVar(group.color),
+                                        color: textColorVar(group.text_color),
                                         ...(hoveredNavButton === index ? styles.navButtonHover : {}),
                                         ...(isPopupOpen ? { boxShadow: '0 0 0 2px rgba(0,0,0,0.3)' } : {}),
                                     }}
@@ -1141,7 +1070,26 @@ const PiketSchedule = ({ user, onLogout }) => {
                         );
                     })}
                 </div>
+                {hasEditPermission && (
+                    <button
+                        type="button"
+                        className="cl-btn cl-btn--secondary cl-btn--sm"
+                        onClick={() => setShowNavEditor(true)}
+                    >
+                        Atur Grup &amp; Navigasi
+                    </button>
+                )}
             </div>
+
+            {showNavEditor && hasEditPermission && (
+                <PiketNavEditor
+                    effective={effectiveConfig}
+                    piketData={piketData}
+                    userEmail={userEmail}
+                    onClose={() => setShowNavEditor(false)}
+                    onSaved={async () => { await Promise.all([fetchPiketData(), fetchNavConfig()]); }}
+                />
+            )}
 
             <div style={{ ...styles.content, ...styles.contentWithNav }}>
                 {gradeSubjects.map((gradeSubject, gsIndex) => (
