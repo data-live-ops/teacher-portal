@@ -3,7 +3,9 @@ import Navbar from "./Navbar";
 import { supabase } from "../lib/supabaseClient.mjs";
 import { usePermissions } from '../contexts/PermissionContext';
 import PiketNavEditor from './PiketNavEditor';
-import { buildEffectiveConfig, getVisible, colorVar, textColorVar } from '../lib/piketNav';
+import PiketReminderSettings from './PiketReminderSettings';
+import PiketLayoutEditor from './PiketLayoutEditor';
+import { buildEffectiveConfig, buildEffectiveLayout, getVisible, colorVar, textColorVar } from '../lib/piketNav';
 
 const styles = {
     container: {
@@ -614,6 +616,9 @@ const PiketSchedule = ({ user, onLogout }) => {
     const [piketData, setPiketData] = useState([]);
     const [navConfig, setNavConfig] = useState({ groups: [], tables: [] });
     const [showNavEditor, setShowNavEditor] = useState(false);
+    const [showReminder, setShowReminder] = useState(false);
+    const [showLayoutEditor, setShowLayoutEditor] = useState(false);
+    const [layoutConfig, setLayoutConfig] = useState(null);
     const [tooltipVisible, setTooltipVisible] = useState(null);
     const [hoveredNavButton, setHoveredNavButton] = useState(null);
     const [editingTeacher, setEditingTeacher] = useState(null);
@@ -686,6 +691,17 @@ const PiketSchedule = ({ user, onLogout }) => {
         } catch (error) {
             // Migrasi belum dijalankan / gagal: halaman tetap tampil dari isi piket_schedule
             console.error("Error fetching piket nav config:", error);
+        }
+    };
+
+    const fetchLayoutConfig = async () => {
+        try {
+            const { data, error } = await supabase.from('piket_layout_config').select('*').eq('id', 1).maybeSingle();
+            if (error) throw error;
+            setLayoutConfig(data || null);
+        } catch (error) {
+            // Migrasi belum dijalankan: pakai hari default + jam dari data
+            console.error("Error fetching piket layout config:", error);
         }
     };
 
@@ -777,6 +793,7 @@ const PiketSchedule = ({ user, onLogout }) => {
     useEffect(() => {
         fetchPiketData();
         fetchNavConfig();
+        fetchLayoutConfig();
     }, []);
 
     useEffect(() => {
@@ -793,7 +810,13 @@ const PiketSchedule = ({ user, onLogout }) => {
         () => visible.tables.map(t => ({ grade: t.group_name, subject: t.subject })),
         [visible]
     );
-    const timeSlots = useMemo(() => [...new Set(piketData.map(item => item.time))].sort(), [piketData]);
+    const effectiveLayout = useMemo(() => buildEffectiveLayout(layoutConfig, piketData), [layoutConfig, piketData]);
+    const timeSlots = useMemo(() => effectiveLayout.times.map(t => t.value), [effectiveLayout]);
+    const dayNames = effectiveLayout.days;
+    const groupByName = useMemo(
+        () => Object.fromEntries(effectiveConfig.groups.map(g => [g.name, g])),
+        [effectiveConfig]
+    );
 
     useEffect(() => {
         const handleClickOutside = (event) => {
@@ -823,8 +846,6 @@ const PiketSchedule = ({ user, onLogout }) => {
             document.removeEventListener('mousedown', handleClickOutside);
         };
     }, [showSubjectPopup]);
-
-    const dayNames = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     const getTeachersForSlot = (time, day, grade, subject) => {
         const teachers = piketData.filter(item =>
@@ -1079,7 +1100,41 @@ const PiketSchedule = ({ user, onLogout }) => {
                         Atur Grup &amp; Navigasi
                     </button>
                 )}
+                {hasEditPermission && (
+                    <button
+                        type="button"
+                        className="cl-btn cl-btn--secondary cl-btn--sm"
+                        style={{ marginLeft: '8px' }}
+                        onClick={() => setShowReminder(true)}
+                    >
+                        Reminder Slack
+                    </button>
+                )}
+                {hasEditPermission && (
+                    <button
+                        type="button"
+                        className="cl-btn cl-btn--secondary cl-btn--sm"
+                        style={{ marginLeft: '8px' }}
+                        onClick={() => setShowLayoutEditor(true)}
+                    >
+                        Atur Hari &amp; Waktu
+                    </button>
+                )}
             </div>
+
+            {showLayoutEditor && hasEditPermission && (
+                <PiketLayoutEditor
+                    effective={effectiveLayout}
+                    piketData={piketData}
+                    userEmail={userEmail}
+                    onClose={() => setShowLayoutEditor(false)}
+                    onSaved={async () => { await Promise.all([fetchPiketData(), fetchLayoutConfig()]); }}
+                />
+            )}
+
+            {showReminder && hasEditPermission && (
+                <PiketReminderSettings userEmail={userEmail} onClose={() => setShowReminder(false)} />
+            )}
 
             {showNavEditor && hasEditPermission && (
                 <PiketNavEditor
@@ -1104,6 +1159,8 @@ const PiketSchedule = ({ user, onLogout }) => {
                                 <span>Kelas</span>
                                 <div style={{
                                     ...styles.gradeCircle,
+                                    backgroundColor: colorVar(groupByName[gradeSubject.grade]?.color),
+                                    color: textColorVar(groupByName[gradeSubject.grade]?.text_color),
                                     fontSize: gradeSubject.grade.length > 6 ? '11px' : (gradeSubject.grade.length > 3 ? '13px' : '16px'),
                                 }}>{gradeSubject.grade}
                                 </div>

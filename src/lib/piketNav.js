@@ -37,6 +37,7 @@ export function buildEffectiveConfig(config, piketData) {
         color: g.color || DEFAULT_GROUP_COLOR,
         text_color: g.text_color || 'dark',
         is_active: g.is_active !== false,
+        show_pod: !!g.show_pod,
     }));
     const tables = (config?.tables || []).map((t) => ({
         group_name: t.group_name,
@@ -68,6 +69,7 @@ export function buildEffectiveConfig(config, piketData) {
                     color: DEFAULT_GROUP_COLOR,
                     text_color: 'dark',
                     is_active: true,
+                    show_pod: false,
                 });
                 groupNames.add(grade);
             }
@@ -129,4 +131,50 @@ export function diffImpact(draft, deleted, piketData) {
     });
     const deletedRows = deleted.reduce((sum, d) => sum + count(d.grade, d.subject), 0);
     return { renamedRows, deletedRows };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Layout: hari & slot waktu pada tabel
+// ---------------------------------------------------------------------------------------------------------------
+export const DAY_ORDER = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+export const DEFAULT_DAYS = DAY_ORDER.slice(0, 6);
+export const TIME_SLOT_RE = /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/;
+
+const dayRank = (d) => { const i = DAY_ORDER.indexOf(d); return i < 0 ? 99 : i; };
+
+/**
+ * Gabungkan layout tersimpan dengan isi piket_schedule. Hari/slot yang ada di data tapi belum ada di config
+ * tetap ditampilkan (data tidak "hilang"). Tanpa config sama sekali: hari default + semua jam di data.
+ * days: string[]; times: [{ value, orig }] (orig = nilai saat ini di piket_schedule).
+ */
+export function buildEffectiveLayout(layout, piketData) {
+    const rows = piketData || [];
+    const dataDays = [...new Set(rows.map((r) => r.day).filter(Boolean))];
+    const dataTimes = [...new Set(rows.map((r) => r.time).filter(Boolean))];
+
+    const days = layout?.days?.length ? [...layout.days] : [...DEFAULT_DAYS];
+    dataDays.filter((d) => !days.includes(d)).forEach((d) => days.push(d));
+    days.sort((a, b) => dayRank(a) - dayRank(b));
+
+    // Urutan slot = urutan tersimpan (diatur manual di editor). Slot di data yang belum ada di config
+    // ditaruh di akhir (terurut jam); tanpa config sama sekali, semua slot diurutkan berdasarkan jam.
+    const times = layout?.time_slots?.length ? [...layout.time_slots] : [];
+    dataTimes.filter((t) => !times.includes(t)).sort().forEach((t) => times.push(t));
+
+    return { days, times: times.map((value) => ({ value, orig: value })) };
+}
+
+/** Validasi draft layout; kembalikan array pesan error. */
+export function validateLayout({ days, times }) {
+    const errors = [];
+    if (!days.length) errors.push('Pilih minimal satu hari.');
+    if (!times.length) errors.push('Tambahkan minimal satu slot waktu.');
+    const seen = new Set();
+    times.forEach((t) => {
+        const v = norm(t.value);
+        if (!TIME_SLOT_RE.test(v)) errors.push(`Slot "${v || '(kosong)'}" harus berformat HH:MM-HH:MM, mis. 16:00-17:00.`);
+        else if (seen.has(v)) errors.push(`Slot "${v}" dipakai lebih dari sekali.`);
+        seen.add(v);
+    });
+    return [...new Set(errors)];
 }

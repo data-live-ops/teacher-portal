@@ -585,3 +585,70 @@ td .cl-select-trigger { min-height: 36px; }
 .ica-table thead .question-attempt-count { color: rgba(255, 255, 255, 0.72) !important; }
 .ica-table thead .question-id { font-family: var(--cl-font-primary); font-weight: 700; }
 .ica-table thead th { border-right: var(--cl-stroke-xs) solid rgba(255, 255, 255, 0.24); border-bottom: none; }
+
+/* ===== Checkbox (port design-system/components/checkbox) ===== */
+.cl-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cl-space-lg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--cl-font-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--cl-text-primary);
+}
+.cl-checkbox.is-disabled { cursor: not-allowed; }
+.cl-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.cl-checkbox__box {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: var(--cl-radius-xs);
+  border: var(--cl-stroke-md) solid var(--cl-border-default);
+  background: transparent;
+  color: var(--cl-text-invert);
+  transition: border-color .15s ease-in, background-color .15s ease-in, transform .1s ease;
+}
+.cl-checkbox:hover .cl-checkbox__input:not(:disabled):not(:checked) + .cl-checkbox__box {
+  background: var(--cl-bg-information-soft-2);
+  border-color: var(--cl-border-focus);
+}
+.cl-checkbox:active .cl-checkbox__input:not(:disabled) + .cl-checkbox__box { transform: scale(.8); }
+.cl-checkbox__input:checked + .cl-checkbox__box {
+  background: var(--cl-bg-primary);
+  border: var(--cl-stroke-xs) solid var(--cl-bg-primary);
+}
+.cl-checkbox__input:focus-visible + .cl-checkbox__box {
+  outline: 2px solid var(--cl-border-focus);
+  outline-offset: 3px;
+}
+.cl-checkbox__input:disabled:not(:checked) + .cl-checkbox__box { background: var(--cl-bg-disabled); }
+.cl-checkbox__input:disabled + .cl-checkbox__box { opacity: var(--cl-opacity-disabled); }
+.cl-checkbox.is-disabled .cl-checkbox__label { color: var(--cl-text-disabled); }
+.cl-checkbox__box svg {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  overflow: visible;
+}
+.cl-checkbox__box path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset .2s cubic-bezier(.65, 0, .35, 1), opacity .15s ease;
+}
+.cl-checkbox__input:checked + .cl-checkbox__box path { stroke-dashoffset: 0; opacity: 1; }

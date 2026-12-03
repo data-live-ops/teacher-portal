@@ -15,6 +15,7 @@ Portal adalah CRA + CSS biasa (bukan Next + styled-components), jadi design syst
 | `src/styles/ui.css` | Lapisan UI bersama, di-import **paling akhir** di `src/index.js` sehingga menang atas CSS halaman. Berisi tombol, badge, infobox, input, TabBar, Select, tabel, navbar. |
 | `src/components/TabBar.js` | Port `design-system/components/tab-bar`. |
 | `src/components/Select.js` | Dropdown kustom (opsi native tidak bisa di-style). |
+| `src/components/Checkbox.js` | Port `design-system/components/checkbox`; gaya `.cl-checkbox*` di `ui.css`. |
 | `docs/design-system/reference/` | Salinan sumber asli dari repo Colearn (token, tab-bar, button, badge, tabel jadwal). Hanya untuk dibaca, tidak di-import. |
 
 Urutan import (`src/index.js`): `index.css` → `tokens.css` → `App` (CSS halaman) → `ui.css`.
@@ -110,6 +111,18 @@ Pasangan DS: `appearance` (general/destructive/invert) × `variant` (primary/sec
 - Props lain: `triggerClassName` (mis. `error`, `required` → border merah), `className` (wrapper), `disabled`, `placeholder`, `align="right"`.
 - Select "aksi" tanpa `value` (memicu aksi lalu kembali ke opsi pertama) berfungsi.
 
+### Checkbox — `src/components/Checkbox.js`
+```jsx
+<Checkbox checked={v} onChange={(checked) => setV(checked)}>Reminder aktif</Checkbox>
+<Checkbox aria-label="Pilih baris" checked={v} onChange={setV} disabled />
+```
+- Kotak 20px, radius `xs`, border `stroke-md` `border-default`; hover: latar `information-soft-2` + border `border-focus`;
+  checked: latar `bg-primary` + centang putih (animasi `stroke-dashoffset`); `:active` scale .8; fokus: outline 2px `border-focus`, offset 3px;
+  disabled: opacity `--cl-opacity-disabled` (unchecked: latar `bg-disabled`).
+- Memakai `<input type="checkbox">` asli di dalam `<label>` (disembunyikan secara visual), jadi keyboard dan klik label bekerja bawaan.
+  Jangan memakai `<input type="checkbox">` telanjang untuk UI baru.
+- Sumber asli: `colearn_id_frontend/src/design-system/components/checkbox` (dicatat 3 Des 2026).
+
 ### Tabel (rujukan: tabel jadwal kelas 12, PR #1341 oleh Justin Valentino)
 - Pembungkus: border 1px `gray-200`, radius `xs`, `overflow-x: auto`. Tanpa shadow tebal.
 - Header: latar `blue-500`, teks putih, Poppins 700 12px/16px, tanpa uppercase. Teks bersarang di header harus ikut terang
@@ -127,7 +140,7 @@ Navbar biru solid `bg-primary`, teks putih; dropdown putih, radius `lg`, shadow 
 
 ## Checklist sebelum menambah UI baru
 - [ ] Warna/radius/shadow/spacing dari `--cl-*`, tidak ada hex baru.
-- [ ] Tombol = `.cl-btn`, tab = `TabBar`, dropdown = `Select`, status = lima status DS.
+- [ ] Tombol = `.cl-btn`, tab = `TabBar`, dropdown = `Select`, checkbox = `Checkbox`, status = lima status DS.
 - [ ] Tabel mengikuti pola di atas; teks di header terbaca.
 - [ ] Elemen interaktif memakai `<button>`/`<a>`; fokus terlihat; gambar ber-`alt`.
 - [ ] Nama kelas diberi prefix; tidak memakai nama generik (`.header`, `.card`, `.title`).

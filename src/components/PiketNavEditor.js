@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { ArrowUp, ArrowDown, Trash2, Plus, X, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient.mjs';
 import Select from './Select';
+import Checkbox from './Checkbox';
 import {
     GROUP_COLORS,
     DEFAULT_GROUP_COLOR,
@@ -28,6 +29,7 @@ function toDraft(effective) {
         color: g.color,
         text_color: g.text_color,
         is_active: g.is_active,
+        show_pod: g.show_pod,
         tables: effective.tables
             .filter((t) => t.group_name === g.name)
             .map((t) => ({
@@ -68,7 +70,7 @@ const PiketNavEditor = ({ effective, piketData, userEmail, onClose, onSaved }) =
     };
 
     const addGroup = () => setGroups((gs) => [...gs, {
-        id: nextId(), name: '', color: DEFAULT_GROUP_COLOR, text_color: 'dark', is_active: true,
+        id: nextId(), name: '', color: DEFAULT_GROUP_COLOR, text_color: 'dark', is_active: true, show_pod: false,
         tables: [{ id: nextId(), subject: '', grades: '', aliases: '', orig_group: null, orig_subject: null }],
     }]);
 
@@ -107,7 +109,7 @@ const PiketNavEditor = ({ effective, piketData, userEmail, onClose, onSaved }) =
         const keptOrig = new Set(flatTables.filter((t) => t.orig_group != null).map((t) => tableKey(t.orig_group, t.orig_subject)));
         const deleted = origTables.filter((o) => !keptOrig.has(tableKey(o.grade, o.subject)));
         const payloadGroups = groups.map((g, i) => ({
-            name: norm(g.name), position: i, color: g.color, text_color: g.text_color, is_active: g.is_active,
+            name: norm(g.name), position: i, color: g.color, text_color: g.text_color, is_active: g.is_active, show_pod: g.show_pod,
         }));
         return { payloadGroups, flatTables, deleted };
     };
@@ -225,6 +227,9 @@ const PiketNavEditor = ({ effective, piketData, userEmail, onClose, onSaved }) =
                                     <option value="white">Teks putih</option>
                                     <option value="dark">Teks gelap</option>
                                 </Select>
+                                <Checkbox checked={!!g.show_pod} onChange={(checked) => updateGroup(g.id, { show_pod: checked })}>
+                                    Tampilkan POD di reminder Slack
+                                </Checkbox>
                             </div>
 
                             <div className="pne-tables">

@@ -95,3 +95,12 @@
 }
 .pne-errors { margin: 0; padding-left: var(--cl-space-5xl); }
 .pne-footer-actions { display: flex; justify-content: flex-end; gap: var(--cl-space-md); }
+
+
+.pne-modal--narrow { width: min(560px, 100%); }
+.pne-section-title { margin: 0; font: 700 14px/20px var(--cl-font-primary); }
+.pne-days { display: flex; flex-wrap: wrap; gap: var(--cl-space-2xl) var(--cl-space-4xl); }
+.pne-time-row { display: flex; gap: var(--cl-space-md); align-items: center; }
+.pne-time-row .cl-input { flex: 1; }
+
+.pne-time-tools { display: flex; gap: var(--cl-space-md); flex-wrap: wrap; }

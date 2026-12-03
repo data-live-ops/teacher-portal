@@ -1,0 +1,37 @@
+/* Pengaturan reminder piket. Prefix .prs-; memakai juga .pne-* (modal) dari PiketNavEditor.css. */
+.prs-tabs { padding: 0 var(--cl-space-4xl); }
+.prs-body { align-items: stretch; }
+.prs-pad { margin: var(--cl-space-2xl) var(--cl-space-4xl); }
+.prs-field { display: flex; flex-direction: column; gap: var(--cl-space-md); }
+.prs-field > label, .prs-label { font: 700 14px/20px var(--cl-font-primary); }
+.prs-narrow { max-width: 220px; }
+.prs-row { display: flex; gap: var(--cl-space-md); flex-wrap: wrap; align-items: center; }
+.prs-row .cl-input { flex: 1; min-width: 200px; }
+.prs-row .prs-narrow { flex: 0 0 200px; }
+.prs-area { min-height: 220px; resize: vertical; font-family: monospace; font-size: 13px; line-height: 1.5; height: auto; }
+.prs-area--sm { min-height: 80px; }
+.prs-note { margin: 0; font-size: 14px; color: var(--cl-text-secondary); }
+.prs-list { margin: 0; padding-left: var(--cl-space-5xl); }
+.prs-chips { display: flex; flex-wrap: wrap; gap: var(--cl-space-md); }
+.prs-chip {
+  border: 1px solid var(--cl-border-default);
+  background: var(--cl-bg-brand-soft-2);
+  color: var(--cl-text-brand);
+  border-radius: var(--cl-radius-pill);
+  padding: var(--cl-space-xs) var(--cl-space-xl);
+  font: 600 12px/16px monospace;
+  cursor: pointer;
+}
+.prs-chip:hover { border-color: var(--cl-border-hover); background: var(--cl-bg-brand-soft); }
+.prs-chip:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(30, 90, 246, 0.16); }
+.prs-slack {
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--cl-radius-lg);
+  background: var(--cl-bg-default);
+  padding: var(--cl-space-2xl);
+  font-size: 14px;
+}
+.prs-slack hr { border: 0; border-top: 1px solid var(--cl-border-default); margin: var(--cl-space-xl) 0; }
+.prs-slack-text { white-space: pre-wrap; word-break: break-word; }
+.prs-logwrap { border: 1px solid var(--cl-border-default); border-radius: var(--cl-radius-xs); overflow-x: auto; }
+.prs-log { width: 100%; }
