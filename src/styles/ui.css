@@ -538,6 +538,15 @@ h1 {
 :is(.assignment-table, .stickiness-dist-table) thead :is(th, td) :is(span, small, svg) { color: rgba(255, 255, 255, 0.8) !important; }
 .attendance-grid-table thead .attendance-week-index { color: var(--cl-text-invert); }
 
+/* Filter dropdown renders inside the <th>; restore normal (light panel) text so the
+ * header's white-text rules above don't make option labels invisible. */
+:is(.assignment-table, .management-table) thead .filter-dropdown-sort-table,
+:is(.assignment-table, .management-table) thead .filter-dropdown-sort-table :is(span, small, label, div) {
+  color: var(--cl-text-primary) !important;
+  font-family: var(--cl-font-secondary);
+  font-weight: 400;
+  text-transform: none;
+}
 :is(.assignment-table, .attendance-grid-table, .management-table, .tm-table, .stickiness-current-table,
     .stickiness-dist-table, .mqm-table, .existing-data-table, .ica-threshold-table, .ica-week-table,
     .test-sessions-table, .user-clicks-table) tbody td {
