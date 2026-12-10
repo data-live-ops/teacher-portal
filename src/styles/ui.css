@@ -326,7 +326,7 @@ h1 {
 
 .cl-select-menu {
   position: fixed;
-  z-index: 5000;
+  z-index: 20000; /* above modal overlays (TeacherAssignment .modal-overlay is 10000); menu is portaled to <body> */
   width: max-content;
   max-width: 320px;
   max-height: 280px;
