@@ -49,13 +49,15 @@ const Navbar = ({ userEmail, onLoginClick, isLoggedIn, onLogoutClick }) => {
     }, [showMenu]);
 
     useEffect(() => {
-        if (!userEmail) return;
+        // `userEmail` is actually the Firebase user object on most pages
+        const email = typeof userEmail === 'string' ? userEmail : userEmail?.email;
+        if (!email) return;
 
         supabase
             .from('avatars')
             .select('first_name, last_name, url')
-            .eq('email', userEmail)
-            .single()
+            .eq('email', email)
+            .maybeSingle()
             .then(({ data }) => setUserAvatar(data));
     }, [userEmail]);
 
