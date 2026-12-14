@@ -108,7 +108,9 @@ const EmergencySimulator = ({ classes, userEmail, onClose }) => {
 
             const { error } = await supabase.from('emergency_replacements').insert({
                 live_class_id: selectedClass.live_class_id,
-                class_topic: selectedClass.session_topic,
+                // Nama kolom mengikuti tabel asli (dicek langsung), bukan docs/SUPABASE_TABLES.sql
+                session_topic: selectedClass.session_topic,
+                slot_name: selectedClass.slot_name,
                 class_subject: selectedClass.class_subject,
                 class_grade: selectedClass.class_grade,
                 class_start_time: selectedClass.class_start_time,
