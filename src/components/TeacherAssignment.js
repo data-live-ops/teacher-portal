@@ -1371,7 +1371,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
         if (!window.confirm('Sync mapping kelas -> meeting Zoom dari Metabase? Data hanya ditambah/diperbarui, tidak ada yang dihapus.')) return;
         try {
             setIsSyncingZoomMeetings(true);
-            const { data, error } = await supabase.functions.invoke('sync-platform-meeting-live-class', {
+            const { data, error } = await supabase.functions.invoke('super-responder', { // sync-platform-meeting-live-class (Metabase card 4368)
                 method: 'POST'
             });
             if (error) throw new Error(error.message || String(error));
