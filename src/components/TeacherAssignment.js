@@ -54,6 +54,7 @@ const TeacherAssignment = ({ user, onLogout }) => {
     const [showSemesterManager, setShowSemesterManager] = useState(false);
 
     const [isResyncingData, setIsResyncingData] = useState(false);
+    const [isSyncingZoomMeetings, setIsSyncingZoomMeetings] = useState(false);
 
     const [showSlotNormalizationModal, setShowSlotNormalizationModal] = useState(false);
     const [showImportModal, setShowImportModal] = useState(false);
@@ -1366,6 +1367,28 @@ const TeacherAssignment = ({ user, onLogout }) => {
         }
     };
 
+    const handleSyncZoomMeetings = async () => {
+        if (!window.confirm('Sync mapping kelas -> meeting Zoom dari Metabase? Data hanya ditambah/diperbarui, tidak ada yang dihapus.')) return;
+        try {
+            setIsSyncingZoomMeetings(true);
+            const { data, error } = await supabase.functions.invoke('sync-platform-meeting-live-class', {
+                method: 'POST'
+            });
+            if (error) throw new Error(error.message || String(error));
+            if (!data?.success) throw new Error(data?.message || 'Unknown error occurred');
+
+            const { fetched, upserted, failed, finalCount } = data.stats || {};
+            let message = `Sync meeting Zoom selesai.\nDiambil: ${fetched}, disimpan: ${upserted}, total di DB: ${finalCount}`;
+            if (failed > 0) message += `\n\nPeringatan: ${failed} baris gagal. Cek log Edge Function.`;
+            alert(message);
+        } catch (error) {
+            console.error('Sync zoom meetings error:', error);
+            alert(`Gagal sync meeting Zoom: ${error.message || error}`);
+        } finally {
+            setIsSyncingZoomMeetings(false);
+        }
+    };
+
     const handleImportAssignments = async (spreadsheetId, sheetName) => {
         if (!selectedSemester) {
             alert('Please select a semester first');
@@ -1752,6 +1775,17 @@ const TeacherAssignment = ({ user, onLogout }) => {
                                         >
                                             <RefreshCw size={14} className={isResyncingData ? 'spinning' : ''} />
                                             <span>{isResyncingData ? 'Resyncing...' : 'Resync Data Ajar'}</span>
+                                        </button>
+                                        <button
+                                            onClick={() => {
+                                                handleSyncZoomMeetings();
+                                                setShowDataActionsDropdown(false);
+                                            }}
+                                            className="dropdown-item"
+                                            disabled={isSyncingZoomMeetings}
+                                        >
+                                            <RefreshCw size={14} className={isSyncingZoomMeetings ? 'spinning' : ''} />
+                                            <span>{isSyncingZoomMeetings ? 'Syncing Zoom...' : 'Sync Zoom Meetings'}</span>
                                         </button>
                                         <div className="dropdown-divider"></div>
                                         <button
