@@ -3,9 +3,11 @@ import TabBar from './TabBar';
 import { createPortal } from 'react-dom';
 import Navbar from './Navbar';
 import PICSelector from './PICSelector';
+import EmergencySimulator from './EmergencySimulator';
+import { usePermissions } from '../contexts/PermissionContext';
 import { toWaLink } from '../utils/phone';
 import { supabase } from '../lib/supabaseClient.mjs';
-import { ExternalLink, AlertTriangle, Users, X, Phone, LogOut, Eye, CheckCircle, Loader, MessageSquare, Pencil, MessageCircle, Send, Copy, Check, Bell, BellOff, VolumeX } from 'lucide-react';
+import { ExternalLink, AlertTriangle, Users, X, Phone, LogOut, Eye, CheckCircle, Loader, MessageSquare, Pencil, MessageCircle, Send, Copy, Check, Bell, BellOff, VolumeX, FlaskConical } from 'lucide-react';
 import '../styles/TeacherMonitoring.css';
 
 // Helper function to get local date in YYYY-MM-DD format
@@ -503,6 +505,8 @@ const TeacherMonitoring = ({ user, onLogout }) => {
 
     const userEmail = user?.email;
     const userName = user?.displayName || userEmail;
+    const { canEdit } = usePermissions();
+    const [showEmergencySim, setShowEmergencySim] = useState(false);
 
     const [sessionDate, setSessionDate] = useState(getLocalDateString());
 
@@ -2012,6 +2016,17 @@ const TeacherMonitoring = ({ user, onLogout }) => {
                                 </span>
                             ))}
                         </div>
+                        {canEdit('teacher_monitoring') && (
+                            <button
+                                type="button"
+                                className="cl-btn cl-btn--secondary cl-btn--sm"
+                                onClick={() => setShowEmergencySim(true)}
+                                title="Uji coba: ajukan emergency atas nama guru tertentu"
+                            >
+                                <FlaskConical size={14} aria-hidden="true" />
+                                Simulasi Emergency
+                            </button>
+                        )}
                         {notifPermission === 'default' && (
                             <button
                                 type="button"
@@ -2420,6 +2435,14 @@ const TeacherMonitoring = ({ user, onLogout }) => {
             </div>
 
             {/* Piket Teachers Modal */}
+            {showEmergencySim && (
+                <EmergencySimulator
+                    classes={data}
+                    userEmail={userEmail}
+                    onClose={() => setShowEmergencySim(false)}
+                />
+            )}
+
             {showPiketModal && selectedClass && (
                 <div className="tm-modal-overlay" onClick={() => setShowPiketModal(false)}>
                     <div className="tm-modal piket-modal" onClick={e => e.stopPropagation()}>

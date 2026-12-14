@@ -1528,3 +1528,25 @@
     font-size: 0.75rem;
     color: var(--cl-text-secondary);
 }
+
+/* Simulasi emergency (panel uji coba) */
+.tm-sim-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cl-space-md);
+    margin-bottom: var(--cl-space-2xl);
+}
+
+.tm-sim-row {
+    display: flex;
+    gap: var(--cl-space-md);
+}
+
+.tm-sim-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.tm-sim-footer {
+    justify-content: space-between;
+}
