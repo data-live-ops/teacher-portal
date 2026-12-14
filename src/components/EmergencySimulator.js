@@ -1,12 +1,22 @@
 import React, { useState, useMemo } from 'react';
 import { X, FlaskConical, Search, Send, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
 import Select from './Select';
+import Checkbox from './Checkbox';
 import { supabase } from '../lib/supabaseClient.mjs';
 
 // Baris yang dibuat panel ini ditandai dengan slack_ts berawalan ini, sehingga bisa
 // dibedakan dari emergency asli dari bot Slack dan dibersihkan sekali klik.
 export const TEST_SLACK_TS_PREFIX = 'test-';
 const DEFAULT_REASON = 'Simulasi emergency (pengujian)';
+const CHANNELS_STORAGE_KEY = 'tm_emergency_sim_slack_channels';
+
+const loadSavedChannels = () => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CHANNELS_STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length === 2) return saved.map(String);
+    } catch (e) { /* abaikan: pakai default */ }
+    return ['', ''];
+};
 
 const formatTime = (iso) =>
     new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
@@ -22,6 +32,8 @@ const EmergencySimulator = ({ classes, userEmail, onClose }) => {
     const [teacher, setTeacher] = useState(null); // { email, slack_id }
     const [selectedClassId, setSelectedClassId] = useState('');
     const [reason, setReason] = useState(DEFAULT_REASON);
+    const [sendToSlack, setSendToSlack] = useState(false);
+    const [channels, setChannels] = useState(loadSavedChannels); // 2 channel ID Slack
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState(null); // { type: 'success' | 'error', text }
 
@@ -87,6 +99,26 @@ const EmergencySimulator = ({ classes, userEmail, onClose }) => {
         }
     };
 
+    // Kirim pesan Slack lewat edge function (token bot tidak boleh ada di browser).
+    // Gagal di sini tidak membatalkan emergency yang sudah masuk ke database.
+    const sendSlackNotification = async (emergencyId, channelIds) => {
+        const { data, error } = await supabase.functions.invoke('emergency-slack-sim', {
+            body: { emergency_id: emergencyId, channels: channelIds },
+        });
+        let errText = error ? error.message : (data && data.ok === false && !data.results ? data.error : null);
+        if (error?.context?.json) {
+            try { errText = (await error.context.json()).error || errText; } catch (e) { /* abaikan */ }
+        }
+        if (errText) return { ok: false, text: `Slack gagal: ${errText}` };
+
+        const failed = (data.results || []).filter(r => !r.ok);
+        if (failed.length === 0) return { ok: true, text: `Slack terkirim ke ${data.results.length} channel.` };
+        return {
+            ok: false,
+            text: `Slack gagal di ${failed.map(r => `${r.channel} (${r.error})`).join(', ')}.`,
+        };
+    };
+
     const handleSend = async () => {
         if (!selectedClass) return;
         setBusy(true);
@@ -106,7 +138,7 @@ const EmergencySimulator = ({ classes, userEmail, onClose }) => {
                 return;
             }
 
-            const { error } = await supabase.from('emergency_replacements').insert({
+            const { data: inserted, error } = await supabase.from('emergency_replacements').insert({
                 live_class_id: selectedClass.live_class_id,
                 // Nama kolom mengikuti tabel asli (dicek langsung), bukan docs/SUPABASE_TABLES.sql
                 session_topic: selectedClass.session_topic,
@@ -124,12 +156,22 @@ const EmergencySimulator = ({ classes, userEmail, onClose }) => {
                 status: 'pending',
                 escalated: false,
                 slack_ts: `${TEST_SLACK_TS_PREFIX}${Date.now()}`,
-            });
+            }).select('id').single();
             if (error) throw error;
 
+            const baseText = `Emergency terkirim untuk ${selectedClass.teacher_name} (${selectedClass.slot_name}). Cek baris kelasnya di tabel.`;
+            const channelIds = channels.map(c => c.trim()).filter(Boolean);
+
+            if (!sendToSlack || channelIds.length === 0) {
+                setMessage({ type: 'success', text: baseText });
+                return;
+            }
+
+            localStorage.setItem(CHANNELS_STORAGE_KEY, JSON.stringify(channels.map(c => c.trim())));
+            const slackResult = await sendSlackNotification(inserted.id, channelIds);
             setMessage({
-                type: 'success',
-                text: `Emergency terkirim untuk ${selectedClass.teacher_name} (${selectedClass.slot_name}). Cek baris kelasnya di tabel.`,
+                type: slackResult.ok ? 'success' : 'error',
+                text: `${baseText} ${slackResult.text}`,
             });
         } catch (err) {
             console.error('Kirim emergency test gagal:', err);
@@ -248,6 +290,32 @@ const EmergencySimulator = ({ classes, userEmail, onClose }) => {
                                     onChange={e => setReason(e.target.value)}
                                 />
                             </div>
+                            <div className="tm-form-group">
+                                <Checkbox checked={sendToSlack} onChange={setSendToSlack}>
+                                    Kirim juga notifikasi ke Slack
+                                </Checkbox>
+                                {sendToSlack && (
+                                    <>
+                                        {channels.map((value, i) => (
+                                            <input
+                                                key={i}
+                                                className="cl-input tm-sim-channel"
+                                                type="text"
+                                                aria-label={`Channel ID Slack ${i + 1}`}
+                                                placeholder={`Channel ID ${i + 1} (mis. C01ABCDEFGH)`}
+                                                value={value}
+                                                onChange={e => setChannels(prev => prev.map((c, j) => (j === i ? e.target.value : c)))}
+                                                autoComplete="off"
+                                            />
+                                        ))}
+                                        <div className="cl-helper">
+                                            Kosongkan yang tidak dipakai. Bot Slack harus sudah di-invite ke channel itu.
+                                            Pesan berlabel [TEST] dan tidak me-mention siapa pun.
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+
                         </>
                     )}
 

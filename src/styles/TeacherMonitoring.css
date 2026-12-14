@@ -1550,3 +1550,10 @@
 .tm-sim-footer {
     justify-content: space-between;
 }
+
+.tm-sim-channel {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: var(--cl-space-md);
+}
